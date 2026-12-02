@@ -1,4 +1,4 @@
-/* Anglais en jeu : CP (écouter un mot anglais et toucher l'image) et CM1 (écouter, lire, traduire, phrases utiles).
+/* Anglais en jeu : CP et CE1 (écouter un mot anglais et toucher l'image), CM1 (écouter, lire, traduire, phrases utiles), CM2 (to be, have got, questions, l'heure, ordinaux, le Royaume-Uni).
    Chaque thème : [emoji, mot anglais, mot français]. La voix anglaise est celle de l'appareil (en-GB de préférence). */
 (function () {
   'use strict';
@@ -16,6 +16,12 @@
     ecole: [['🖊️', 'pen', 'stylo'], ['✏️', 'pencil', 'crayon'], ['📕', 'book', 'livre'], ['📏', 'ruler', 'règle'], ['✂️', 'scissors', 'ciseaux'], ['🎒', 'schoolbag', 'cartable'], ['📓', 'notebook', 'cahier'], ['🪑', 'chair', 'chaise'], ['🧑‍🏫', 'teacher', 'maître, maîtresse'], ['🖍️', 'crayons', 'feutres, crayons de couleur']],
     jours: [['1', 'Monday', 'lundi'], ['2', 'Tuesday', 'mardi'], ['3', 'Wednesday', 'mercredi'], ['4', 'Thursday', 'jeudi'], ['5', 'Friday', 'vendredi'], ['6', 'Saturday', 'samedi'], ['7', 'Sunday', 'dimanche']],
     mois: [['1', 'January', 'janvier'], ['2', 'February', 'février'], ['3', 'March', 'mars'], ['4', 'April', 'avril'], ['5', 'May', 'mai'], ['6', 'June', 'juin'], ['7', 'July', 'juillet'], ['8', 'August', 'août'], ['9', 'September', 'septembre'], ['10', 'October', 'octobre'], ['11', 'November', 'novembre'], ['12', 'December', 'décembre']],
+    nombres20: [['11', 'eleven', 'onze'], ['12', 'twelve', 'douze'], ['13', 'thirteen', 'treize'], ['14', 'fourteen', 'quatorze'], ['15', 'fifteen', 'quinze'], ['16', 'sixteen', 'seize'], ['17', 'seventeen', 'dix-sept'], ['18', 'eighteen', 'dix-huit'], ['19', 'nineteen', 'dix-neuf'], ['20', 'twenty', 'vingt']],
+    formes: [['⭐', 'star', 'étoile'], ['❤️', 'heart', 'cœur'], ['🔺', 'triangle', 'triangle'], ['🟥', 'square', 'carré'], ['⚪', 'circle', 'cercle'], ['🔷', 'diamond', 'losange'], ['▬', 'rectangle', 'rectangle'], ['🌙', 'moon', 'lune']],
+    jouets: [['⚽', 'ball', 'ballon'], ['🪀', 'yo-yo', 'yoyo'], ['🧸', 'teddy bear', 'nounours'], ['🪁', 'kite', 'cerf-volant'], ['🚂', 'train', 'train'], ['🚲', 'bike', 'vélo'], ['🤖', 'robot', 'robot'], ['🧩', 'puzzle', 'puzzle'], ['🎈', 'balloon', 'ballon de baudruche'], ['🪆', 'doll', 'poupée']],
+    actions: [['🏃', 'run', 'courir'], ['🤸', 'jump', 'sauter'], ['🏊', 'swim', 'nager'], ['💃', 'dance', 'danser'], ['🎤', 'sing', 'chanter'], ['😴', 'sleep', 'dormir'], ['📖', 'read', 'lire'], ['✍️', 'write', 'écrire'], ['🧗', 'climb', 'grimper'], ['🍽️', 'eat', 'manger']],
+    maison: [['🛏️', 'bedroom', 'chambre'], ['🍳', 'kitchen', 'cuisine'], ['🛁', 'bathroom', 'salle de bains'], ['🛋️', 'living room', 'salon'], ['🌳', 'garden', 'jardin'], ['🚪', 'door', 'porte'], ['🪟', 'window', 'fenêtre'], ['🏠', 'house', 'maison']],
+    transports: [['🚗', 'car', 'voiture'], ['🚌', 'bus', 'bus'], ['🚆', 'train', 'train'], ['✈️', 'plane', 'avion'], ['⛵', 'boat', 'bateau'], ['🚲', 'bike', 'vélo'], ['🚁', 'helicopter', 'hélicoptère'], ['🚜', 'tractor', 'tracteur'], ['🚀', 'rocket', 'fusée']],
     phrases: [['👋', 'Hello!', 'Bonjour !'], ['👋', 'Goodbye!', 'Au revoir !'], ['🙂', 'How are you?', 'Comment vas-tu ?'], ['😀', 'I\'m fine, thank you.', 'Je vais bien, merci.'], ['🏷️', 'What\'s your name?', 'Comment t\'appelles-tu ?'], ['🙋', 'My name is Tom.', 'Je m\'appelle Tom.'], ['🎂', 'How old are you?', 'Quel âge as-tu ?'], ['🔟', 'I\'m ten.', 'J\'ai dix ans.'], ['🏠', 'Where do you live?', 'Où habites-tu ?'], ['❤️', 'I like chocolate.', 'J\'aime le chocolat.'], ['👎', 'I don\'t like carrots.', 'Je n\'aime pas les carottes.'], ['🙏', 'Please.', 'S\'il te plaît.'], ['🙏', 'Thank you!', 'Merci !'], ['🌦️', 'What\'s the weather like?', 'Quel temps fait-il ?'], ['🎨', 'What colour is it?', 'De quelle couleur est-ce ?'], ['🤫', 'Be quiet, please.', 'Silence, s\'il vous plaît.'], ['🪑', 'Sit down, please.', 'Assieds-toi, s\'il te plaît.'], ['🧍', 'Stand up!', 'Lève-toi !'], ['🕒', 'What time is it?', 'Quelle heure est-il ?'], ['🐶', 'Have you got a pet?', 'As-tu un animal ?']]
   };
   var DIZ = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
@@ -44,6 +50,18 @@
     };
   }
 
+  /* phrase à trous : [phrase avec …, bonne, [leurres], explication en français] ; la phrase complète est lue en anglais */
+  function trou(L, q, cols) {
+    return function (R) { var x = R.un(L); return { cle: q + x[0], vis: '<span class="ph">' + esc(x[0]) + '</span>', q: q, rep: x[1], choix: R.mel([x[1]].concat(x[2])).map(function (c) { return { t: esc(c), v: c, dit: c }; }), ecouteChoix: true, cols: cols || 2, expl: '<b>' + esc(x[0].replace('…', x[1])) + '</b> ' + esc(x[3]) }; };
+  }
+  var BE = [['I … happy.', 'am', ['is', 'are'], 'Avec I : am.'], ['She … my sister.', 'is', ['am', 'are'], 'Avec he, she, it : is.'], ['We … friends.', 'are', ['is', 'am'], 'Avec we, you, they : are.'], ['The cat … black.', 'is', ['are', 'am'], 'The cat = it : is.'], ['They … at school.', 'are', ['is', 'am'], 'They : are.'], ['You … tall.', 'are', ['is', 'am'], 'You : are.'], ['It … cold today.', 'is', ['are', 'am'], 'It : is.'], ['My parents … at home.', 'are', ['is', 'am'], 'My parents = they : are.'], ['He … ten.', 'is', ['are', 'am'], 'He : is.'], ['I … not hungry.', 'am', ['is', 'are'], 'I : am.']];
+  var HAVE = [['I … got a dog.', 'have', ['has'], 'Avec I, you, we, they : have got.'], ['She … got blue eyes.', 'has', ['have'], 'Avec he, she, it : has got.'], ['We … got a big house.', 'have', ['has'], 'We : have got.'], ['Tom … got a bike.', 'has', ['have'], 'Tom = he : has got.'], ['They … got two cats.', 'have', ['has'], 'They : have got.'], ['My dog … got long ears.', 'has', ['have'], 'My dog = it : has got.'], ['You … got a nice T-shirt.', 'have', ['has'], 'You : have got.'], ['He … got a sister.', 'has', ['have'], 'He : has got.']];
+  var QUEST = [['… is your name?', 'What', ['Where', 'Who'], 'What = quoi, quel.'], ['… do you live?', 'Where', ['What', 'When'], 'Where = où.'], ['… is your birthday?', 'When', ['Where', 'Who'], 'When = quand.'], ['… old are you?', 'How', ['What', 'Who'], 'How old = quel âge.'], ['… is this boy?', 'Who', ['What', 'Where'], 'Who = qui.'], ['… are you?', 'How', ['Who', 'Where'], 'How are you? = comment vas-tu ?'], ['… colour is your bag?', 'What', ['Who', 'How'], 'What colour = quelle couleur.'], ['… is my pencil?', 'Where', ['When', 'Who'], 'Where = où.'], ['… many cats have you got?', 'How', ['What', 'Where'], 'How many = combien.'], ['… is your favourite singer?', 'Who', ['Where', 'When'], 'Who = qui.']];
+  var HEURES = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  function heureEn(h, m) { var s = h % 12 || 12, n = (h % 12) + 1; return m === 0 ? HEURES[s] + ' o\'clock' : m === 15 ? 'quarter past ' + HEURES[s] : m === 30 ? 'half past ' + HEURES[s] : 'quarter to ' + HEURES[n]; }
+  var ORD = [['1st', 'first'], ['2nd', 'second'], ['3rd', 'third'], ['4th', 'fourth'], ['5th', 'fifth'], ['6th', 'sixth'], ['7th', 'seventh'], ['8th', 'eighth'], ['9th', 'ninth'], ['10th', 'tenth'], ['12th', 'twelfth'], ['20th', 'twentieth'], ['21st', 'twenty-first'], ['31st', 'thirty-first']];
+  var UK = [['🇬🇧', 'What is the capital of the United Kingdom?', 'London', ['Paris', 'Dublin', 'Edinburgh'], 'Londres est la capitale du Royaume-Uni (et de l\'Angleterre).'], ['🏴󠁧󠁢󠁳󠁣󠁴󠁿', 'What is the capital of Scotland?', 'Edinburgh', ['London', 'Cardiff', 'Belfast'], 'Édimbourg, capitale de l\'Écosse.'], ['🏴󠁧󠁢󠁷󠁬󠁳󠁿', 'What is the capital of Wales?', 'Cardiff', ['Edinburgh', 'London', 'Dublin'], 'Cardiff, capitale du pays de Galles.'], ['🇮🇪', 'What is the capital of Ireland?', 'Dublin', ['Belfast', 'London', 'Cardiff'], 'Dublin, capitale de l\'Irlande (pays indépendant).'], ['🇺🇸', 'What is the capital of the USA?', 'Washington', ['New York', 'London', 'Ottawa'], 'Washington (pas New York !).'], ['👑', 'Who lives in Buckingham Palace?', 'the King', ['the President', 'the Prime Minister', 'Harry Potter'], 'Le roi du Royaume-Uni, Charles III, a pour résidence officielle Buckingham Palace, à Londres.'], ['🕰️', 'What is Big Ben?', 'a big bell', ['a big bus', 'a big boat', 'a big bridge'], 'Big Ben est la grosse cloche de la tour de l\'horloge, à Londres.'], ['🚌', 'What colour are London buses?', 'red', ['blue', 'green', 'yellow'], 'Les bus à impériale (double-deckers) de Londres sont rouges.'], ['🍵', 'At 5 o\'clock, British people drink…', 'tea', ['coffee', 'milk', 'juice'], 'Le thé de 5 heures (afternoon tea).'], ['🚗', 'In the UK, people drive on the…', 'left', ['right', 'middle', 'top'], 'Au Royaume-Uni, on roule à gauche.']];
+
   var A = [
     /* ===================== CP ===================== */
     { id: 'colors', niv: 'CP', emoji: '🎨', titre: 'Colors', desc: 'Les couleurs', lang: 'en', gen: ecouter('couleurs') },
@@ -56,6 +74,14 @@
     { id: 'weather', niv: 'CP', emoji: '🌦️', titre: 'Weather', desc: 'La météo', lang: 'en', gen: ecouter('meteo') },
     { id: 'feelings', niv: 'CP', emoji: '😀', titre: 'Feelings', desc: 'Les émotions', lang: 'en', gen: ecouter('emotions') },
 
+    /* ===================== CE1 ===================== */
+    { id: 'numbers-20', niv: 'CE1', emoji: '🔢', titre: 'Numbers 11 to 20', desc: 'Les nombres de 11 à 20', lang: 'en', gen: ecouter('nombres20') },
+    { id: 'shapes', niv: 'CE1', emoji: '⭐', titre: 'Shapes', desc: 'Les formes', lang: 'en', gen: ecouter('formes') },
+    { id: 'toys', niv: 'CE1', emoji: '🧸', titre: 'Toys', desc: 'Les jouets', lang: 'en', gen: ecouter('jouets') },
+    { id: 'actions', niv: 'CE1', emoji: '🏃', titre: 'Actions', desc: 'Courir, sauter, nager…', lang: 'en', gen: ecouter('actions') },
+    { id: 'house', niv: 'CE1', emoji: '🏠', titre: 'My house', desc: 'Les pièces de la maison', lang: 'en', gen: ecouter('maison') },
+    { id: 'transport', niv: 'CE1', emoji: '🚌', titre: 'Transport', desc: 'Les moyens de transport', lang: 'en', gen: ecouter('transports') },
+
     /* ===================== CM1 ===================== */
     { id: 'days', niv: 'CM1', emoji: '📅', titre: 'Les jours', desc: 'Monday, Tuesday…', lang: 'en', gen: traduire(['jours'], 'en') },
     { id: 'numbers-100', niv: 'CM1', emoji: '💯', titre: 'Numbers to 100', desc: 'J\'entends, j\'écris le nombre', lang: 'en',
@@ -66,8 +92,21 @@
     { id: 'read-food', niv: 'CM1', emoji: '🍕', titre: 'Lire : food', desc: 'Le mot anglais de l\'image', lang: 'en', gen: lire('nourriture') },
     { id: 'read-clothes', niv: 'CM1', emoji: '🧥', titre: 'Lire : clothes et body', desc: 'Vêtements et corps', lang: 'en', gen: function (R) { return lire(R.ent(0, 1) ? 'vetements' : 'corps')(R); } },
     { id: 'translate', niv: 'CM1', emoji: '🔁', titre: 'Traduire', desc: 'Du français vers l\'anglais', lang: 'en', gen: traduire(['couleurs', 'animaux', 'famille', 'emotions', 'meteo'], 'en') },
-    { id: 'phrases', niv: 'CM1', emoji: '💬', titre: 'Phrases utiles', desc: 'Hello! How are you?', lang: 'en', gen: traduire(['phrases'], 'fr') }
+    { id: 'phrases', niv: 'CM1', emoji: '💬', titre: 'Phrases utiles', desc: 'Hello! How are you?', lang: 'en', gen: traduire(['phrases'], 'fr') },
+
+    /* ===================== CM2 ===================== */
+    { id: 'to-be', niv: 'CM2', emoji: '🙂', titre: 'Am, is, are', desc: 'Le verbe to be', lang: 'en', gen: trou(BE, 'Complète avec le verbe « to be ».', 3) },
+    { id: 'have-got', niv: 'CM2', emoji: '🎁', titre: 'Have got, has got', desc: 'Dire ce qu\'on a', lang: 'en', gen: trou(HAVE, 'Have ou has ?', 2) },
+    { id: 'questions', niv: 'CM2', emoji: '❓', titre: 'Question words', desc: 'What, where, when, who, how', lang: 'en', gen: trou(QUEST, 'Quel mot commence la question ?', 3) },
+    { id: 'time', niv: 'CM2', emoji: '🕒', titre: 'What time is it?', desc: 'O\'clock, half past, quarter to', lang: 'en',
+      gen: function (R) { var h = R.ent(1, 12), m = R.un([0, 15, 30, 45]), b = 'It\'s ' + heureEn(h, m), aff = h + ':' + (m < 10 ? '0' : '') + m;
+        var faux = [heureEn(h, (m + 30) % 60), heureEn(h % 12 + 1, m), heureEn(h, m === 15 ? 45 : 15)].map(function (x) { return 'It\'s ' + x; });
+        return { cle: 'ti' + aff, vis: '<b style="font-size:40px">' + aff + '</b>', q: 'What time is it?', dit: 'What time is it?', rep: b, choix: R.qcm(b, faux, 4).map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 1, expl: aff + ' = <b>' + esc(b) + '</b>' }; } },
+    { id: 'ordinals', niv: 'CM2', emoji: '🥇', titre: 'First, second, third…', desc: 'Les nombres ordinaux et les dates', lang: 'en',
+      gen: function (R) { var o = R.un(ORD), l = R.tirer(ORD, 3, o); return { cle: 'or' + o[0], vis: '<b style="font-size:40px">' + o[0] + '</b>', q: 'Comment dit-on en anglais ?', rep: o[1], choix: R.mel([o].concat(l)).map(function (x) { return { t: esc(x[1]), v: x[1], dit: x[1] }; }), ecouteChoix: true, cols: 2, expl: o[0] + ' = <b>' + o[1] + '</b>. Les deux dernières lettres de l\'abréviation sont celles du mot (fir<b>st</b>, seco<b>nd</b>, thi<b>rd</b>, four<b>th</b>).' }; } },
+    { id: 'uk', niv: 'CM2', emoji: '🇬🇧', titre: 'Discover the UK', desc: 'Pays, capitales et traditions', lang: 'en',
+      gen: function (R) { var x = R.un(UK); return { cle: 'uk' + x[1], vis: '<span style="font-size:48px">' + x[0] + '</span>', q: esc(x[1]), dit: x[1], rep: x[2], choix: R.mel([x[2]].concat(x[3])).map(function (c) { return { t: esc(c), v: c, dit: c }; }), ecouteChoix: true, cols: 2, expl: esc(x[4]) }; } }
   ];
 
-  window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CM1'], ateliers: A };
+  window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CM1', 'CM2'], ateliers: A };
 })();

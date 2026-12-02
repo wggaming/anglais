@@ -1,0 +1,76 @@
+/* « Aller plus loin » : la règle ou l'astuce derrière chaque jeu, repliée sous le jeu (ouverte seulement si on la touche). */
+window.PLUS = {
+  /* ---------- CP ---------- */
+  'colors': `<p>En anglais, la couleur se place <b>avant</b> le nom : a <b>red</b> apple (une pomme rouge), a <b>blue</b> car.</p>
+<p>Et elle ne change jamais : two red apples, sans s à red. Au Royaume-Uni on écrit <i>colour</i>, aux États-Unis <i>color</i>.</p>`,
+  'numbers': `<p>One, two, three, four, five, six, seven, eight, nine, ten.</p>
+<p>Pour dire son âge : « I'm <b>seven</b>. » (j'ai 7 ans). En anglais on dit « je suis 7 », pas « j'ai 7 ans » !</p>`,
+  'animals': `<p>Au pluriel, on ajoute souvent un <b>s</b> : a cat, two cats. Mais quelques animaux sont spéciaux : a mouse → two <b>mice</b>, a sheep → two <b>sheep</b>, a fish → two <b>fish</b>.</p>
+<p>Question utile : « What's your favourite animal? » Réponse : « My favourite animal is the dog. »</p>`,
+  'body': `<p>Pour montrer une partie du corps : « This is my <b>nose</b>. » Au pluriel : « These are my <b>eyes</b>. »</p>
+<p>Attention : a foot → two <b>feet</b>, a tooth → two <b>teeth</b>. Chanson connue des écoles : « Head, shoulders, knees and toes ».</p>`,
+  'food': `<p>Pour dire ce qu'on aime : « I <b>like</b> apples. » Ce qu'on n'aime pas : « I <b>don't like</b> carrots. »</p>
+<p>Pour demander poliment : « Can I have some bread, <b>please</b>? » Et on répond « Thank you! ».</p>`,
+  'clothes': `<p>Pour dire ce qu'on porte : « I'm <b>wearing</b> a red T-shirt. »</p>
+<p>Certains vêtements sont toujours au pluriel en anglais, car ils ont deux jambes : <b>trousers</b> (pantalon), <b>shorts</b>, <b>jeans</b>.</p>`,
+  'family': `<p>mum (maman), dad (papa), sister (sœur), brother (frère), grandma, grandpa.</p>
+<p>Pour présenter : « This is my sister. » Pour dire « la sœur de Tom », on écrit <b>Tom's sister</b> : le 's veut dire « de ».</p>`,
+  'weather': `<p>Pour parler du temps, on commence par <b>It's</b> : It's sunny (il fait soleil), It's rainy (il pleut), It's windy (il y a du vent), It's cold (il fait froid).</p>
+<p>La question : « <b>What's the weather like?</b> » (quel temps fait-il ?). Au Royaume-Uni, on en parle tout le temps !</p>`,
+  'feelings': `<p>Pour dire comment on se sent : « I'm <b>happy</b>. » (je suis content), I'm sad, I'm angry, I'm tired, I'm scared.</p>
+<p>La question : « <b>How are you?</b> » Réponse : « I'm fine, thank you! »</p>`,
+  /* ---------- CM1 ---------- */
+  'days': `<p>En anglais, les jours prennent <b>toujours une majuscule</b> : Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.</p>
+<p>« Le lundi » se dit <b>on Monday</b>. Saturday et Sunday forment le <b>weekend</b>.</p>`,
+  'numbers-100': `<p>De 13 à 19, on finit par <b>-teen</b> : thirteen, fourteen… nineteen. Les dizaines finissent par <b>-ty</b> : twenty, thirty, forty, fifty…</p>
+<p>Attention à l'accent : fif<b>teen</b> (15, on appuie à la fin) et <b>fif</b>ty (50, on appuie au début). On écrit forty, sans u.</p>
+<p>Ensuite, c'est logique : twenty-one, thirty-five, ninety-nine. 100 = one hundred.</p>`,
+  'months': `<p>Les mois prennent aussi une <b>majuscule</b> : January, February, March, April, May, June, July, August, September, October, November, December.</p>
+<p>« En mai » se dit <b>in May</b>. Pour ton anniversaire : « My birthday is in June. »</p>`,
+  'school': `<p>Pour demander un objet : « Can I have a <b>pencil</b>, please? » Pour dire ce qu'on a : « I've got a ruler. »</p>
+<p>Devant un mot qui commence par une voyelle, on dit <b>an</b> au lieu de a : <b>an</b> eraser, <b>an</b> apple.</p>`,
+  'read-animals': `<p>En anglais, on ne lit pas toujours comme on écrit ! Le <b>ee</b> se dit « i » (sheep), le <b>oo</b> se dit « ou » (goose), le <b>sh</b> se dit « ch » (fish).</p>
+<p>Astuce : regarde la première et la dernière lettre, elles aident beaucoup à reconnaître le mot.</p>`,
+  'read-food': `<p>Quelques mots ressemblent au français : banana, tomato, chocolate, pizza. Ce sont des « mots transparents ».</p>
+<p>Mais attention aux faux amis : <b>chips</b> au Royaume-Uni, ce sont des frites ; nos chips s'appellent <b>crisps</b>.</p>`,
+  'read-clothes': `<p>Le <b>k</b> devant n ne se prononce pas : <b>kn</b>ee (genou) se dit « ni ». Le <b>gh</b> est souvent muet.</p>
+<p>Avec « my » on montre que c'est à soi : my hat, my shoes, my hands.</p>`,
+  'translate': `<p>L'adjectif se place <b>avant</b> le nom : un chat noir = a <b>black</b> cat. L'anglais n'a pas de masculin ni de féminin pour les choses : <b>the</b> sert pour le, la et les.</p>
+<p>Le mot à mot ne marche pas toujours : « j'ai faim » se dit « I'm hungry » (je suis affamé).</p>`,
+  'phrases': `<ul><li>Hello! / Hi! : bonjour, salut.</li>
+<li>What's your name? My name is… : comment t'appelles-tu ? Je m'appelle…</li>
+<li>How old are you? I'm nine. : quel âge as-tu ? J'ai 9 ans.</li>
+<li>Goodbye! / See you! : au revoir, à bientôt.</li></ul>
+<p>La politesse compte beaucoup : please (s'il te plaît), thank you (merci), sorry (pardon).</p>`
+};
+Object.assign(window.PLUS, {
+  /* ---------- CE1 ---------- */
+  'numbers-20': `<p>11 et 12 sont spéciaux : <b>eleven</b>, <b>twelve</b>. De 13 à 19, on ajoute <b>-teen</b> : thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen. 20 = <b>twenty</b>.</p>
+<p>Attention : on écrit fifteen (pas fiveteen) et thirteen (pas threeteen).</p>`,
+  'shapes': `<p>« What shape is it? » (quelle forme est-ce ?) — « It's a <b>star</b>. »</p>
+<p>Avec une couleur, la couleur vient avant : a <b>red</b> heart, a <b>yellow</b> star.</p>`,
+  'toys': `<p>Pour dire ce qu'on a : « I've got a <b>kite</b>. » Pour dire ce qu'on aime : « I like my <b>teddy bear</b>. »</p>
+<p>« Teddy bear » vient du président américain Theodore « Teddy » Roosevelt, à qui on a dédié les premiers nounours.</p>`,
+  'actions': `<p>Pour dire ce qu'on sait faire : « I <b>can</b> swim. » Ce qu'on ne sait pas faire : « I <b>can't</b> fly. »</p>
+<p>Pour donner un ordre, on utilise juste le verbe : « <b>Jump!</b> », « <b>Sit down!</b> », comme dans le jeu « Simon says ».</p>`,
+  'house': `<p>« Where is mum? » — « She's in the <b>kitchen</b>. » On dit <b>in</b> the kitchen, <b>in</b> the garden.</p>
+<p>Room veut dire « pièce » : bed<b>room</b> (la pièce du lit), bath<b>room</b> (la pièce du bain), living <b>room</b>.</p>`,
+  'transport': `<p>On dit « <b>by</b> » pour le moyen de transport : I go to school <b>by bus</b>, by car, by bike. Mais à pied : <b>on foot</b>.</p>
+<p>À Londres, les bus rouges à deux étages s'appellent des <b>double-deckers</b>, et le métro s'appelle <b>the Tube</b>.</p>`,
+  /* ---------- CM2 ---------- */
+  'to-be': `<p>Le verbe <b>to be</b> (être) au présent : I <b>am</b>, you <b>are</b>, he / she / it <b>is</b>, we <b>are</b>, you <b>are</b>, they <b>are</b>.</p>
+<p>À l'oral, on raccourcit : I'm, you're, he's, she's, it's, we're, they're. Pour dire son âge, on utilise be : I'm ten.</p>`,
+  'have-got': `<p><b>Have got</b> veut dire « avoir » (posséder) : I have got = I've got a cat.</p>
+<p>Avec he, she, it, on dit <b>has</b> got : She's got long hair. À la question : « <b>Have</b> you got a pet? » — « Yes, I have. / No, I haven't. »</p>`,
+  'questions': `<ul><li><b>What</b> = quoi, quel · <b>Where</b> = où · <b>When</b> = quand · <b>Who</b> = qui · <b>Why</b> = pourquoi</li>
+<li><b>How</b> = comment · How old = quel âge · How many = combien</li></ul>
+<p>Le mot interrogatif se place toujours au début de la question.</p>`,
+  'time': `<ul><li>Heure pile : <b>o'clock</b> (It's three o'clock).</li>
+<li>Et quart : <b>quarter past</b> · Et demie : <b>half past</b> (half past three = 3 h 30).</li>
+<li>Moins le quart : <b>quarter to</b> l'heure suivante (quarter to four = 3 h 45).</li></ul>
+<p>Les Anglais utilisent surtout les heures de 1 à 12, avec <b>am</b> le matin et <b>pm</b> l'après-midi.</p>`,
+  'ordinals': `<p>Les nombres ordinaux donnent un rang : first, second, third, puis on ajoute <b>-th</b> : fourth, fifth, sixth…</p>
+<p>Pour les dates : « My birthday is on the <b>12th</b> of May » se lit « the twelfth of May ». Attention à l'orthographe : fifth, ninth, twelfth.</p>`,
+  'uk': `<p>Le <b>Royaume-Uni</b> (United Kingdom) réunit 4 nations : l'Angleterre (London), l'Écosse (Edinburgh), le pays de Galles (Cardiff) et l'Irlande du Nord (Belfast).</p>
+<p>Son drapeau, l'<b>Union Jack</b>, mélange les croix de l'Angleterre, de l'Écosse et de l'Irlande. On y roule à gauche et on paie en livres sterling (pounds).</p>`
+});
