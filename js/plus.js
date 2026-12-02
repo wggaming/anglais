@@ -74,3 +74,18 @@ Object.assign(window.PLUS, {
   'uk': `<p>Le <b>Royaume-Uni</b> (United Kingdom) réunit 4 nations : l'Angleterre (London), l'Écosse (Edinburgh), le pays de Galles (Cardiff) et l'Irlande du Nord (Belfast).</p>
 <p>Son drapeau, l'<b>Union Jack</b>, mélange les croix de l'Angleterre, de l'Écosse et de l'Irlande. On y roule à gauche et on paie en livres sterling (pounds).</p>`
 });
+Object.assign(window.PLUS, {
+  /* ---------- CE2 ---------- */
+  'nature': `<p>Pour décrire un paysage : « I can see a <b>tree</b>. » (je vois un arbre). Au pluriel : « I can see three <b>trees</b>. »</p>
+<p>Attention : a leaf → two <b>leaves</b> (le f devient ves).</p>`,
+  'sports': `<p>Pour dire ce qu'on pratique : « I <b>play</b> football » pour les jeux de ballon, mais « I <b>go</b> swimming » pour les activités en -ing, et « I <b>do</b> judo ».</p>
+<p>Le football est né en Angleterre, comme le rugby et le tennis moderne.</p>`,
+  'jobs': `<p>Pour dire un métier, on met <b>a</b> ou <b>an</b> devant : « She is <b>a</b> doctor. », « He is <b>an</b> artist. » (an devant une voyelle).</p>
+<p>La question : « What do you want to be? » (que veux-tu faire plus tard ?) — « I want to be a pilot. »</p>`,
+  'fruits': `<p>Certains fruits se disent souvent au pluriel : <b>grapes</b> (du raisin), <b>cherries</b> (des cerises), <b>blueberries</b> (des myrtilles).</p>
+<p>Les mots en -y font <b>-ies</b> au pluriel : a cherry → two cherries, a strawberry → strawberries.</p>`,
+  'read-toys': `<p>Lis bien le début et la fin du mot. Le son « aï » s'écrit souvent avec un <b>i</b> suivi d'un e muet : k<b>i</b>te, b<b>i</b>ke.</p>
+<p>Le e final ne se prononce pas : il change seulement le son de la voyelle d'avant.</p>`,
+  'read-house': `<p>Beaucoup de pièces se terminent par <b>room</b> (pièce) : bedroom, bathroom, living room. Le <b>oo</b> se lit « ou ».</p>
+<p>Dans kitchen, le <b>t</b> ne s'entend presque pas : on dit « kitch-un ».</p>`
+});

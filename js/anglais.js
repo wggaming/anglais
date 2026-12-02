@@ -1,4 +1,4 @@
-/* Anglais en jeu : CP et CE1 (écouter un mot anglais et toucher l'image), CM1 (écouter, lire, traduire, phrases utiles), CM2 (to be, have got, questions, l'heure, ordinaux, le Royaume-Uni).
+/* Anglais en jeu : CP, CE1 et CE2 (écouter un mot anglais et toucher l'image ; lire au CE2), CM1 (écouter, lire, traduire, phrases utiles), CM2 (to be, have got, questions, l'heure, ordinaux, le Royaume-Uni).
    Chaque thème : [emoji, mot anglais, mot français]. La voix anglaise est celle de l'appareil (en-GB de préférence). */
 (function () {
   'use strict';
@@ -22,6 +22,10 @@
     actions: [['🏃', 'run', 'courir'], ['🤸', 'jump', 'sauter'], ['🏊', 'swim', 'nager'], ['💃', 'dance', 'danser'], ['🎤', 'sing', 'chanter'], ['😴', 'sleep', 'dormir'], ['📖', 'read', 'lire'], ['✍️', 'write', 'écrire'], ['🧗', 'climb', 'grimper'], ['🍽️', 'eat', 'manger']],
     maison: [['🛏️', 'bedroom', 'chambre'], ['🍳', 'kitchen', 'cuisine'], ['🛁', 'bathroom', 'salle de bains'], ['🛋️', 'living room', 'salon'], ['🌳', 'garden', 'jardin'], ['🚪', 'door', 'porte'], ['🪟', 'window', 'fenêtre'], ['🏠', 'house', 'maison']],
     transports: [['🚗', 'car', 'voiture'], ['🚌', 'bus', 'bus'], ['🚆', 'train', 'train'], ['✈️', 'plane', 'avion'], ['⛵', 'boat', 'bateau'], ['🚲', 'bike', 'vélo'], ['🚁', 'helicopter', 'hélicoptère'], ['🚜', 'tractor', 'tracteur'], ['🚀', 'rocket', 'fusée']],
+    nature: [['🌳', 'tree', 'arbre'], ['🌸', 'flower', 'fleur'], ['☀️', 'sun', 'soleil'], ['🌙', 'moon', 'lune'], ['⭐', 'star', 'étoile'], ['🌊', 'sea', 'mer'], ['⛰️', 'mountain', 'montagne'], ['🍃', 'leaf', 'feuille'], ['🌈', 'rainbow', 'arc-en-ciel'], ['🪨', 'rock', 'rocher']],
+    sports: [['⚽', 'football', 'football'], ['🎾', 'tennis', 'tennis'], ['🏊', 'swimming', 'natation'], ['🚴', 'cycling', 'vélo'], ['🏀', 'basketball', 'basket'], ['🏉', 'rugby', 'rugby'], ['⛷️', 'skiing', 'ski'], ['🥋', 'judo', 'judo'], ['🤸', 'gymnastics', 'gymnastique'], ['🐎', 'horse riding', 'équitation']],
+    metiers: [['🧑‍⚕️', 'doctor', 'médecin'], ['🧑‍🏫', 'teacher', 'enseignant'], ['🧑‍🌾', 'farmer', 'agriculteur'], ['🧑‍🍳', 'cook', 'cuisinier'], ['👮', 'police officer', 'policier'], ['🧑‍🚒', 'firefighter', 'pompier'], ['🧑‍✈️', 'pilot', 'pilote'], ['🧑‍🔧', 'mechanic', 'mécanicien'], ['🧑‍🎨', 'artist', 'artiste'], ['🧑‍🚀', 'astronaut', 'astronaute']],
+    fruits: [['🍇', 'grapes', 'raisin'], ['🍐', 'pear', 'poire'], ['🍒', 'cherries', 'cerises'], ['🍋', 'lemon', 'citron'], ['🍍', 'pineapple', 'ananas'], ['🍉', 'watermelon', 'pastèque'], ['🍑', 'peach', 'pêche'], ['🥝', 'kiwi', 'kiwi'], ['🥥', 'coconut', 'noix de coco'], ['🫐', 'blueberries', 'myrtilles']],
     phrases: [['👋', 'Hello!', 'Bonjour !'], ['👋', 'Goodbye!', 'Au revoir !'], ['🙂', 'How are you?', 'Comment vas-tu ?'], ['😀', 'I\'m fine, thank you.', 'Je vais bien, merci.'], ['🏷️', 'What\'s your name?', 'Comment t\'appelles-tu ?'], ['🙋', 'My name is Tom.', 'Je m\'appelle Tom.'], ['🎂', 'How old are you?', 'Quel âge as-tu ?'], ['🔟', 'I\'m ten.', 'J\'ai dix ans.'], ['🏠', 'Where do you live?', 'Où habites-tu ?'], ['❤️', 'I like chocolate.', 'J\'aime le chocolat.'], ['👎', 'I don\'t like carrots.', 'Je n\'aime pas les carottes.'], ['🙏', 'Please.', 'S\'il te plaît.'], ['🙏', 'Thank you!', 'Merci !'], ['🌦️', 'What\'s the weather like?', 'Quel temps fait-il ?'], ['🎨', 'What colour is it?', 'De quelle couleur est-ce ?'], ['🤫', 'Be quiet, please.', 'Silence, s\'il vous plaît.'], ['🪑', 'Sit down, please.', 'Assieds-toi, s\'il te plaît.'], ['🧍', 'Stand up!', 'Lève-toi !'], ['🕒', 'What time is it?', 'Quelle heure est-il ?'], ['🐶', 'Have you got a pet?', 'As-tu un animal ?']]
   };
   var DIZ = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
@@ -82,6 +86,14 @@
     { id: 'house', niv: 'CE1', emoji: '🏠', titre: 'My house', desc: 'Les pièces de la maison', lang: 'en', gen: ecouter('maison') },
     { id: 'transport', niv: 'CE1', emoji: '🚌', titre: 'Transport', desc: 'Les moyens de transport', lang: 'en', gen: ecouter('transports') },
 
+    /* ===================== CE2 ===================== */
+    { id: 'nature', niv: 'CE2', emoji: '🌳', titre: 'Nature', desc: 'Arbre, fleur, mer, montagne', lang: 'en', gen: ecouter('nature') },
+    { id: 'sports', niv: 'CE2', emoji: '⚽', titre: 'Sports', desc: 'Les sports', lang: 'en', gen: ecouter('sports') },
+    { id: 'jobs', niv: 'CE2', emoji: '🧑‍🚒', titre: 'Jobs', desc: 'Les métiers', lang: 'en', gen: ecouter('metiers') },
+    { id: 'fruits', niv: 'CE2', emoji: '🍍', titre: 'Fruits', desc: 'Les fruits', lang: 'en', gen: ecouter('fruits') },
+    { id: 'read-toys', niv: 'CE2', emoji: '🪁', titre: 'Lire : toys', desc: 'Le mot anglais du jouet', lang: 'en', gen: lire('jouets') },
+    { id: 'read-house', niv: 'CE2', emoji: '🛋️', titre: 'Lire : my house', desc: 'Le mot anglais de la pièce', lang: 'en', gen: lire('maison') },
+
     /* ===================== CM1 ===================== */
     { id: 'days', niv: 'CM1', emoji: '📅', titre: 'Les jours', desc: 'Monday, Tuesday…', lang: 'en', gen: traduire(['jours'], 'en') },
     { id: 'numbers-100', niv: 'CM1', emoji: '💯', titre: 'Numbers to 100', desc: 'J\'entends, j\'écris le nombre', lang: 'en',
@@ -108,5 +120,5 @@
       gen: function (R) { var x = R.un(UK); return { cle: 'uk' + x[1], vis: '<span style="font-size:48px">' + x[0] + '</span>', q: esc(x[1]), dit: x[1], rep: x[2], choix: R.mel([x[2]].concat(x[3])).map(function (c) { return { t: esc(c), v: c, dit: c }; }), ecouteChoix: true, cols: 2, expl: esc(x[4]) }; } }
   ];
 
-  window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CM1', 'CM2'], ateliers: A };
+  window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
 })();
