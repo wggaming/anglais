@@ -46,8 +46,8 @@
 
   var A = [
     /* ===================== CP ===================== */
-    { id: 'colors', niv: 'CP', emoji: '🎨', titre: 'Colors', desc: 'Les couleurs', gratuit: true, lang: 'en', gen: ecouter('couleurs') },
-    { id: 'numbers', niv: 'CP', emoji: '🔢', titre: 'Numbers', desc: 'Les nombres de 1 à 10', gratuit: true, lang: 'en', gen: ecouter('nombres') },
+    { id: 'colors', niv: 'CP', emoji: '🎨', titre: 'Colors', desc: 'Les couleurs', lang: 'en', gen: ecouter('couleurs') },
+    { id: 'numbers', niv: 'CP', emoji: '🔢', titre: 'Numbers', desc: 'Les nombres de 1 à 10', lang: 'en', gen: ecouter('nombres') },
     { id: 'animals', niv: 'CP', emoji: '🐶', titre: 'Animals', desc: 'Les animaux', lang: 'en', gen: ecouter('animaux') },
     { id: 'body', niv: 'CP', emoji: '✋', titre: 'My body', desc: 'Le corps', lang: 'en', gen: ecouter('corps') },
     { id: 'food', niv: 'CP', emoji: '🍎', titre: 'Food', desc: 'La nourriture', lang: 'en', gen: ecouter('nourriture') },
@@ -57,7 +57,7 @@
     { id: 'feelings', niv: 'CP', emoji: '😀', titre: 'Feelings', desc: 'Les émotions', lang: 'en', gen: ecouter('emotions') },
 
     /* ===================== CM1 ===================== */
-    { id: 'days', niv: 'CM1', emoji: '📅', titre: 'Les jours', desc: 'Monday, Tuesday…', gratuit: true, lang: 'en', gen: traduire(['jours'], 'en') },
+    { id: 'days', niv: 'CM1', emoji: '📅', titre: 'Les jours', desc: 'Monday, Tuesday…', lang: 'en', gen: traduire(['jours'], 'en') },
     { id: 'numbers-100', niv: 'CM1', emoji: '💯', titre: 'Numbers to 100', desc: 'J\'entends, j\'écris le nombre', lang: 'en',
       gen: function (R) { var n = R.ent(11, 100); return { cle: 'n' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute le nombre en anglais et écris-le en chiffres.', dit: [['Écoute.', 'fr'], [en(n), 'en']], rep: n, saisie: 'nombre', expl: n + ' = ' + en(n) }; } },
     { id: 'months', niv: 'CM1', emoji: '🗓️', titre: 'Les mois', desc: 'January, February…', lang: 'en', gen: traduire(['mois'], 'en') },
