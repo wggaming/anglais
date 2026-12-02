@@ -59,7 +59,7 @@
     /* ===================== CM1 ===================== */
     { id: 'days', niv: 'CM1', emoji: '📅', titre: 'Les jours', desc: 'Monday, Tuesday…', lang: 'en', gen: traduire(['jours'], 'en') },
     { id: 'numbers-100', niv: 'CM1', emoji: '💯', titre: 'Numbers to 100', desc: 'J\'entends, j\'écris le nombre', lang: 'en',
-      gen: function (R) { var n = R.ent(11, 100); return { cle: 'n' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute le nombre en anglais et écris-le en chiffres.', dit: [['Écoute.', 'fr'], [en(n), 'en']], rep: n, saisie: 'nombre', expl: n + ' = ' + en(n) }; } },
+      gen: function (R) { var n = R.ent(11, 100); return { cle: 'n' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute le nombre en anglais et écris-le en chiffres.', dit: en(n), rep: n, saisie: 'nombre', expl: n + ' = ' + en(n) }; } },
     { id: 'months', niv: 'CM1', emoji: '🗓️', titre: 'Les mois', desc: 'January, February…', lang: 'en', gen: traduire(['mois'], 'en') },
     { id: 'school', niv: 'CM1', emoji: '🎒', titre: 'At school', desc: 'Les objets de la classe', lang: 'en', gen: lire('ecole') },
     { id: 'read-animals', niv: 'CM1', emoji: '🦁', titre: 'Lire : animals', desc: 'Le mot anglais de l\'image', lang: 'en', gen: lire('animaux') },
