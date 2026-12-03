@@ -1,5 +1,16 @@
 /* « Aller plus loin » : la règle ou l'astuce derrière chaque jeu, repliée sous le jeu (ouverte seulement si on la touche). */
 window.PLUS = {
+  /* ---------- Noël (en tête de chaque classe en décembre) ---------- */
+  'christmas': `<p>Au Royaume-Uni, le Père Noël s'appelle <b>Father Christmas</b> ; aux États-Unis, <b>Santa Claus</b> (ou Santa).</p>
+<p>Les enfants accrochent une grande chaussette, le <b>stocking</b>, pour qu'il la remplisse de cadeaux pendant la nuit du 24 au 25 décembre.</p>`,
+  'christmas-ce1': `<p>Pour souhaiter Noël : « <b>Merry Christmas!</b> ». Pour le Nouvel An : « <b>Happy New Year!</b> ».</p>
+<p>Au pluriel, on ajoute un s : a present → two presents, a star → two stars. Mais a reindeer → two <b>reindeer</b> (pas de s) !</p>`,
+  'read-christmas': `<p>Le 25 décembre s'appelle <b>Christmas Day</b>. Au Royaume-Uni, le lendemain, le 26, est aussi un jour férié : <b>Boxing Day</b>.</p>
+<p>Sur la table de Noël anglaise, on tire des <b>Christmas crackers</b> : des papillotes qui claquent et contiennent une couronne en papier et une blague.</p>`,
+  'christmas-phrases': `<p>« Merry Christmas! » se dit avant et le jour de Noël. Après, on passe à « <b>Happy New Year!</b> ».</p>
+<p>Pour remercier d'un cadeau : « <b>Thank you for the present!</b> ». Et pour répondre : « <b>You're welcome!</b> » (de rien).</p>`,
+  'christmas-say': `<p>Avec <b>I</b>, <b>you</b>, <b>we</b>, <b>they</b>, le verbe ne change pas : I hang up my stocking, we decorate the tree.</p>
+<p>Avec <b>he</b>, <b>she</b> ou <b>it</b>, on ajoute un s : Father Christmas <b>comes</b> at night, it <b>snows</b>. Au présent en cours : « It's snowing! » (il est en train de neiger).</p>`,
   /* ---------- CP ---------- */
   'colors': `<p>En anglais, la couleur se place <b>avant</b> le nom : a <b>red</b> apple (une pomme rouge), a <b>blue</b> car.</p>
 <p>Et elle ne change jamais : two red apples, sans s à red. Au Royaume-Uni on écrit <i>colour</i>, aux États-Unis <i>color</i>.</p>`,

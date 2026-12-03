@@ -26,6 +26,8 @@
     sports: [['⚽', 'football', 'football'], ['🎾', 'tennis', 'tennis'], ['🏊', 'swimming', 'natation'], ['🚴', 'cycling', 'vélo'], ['🏀', 'basketball', 'basket'], ['🏉', 'rugby', 'rugby'], ['⛷️', 'skiing', 'ski'], ['🥋', 'judo', 'judo'], ['🤸', 'gymnastics', 'gymnastique'], ['🐎', 'horse riding', 'équitation']],
     metiers: [['🧑‍⚕️', 'doctor', 'médecin'], ['🧑‍🏫', 'teacher', 'enseignant'], ['🧑‍🌾', 'farmer', 'agriculteur'], ['🧑‍🍳', 'cook', 'cuisinier'], ['👮', 'police officer', 'policier'], ['🧑‍🚒', 'firefighter', 'pompier'], ['🧑‍✈️', 'pilot', 'pilote'], ['🧑‍🔧', 'mechanic', 'mécanicien'], ['🧑‍🎨', 'artist', 'artiste'], ['🧑‍🚀', 'astronaut', 'astronaute']],
     fruits: [['🍇', 'grapes', 'raisin'], ['🍐', 'pear', 'poire'], ['🍒', 'cherries', 'cerises'], ['🍋', 'lemon', 'citron'], ['🍍', 'pineapple', 'ananas'], ['🍉', 'watermelon', 'pastèque'], ['🍑', 'peach', 'pêche'], ['🥝', 'kiwi', 'kiwi'], ['🥥', 'coconut', 'noix de coco'], ['🫐', 'blueberries', 'myrtilles']],
+    noel: [['🎄', 'Christmas tree', 'sapin de Noël'], ['🎅', 'Father Christmas', 'le Père Noël'], ['🎁', 'present', 'cadeau'], ['⭐', 'star', 'étoile'], ['❄️', 'snow', 'neige'], ['⛄', 'snowman', 'bonhomme de neige'], ['🔔', 'bell', 'cloche'], ['🕯️', 'candle', 'bougie'], ['🦌', 'reindeer', 'renne'], ['🧦', 'stocking', 'chaussette de Noël'], ['🛷', 'sleigh', 'traîneau'], ['🧝', 'elf', 'lutin']],
+    noelPhrases: [['🎄', 'Merry Christmas!', 'Joyeux Noël !'], ['🎉', 'Happy New Year!', 'Bonne année !'], ['🎁', 'Here is your present.', 'Voici ton cadeau.'], ['🙏', 'Thank you for the present!', 'Merci pour le cadeau !'], ['❄️', 'It\'s snowing!', 'Il neige !'], ['🎅', 'Father Christmas is coming tonight.', 'Le Père Noël passe ce soir.'], ['🍽️', 'Christmas dinner is ready.', 'Le repas de Noël est prêt.'], ['🎄', 'We decorate the tree.', 'Nous décorons le sapin.'], ['🧦', 'I hang up my stocking.', 'J\'accroche ma chaussette.'], ['💌', 'I write a letter to Father Christmas.', 'J\'écris une lettre au Père Noël.']],
     phrases: [['👋', 'Hello!', 'Bonjour !'], ['👋', 'Goodbye!', 'Au revoir !'], ['🙂', 'How are you?', 'Comment vas-tu ?'], ['😀', 'I\'m fine, thank you.', 'Je vais bien, merci.'], ['🏷️', 'What\'s your name?', 'Comment t\'appelles-tu ?'], ['🙋', 'My name is Tom.', 'Je m\'appelle Tom.'], ['🎂', 'How old are you?', 'Quel âge as-tu ?'], ['🔟', 'I\'m ten.', 'J\'ai dix ans.'], ['🏠', 'Where do you live?', 'Où habites-tu ?'], ['❤️', 'I like chocolate.', 'J\'aime le chocolat.'], ['👎', 'I don\'t like carrots.', 'Je n\'aime pas les carottes.'], ['🙏', 'Please.', 'S\'il te plaît.'], ['🙏', 'Thank you!', 'Merci !'], ['🌦️', 'What\'s the weather like?', 'Quel temps fait-il ?'], ['🎨', 'What colour is it?', 'De quelle couleur est-ce ?'], ['🤫', 'Be quiet, please.', 'Silence, s\'il vous plaît.'], ['🪑', 'Sit down, please.', 'Assieds-toi, s\'il te plaît.'], ['🧍', 'Stand up!', 'Lève-toi !'], ['🕒', 'What time is it?', 'Quelle heure est-il ?'], ['🐶', 'Have you got a pet?', 'As-tu un animal ?']]
   };
   var DIZ = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
@@ -68,6 +70,7 @@
 
   var A = [
     /* ===================== CP ===================== */
+    { id: 'christmas', niv: 'CP', emoji: '🎄', titre: 'Christmas', desc: 'Les mots de Noël', lang: 'en', gen: ecouter('noel') },
     { id: 'colors', niv: 'CP', emoji: '🎨', titre: 'Colors', desc: 'Les couleurs', lang: 'en', gen: ecouter('couleurs') },
     { id: 'numbers', niv: 'CP', emoji: '🔢', titre: 'Numbers', desc: 'Les nombres de 1 à 10', lang: 'en', gen: ecouter('nombres') },
     { id: 'animals', niv: 'CP', emoji: '🐶', titre: 'Animals', desc: 'Les animaux', lang: 'en', gen: ecouter('animaux') },
@@ -79,6 +82,7 @@
     { id: 'feelings', niv: 'CP', emoji: '😀', titre: 'Feelings', desc: 'Les émotions', lang: 'en', gen: ecouter('emotions') },
 
     /* ===================== CE1 ===================== */
+    { id: 'christmas-ce1', niv: 'CE1', emoji: '🎅', titre: 'Christmas', desc: 'Les mots de Noël', lang: 'en', gen: ecouter('noel') },
     { id: 'numbers-20', niv: 'CE1', emoji: '🔢', titre: 'Numbers 11 to 20', desc: 'Les nombres de 11 à 20', lang: 'en', gen: ecouter('nombres20') },
     { id: 'shapes', niv: 'CE1', emoji: '⭐', titre: 'Shapes', desc: 'Les formes', lang: 'en', gen: ecouter('formes') },
     { id: 'toys', niv: 'CE1', emoji: '🧸', titre: 'Toys', desc: 'Les jouets', lang: 'en', gen: ecouter('jouets') },
@@ -87,6 +91,7 @@
     { id: 'transport', niv: 'CE1', emoji: '🚌', titre: 'Transport', desc: 'Les moyens de transport', lang: 'en', gen: ecouter('transports') },
 
     /* ===================== CE2 ===================== */
+    { id: 'read-christmas', niv: 'CE2', emoji: '🎁', titre: 'Lire : Christmas', desc: 'Le mot anglais de Noël', lang: 'en', gen: lire('noel') },
     { id: 'nature', niv: 'CE2', emoji: '🌳', titre: 'Nature', desc: 'Arbre, fleur, mer, montagne', lang: 'en', gen: ecouter('nature') },
     { id: 'sports', niv: 'CE2', emoji: '⚽', titre: 'Sports', desc: 'Les sports', lang: 'en', gen: ecouter('sports') },
     { id: 'jobs', niv: 'CE2', emoji: '🧑‍🚒', titre: 'Jobs', desc: 'Les métiers', lang: 'en', gen: ecouter('metiers') },
@@ -95,6 +100,7 @@
     { id: 'read-house', niv: 'CE2', emoji: '🛋️', titre: 'Lire : my house', desc: 'Le mot anglais de la pièce', lang: 'en', gen: lire('maison') },
 
     /* ===================== CM1 ===================== */
+    { id: 'christmas-phrases', niv: 'CM1', emoji: '🎄', titre: 'Merry Christmas!', desc: 'Les phrases de Noël', lang: 'en', gen: traduire(['noelPhrases'], 'fr') },
     { id: 'days', niv: 'CM1', emoji: '📅', titre: 'Les jours', desc: 'Monday, Tuesday…', lang: 'en', gen: traduire(['jours'], 'en') },
     { id: 'numbers-100', niv: 'CM1', emoji: '💯', titre: 'Numbers to 100', desc: 'J\'entends, j\'écris le nombre', lang: 'en',
       gen: function (R) { var n = R.ent(11, 100); return { cle: 'n' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute le nombre en anglais et écris-le en chiffres.', dit: en(n), rep: n, saisie: 'nombre', expl: n + ' = ' + en(n) }; } },
@@ -107,6 +113,7 @@
     { id: 'phrases', niv: 'CM1', emoji: '💬', titre: 'Phrases utiles', desc: 'Hello! How are you?', lang: 'en', gen: traduire(['phrases'], 'fr') },
 
     /* ===================== CM2 ===================== */
+    { id: 'christmas-say', niv: 'CM2', emoji: '🎅', titre: 'Say it in English', desc: 'Souhaiter Noël en anglais', lang: 'en', gen: traduire(['noelPhrases'], 'en') },
     { id: 'to-be', niv: 'CM2', emoji: '🙂', titre: 'Am, is, are', desc: 'Le verbe to be', lang: 'en', gen: trou(BE, 'Complète avec le verbe « to be ».', 3) },
     { id: 'have-got', niv: 'CM2', emoji: '🎁', titre: 'Have got, has got', desc: 'Dire ce qu\'on a', lang: 'en', gen: trou(HAVE, 'Have ou has ?', 2) },
     { id: 'questions', niv: 'CM2', emoji: '❓', titre: 'Question words', desc: 'What, where, when, who, how', lang: 'en', gen: trou(QUEST, 'Quel mot commence la question ?', 3) },
