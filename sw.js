@@ -2,7 +2,7 @@
    Pages et scripts : réseau d'abord (toujours la dernière version), cache si pas de réseau. Polices : cache d'abord.
    Ne touche ni aux statistiques (stats.js, GoatCounter), ni au paiement ni aux codes (autres domaines, requêtes POST). */
 var CACHE = 'anglais-v5';
-var BASE = ["/", "/anglais-ce1.html", "/anglais-ce2.html", "/anglais-cm1.html", "/anglais-cm2.html", "/anglais-cp.html", "/fille-au-pair-anglais.html", "/index.html", "/legal.html", "/noel-en-anglais.html", "/ecran-accueil.js", "/jeux.css", "/js/anglais.js", "/js/commun.js", "/js/moteur.js", "/js/plus.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
+var BASE = ["/", "/anglais-ce1.html", "/anglais-ce2.html", "/anglais-cm1.html", "/anglais-cm2.html", "/anglais-cp.html", "/fille-au-pair-anglais.html", "/index.html", "/legal.html", "/noel-en-anglais.html", "/ecran-accueil.js", "/jeux.css", "/js/anglais.js", "/js/commun.js", "/js/fidelite.js", "/js/moteur.js", "/js/plus.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(BASE.map(function (u) { return c.add(u).catch(function () {}); }));
