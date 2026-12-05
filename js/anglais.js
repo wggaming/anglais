@@ -68,6 +68,12 @@
   var ORD = [['1st', 'first'], ['2nd', 'second'], ['3rd', 'third'], ['4th', 'fourth'], ['5th', 'fifth'], ['6th', 'sixth'], ['7th', 'seventh'], ['8th', 'eighth'], ['9th', 'ninth'], ['10th', 'tenth'], ['12th', 'twelfth'], ['20th', 'twentieth'], ['21st', 'twenty-first'], ['31st', 'thirty-first']];
   var UK = [['🇬🇧', 'What is the capital of the United Kingdom?', 'London', ['Paris', 'Dublin', 'Edinburgh'], 'Londres est la capitale du Royaume-Uni (et de l\'Angleterre).'], ['🏴󠁧󠁢󠁳󠁣󠁴󠁿', 'What is the capital of Scotland?', 'Edinburgh', ['London', 'Cardiff', 'Belfast'], 'Édimbourg, capitale de l\'Écosse.'], ['🏴󠁧󠁢󠁷󠁬󠁳󠁿', 'What is the capital of Wales?', 'Cardiff', ['Edinburgh', 'London', 'Dublin'], 'Cardiff, capitale du pays de Galles.'], ['🇮🇪', 'What is the capital of Ireland?', 'Dublin', ['Belfast', 'London', 'Cardiff'], 'Dublin, capitale de l\'Irlande (pays indépendant).'], ['🇺🇸', 'What is the capital of the USA?', 'Washington', ['New York', 'London', 'Ottawa'], 'Washington (pas New York !).'], ['👑', 'Who lives in Buckingham Palace?', 'the King', ['the President', 'the Prime Minister', 'Harry Potter'], 'Le roi du Royaume-Uni, Charles III, a pour résidence officielle Buckingham Palace, à Londres.'], ['🕰️', 'What is Big Ben?', 'a big bell', ['a big bus', 'a big boat', 'a big bridge'], 'Big Ben est la grosse cloche de la tour de l\'horloge, à Londres.'], ['🚌', 'What colour are London buses?', 'red', ['blue', 'green', 'yellow'], 'Les bus à impériale (double-deckers) de Londres sont rouges.'], ['🍵', 'At 5 o\'clock, British people drink…', 'tea', ['coffee', 'milk', 'juice'], 'Le thé de 5 heures (afternoon tea).'], ['🚗', 'In the UK, people drive on the…', 'left', ['right', 'middle', 'top'], 'Au Royaume-Uni, on roule à gauche.']];
 
+  /* ---------- nouveaux jeux CP et CM1 (langues vivantes : saluer, remercier, comprendre les consignes de la classe, exprimer ses goûts) ---------- */
+  T.salut = [['👋', 'Hello!', 'bonjour, salut'], ['🚶', 'Goodbye!', 'au revoir'], ['🙏', 'Thank you!', 'merci'], ['🌙', 'Good night!', 'bonne nuit'], ['🌅', 'Good morning!', 'bonjour, le matin'], ['😔', 'Sorry!', 'pardon'], ['👍', 'Yes!', 'oui'], ['👎', 'No!', 'non'], ['🎂', 'Happy birthday!', 'joyeux anniversaire']];
+  T.consignes = [['🧍', 'Stand up!', 'lève-toi'], ['🪑', 'Sit down!', 'assieds-toi'], ['👂', 'Listen!', 'écoute'], ['👀', 'Look!', 'regarde'], ['🤫', 'Be quiet!', 'silence'], ['📖', 'Open your book!', 'ouvre ton livre'], ['🖍️', 'Draw!', 'dessine'], ['🎤', 'Sing!', 'chante'], ['👏', 'Clap your hands!', 'tape dans tes mains'], ['🙋', 'Raise your hand!', 'lève la main'], ['🔁', 'Repeat!', 'répète']];
+  T.classe = [['📖', 'Open your book.', 'Ouvre ton livre.'], ['📕', 'Close your book.', 'Ferme ton livre.'], ['🔁', 'Listen and repeat.', 'Écoute et répète.'], ['🙋', 'Raise your hand.', 'Lève la main.'], ['❓', 'I don\'t understand.', 'Je ne comprends pas.'], ['🔊', 'Can you repeat, please?', 'Peux-tu répéter, s\'il te plaît ?'], ['🗣️', 'How do you say this in English?', 'Comment dit-on cela en anglais ?'], ['🚻', 'Can I go to the toilet, please?', 'Puis-je aller aux toilettes, s\'il te plaît ?'], ['👥', 'Work in pairs.', 'Travaillez par deux.'], ['✏️', 'Take out your pencil.', 'Sors ton crayon.'], ['🧹', 'Tidy up, please.', 'Rangez, s\'il vous plaît.'], ['🚪', 'Close the door, please.', 'Ferme la porte, s\'il te plaît.']];
+  var GOUTS = [['🍎', 'apples', 'les pommes'], ['🍌', 'bananas', 'les bananes'], ['🥕', 'carrots', 'les carottes'], ['🍕', 'pizza', 'la pizza'], ['🧀', 'cheese', 'le fromage'], ['🍫', 'chocolate', 'le chocolat'], ['🍓', 'strawberries', 'les fraises'], ['🥛', 'milk', 'le lait'], ['🍦', 'ice cream', 'la glace'], ['🥚', 'eggs', 'les œufs'], ['🐟', 'fish', 'le poisson'], ['🍞', 'bread', 'le pain']];
+
   var A = [
     /* ===================== CP ===================== */
     { id: 'christmas', niv: 'CP', emoji: '🎄', titre: 'Christmas', desc: 'Les mots de Noël', lang: 'en', gen: ecouter('noel') },
@@ -80,6 +86,13 @@
     { id: 'family', niv: 'CP', emoji: '👨‍👩‍👧', titre: 'Family', desc: 'La famille', lang: 'en', gen: ecouter('famille') },
     { id: 'weather', niv: 'CP', emoji: '🌦️', titre: 'Weather', desc: 'La météo', lang: 'en', gen: ecouter('meteo') },
     { id: 'feelings', niv: 'CP', emoji: '😀', titre: 'Feelings', desc: 'Les émotions', lang: 'en', gen: ecouter('emotions') },
+
+    { id: 'hello', niv: 'CP', emoji: '👋', titre: 'Hello!', desc: 'Saluer, remercier', lang: 'en',
+      gen: function (R) { var l = T.salut, m = R.un(l), leurres = R.tirer(l, 3, m);
+        return { cle: 'sa' + m[1], vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche ce que ça veut dire.', dit: [['Écoute.', 'fr'], [m[1], 'en']], rep: m[1],
+          choix: R.mel([m].concat(leurres)).map(function (x) { return { t: grand(x[0]) + '<div class="petit">' + esc(x[2]) + '</div>', v: x[1], dit: x[1] }; }),
+          expl: '« ' + esc(m[1]) + ' » veut dire « ' + esc(m[2]) + ' ».' }; } },
+    { id: 'classroom', niv: 'CP', emoji: '🧍', titre: 'Stand up!', desc: 'Les consignes de la classe', lang: 'en', gen: ecouter('consignes') },
 
     /* ===================== CE1 ===================== */
     { id: 'christmas-ce1', niv: 'CE1', emoji: '🎅', titre: 'Christmas', desc: 'Les mots de Noël', lang: 'en', gen: ecouter('noel') },
@@ -111,6 +124,13 @@
     { id: 'read-clothes', niv: 'CM1', emoji: '🧥', titre: 'Lire : clothes et body', desc: 'Vêtements et corps', lang: 'en', gen: function (R) { return lire(R.ent(0, 1) ? 'vetements' : 'corps')(R); } },
     { id: 'translate', niv: 'CM1', emoji: '🔁', titre: 'Traduire', desc: 'Du français vers l\'anglais', lang: 'en', gen: traduire(['couleurs', 'animaux', 'famille', 'emotions', 'meteo'], 'en') },
     { id: 'phrases', niv: 'CM1', emoji: '💬', titre: 'Phrases utiles', desc: 'Hello! How are you?', lang: 'en', gen: traduire(['phrases'], 'fr') },
+
+    { id: 'likes', niv: 'CM1', emoji: '😋', titre: 'I like, I don\'t like', desc: 'Dire ce qu\'on aime', lang: 'en',
+      gen: function (R) { var m = R.un(GOUTS), aime = R.ent(0, 1);
+        if (R.ent(0, 2) === 0) return { cle: 'dy' + m[1] + aime, vis: grand(m[0]) + ' ' + grand(aime ? '👍' : '👎') + '<div class="ph">Do you like ' + esc(m[1]) + '?</div>', q: 'Que répond l\'enfant ?', dit: 'Do you like ' + m[1] + '?', rep: aime ? 'Yes, I do.' : 'No, I don\'t.', choix: ['Yes, I do.', 'No, I don\'t.'].map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 1, expl: 'Do you like…? Oui : <b>Yes, I do.</b> Non : <b>No, I don\'t.</b>' };
+        var autre = R.un(GOUTS.filter(function (x) { return x !== m; })), ph = function (a, g) { return (a ? 'I like ' : 'I don\'t like ') + g[1] + '.'; }, bonne = ph(aime, m);
+        return { cle: 'lk' + m[1] + aime, vis: grand(m[0]) + ' ' + grand(aime ? '😋' : '🤢'), q: 'Quelle phrase va avec l\'image ?', rep: bonne, choix: R.mel([bonne, ph(!aime, m), ph(aime, autre), ph(!aime, autre)]).map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 1, expl: '<b>' + esc(bonne) + '</b> = ' + (aime ? 'J\'aime ' : 'Je n\'aime pas ') + esc(m[2]) + '.' }; } },
+    { id: 'classroom-en', niv: 'CM1', emoji: '🏫', titre: 'Classroom English', desc: 'Parler en classe', lang: 'en', gen: function (R) { return traduire(['classe'], R.ent(0, 1) ? 'fr' : 'en')(R); } },
 
     /* ===================== CM2 ===================== */
     { id: 'christmas-say', niv: 'CM2', emoji: '🎅', titre: 'Say it in English', desc: 'Souhaiter Noël en anglais', lang: 'en', gen: traduire(['noelPhrases'], 'en') },
