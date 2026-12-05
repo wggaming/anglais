@@ -100,3 +100,18 @@ Object.assign(window.PLUS, {
   'read-house': `<p>Beaucoup de pièces se terminent par <b>room</b> (pièce) : bedroom, bathroom, living room. Le <b>oo</b> se lit « ou ».</p>
 <p>Dans kitchen, le <b>t</b> ne s'entend presque pas : on dit « kitch-un ».</p>`
 });
+
+Object.assign(window.PLUS, {
+  /* ---------- nouveaux jeux CP et CM1 ---------- */
+  'hello': `<ul><li><b>Hello!</b> : bonjour, salut. <b>Good morning!</b> : bonjour, le matin. <b>Good night!</b> : bonne nuit, avant d'aller dormir.</li>
+<li><b>Goodbye!</b> : au revoir. <b>Thank you!</b> : merci. <b>Sorry!</b> : pardon.</li>
+<li><b>Happy birthday!</b> : joyeux anniversaire.</li></ul>`,
+  'classroom': `<p>Les consignes de la classe en anglais : <b>Stand up!</b> (lève-toi), <b>Sit down!</b> (assieds-toi), <b>Listen!</b> (écoute), <b>Look!</b> (regarde), <b>Be quiet!</b> (silence), <b>Raise your hand!</b> (lève la main), <b>Repeat!</b> (répète).</p>
+<p>Pour s'entraîner, on peut jouer à « Simon says » : on fait le geste seulement si la consigne commence par « Simon says ».</p>`,
+  'likes': `<ul><li><b>I like</b> chocolate. = J'aime le chocolat.</li>
+<li><b>I don't like</b> carrots. = Je n'aime pas les carottes. (don't = do not)</li>
+<li><b>Do you like</b> pizza? → <b>Yes, I do.</b> / <b>No, I don't.</b></li></ul>
+<p>Attention : en anglais, on ne met pas « the » pour parler de ce qu'on aime en général : I like apples (et non « I like the apples »).</p>`,
+  'classroom-en': `<p>Des phrases utiles en classe : <b>I don't understand.</b> (je ne comprends pas), <b>Can you repeat, please?</b> (peux-tu répéter ?), <b>How do you say this in English?</b> (comment dit-on cela en anglais ?), <b>Can I go to the toilet, please?</b></p>
+<p>Et les consignes du maître ou de la maîtresse : <b>Open / Close your book</b>, <b>Listen and repeat</b>, <b>Work in pairs</b> (par deux), <b>Tidy up</b> (rangez).</p>`
+});
