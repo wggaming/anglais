@@ -157,5 +157,25 @@ Object.assign(window.PLUS, {
 <p>Au pluriel, on ajoute souvent un <b>s</b> : one apple, two apples.</p>`,
   'what-colour': `<p>What colour is it? = De quelle couleur est-ce ? — It's yellow. Pour plusieurs choses : What colour are the grapes? — They're purple.</p>`,
   'big-small': `<p><b>big</b> = grand, gros ; <b>small</b> = petit. En anglais, l'adjectif se place avant le nom : a big dog, a small cat.</p>`,
-  'answer-me': `<ul><li>What's your name? — My name is Lily.</li><li>How old are you? — I'm six.</li><li>How are you? — I'm fine, thank you.</li><li>What's your favourite colour? — My favourite colour is blue.</li></ul>`
+  'answer-me': `<ul><li>What's your name? — My name is Lily.</li><li>How old are you? — I'm six.</li><li>How are you? — I'm fine, thank you.</li><li>What's your favourite colour? — My favourite colour is blue.</li></ul>`,
+  /* ---------- CE1 et CE2 (06/12 soir) ---------- */
+  'breakfast': `<p>Au petit déjeuner anglais : <b>cereal</b> (céréales), <b>toast</b>, <b>orange juice</b>, <b>honey</b> (miel), <b>butter</b> (beurre), <b>tea</b> (thé), <b>pancakes</b>…</p>
+<p>Pour demander poliment : « <b>Can I have some honey, please?</b> » (Je peux avoir du miel, s'il te plaît ?).</p>`,
+  'minibeasts': `<p>En anglais britannique, la coccinelle se dit <b>ladybird</b> (en Amérique, ladybug). Les petites bêtes : <b>bee</b> (abeille), <b>ant</b> (fourmi), <b>spider</b> (araignée), <b>snail</b> (escargot), <b>caterpillar</b> (chenille).</p>
+<p>La chenille devient papillon : a caterpillar becomes a <b>butterfly</b> !</p>`,
+  'sea-animals': `<p>Dans la mer : <b>whale</b> (baleine), <b>dolphin</b> (dauphin), <b>shark</b> (requin), <b>octopus</b> (pieuvre), <b>crab</b> (crabe), <b>turtle</b> (tortue de mer), <b>seal</b> (phoque).</p>
+<p>Pour montrer : « <b>Look! A dolphin!</b> » ; devant une voyelle, on dit <b>an</b> : an octopus.</p>`,
+  'simon-says': `<p>« <b>Simon says</b> » (Jacques a dit) : on fait le geste seulement si la consigne commence par « Simon says ».</p>
+<ul><li><b>Stand up!</b> Lève-toi ! <b>Sit down!</b> Assieds-toi !</li><li><b>Clap your hands!</b> Tape dans tes mains ! <b>Turn around!</b> Tourne sur toi-même !</li></ul>`,
+  'count-20': `<p>De 13 à 19, les nombres finissent par <b>-teen</b> : thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen. Puis <b>twenty</b> (20).</p>
+<p>Attention : eleven (11) et twelve (12) sont à part. Pour demander : « <b>How many</b> cats? » (Combien de chats ?).</p>`,
+  'ive-got': `<p>« <b>I've got</b> » veut dire « j'ai » : I've got a dog (j'ai un chien), I've got two cats (j'ai deux chats).</p>
+<p>Au pluriel, on ajoute un <b>s</b> au nom : one cat, two cat<b>s</b>.</p>`,
+  'read-ocean': `<p>Quelques mots se lisent presque comme en français : <b>dolphin</b> (dauphin), <b>crab</b> (crabe). D'autres ne se devinent pas : <b>whale</b> (baleine), <b>seal</b> (phoque), <b>shark</b> (requin).</p>`,
+  'read-minibeasts': `<p>Astuce de lecture : dans <b>bee</b>, les deux e se lisent « i » ; dans <b>spider</b>, le i se lit « aï ».</p>`,
+  'read-transport': `<p>Les transports : <b>car</b> (voiture), <b>bus</b>, <b>train</b>, <b>plane</b> (avion), <b>boat</b> (bateau), <b>bike</b> (vélo). On dit « I go to school <b>by bus</b> » (en bus).</p>`,
+  'read-jobs': `<p>Pour dire son métier : « I'm <b>a</b> doctor », « She's <b>a</b> teacher ». En anglais, on met toujours <b>a</b> (ou an) devant le métier.</p>`,
+  'numbers-50': `<p>Les dizaines : <b>twenty</b> (20), <b>thirty</b> (30), <b>forty</b> (40, sans u !), <b>fifty</b> (50).</p>
+<p>Pour 34, on dit la dizaine puis l'unité avec un tiret : <b>thirty-four</b>. Ne confonds pas thir<b>teen</b> (13) et thir<b>ty</b> (30).</p>`,
+  'read-sentences': `<p>Pour comprendre une phrase, cherche les mots que tu connais : <b>I like</b> (j'aime), <b>I've got</b> (j'ai), <b>I can</b> (je sais, je peux), <b>don't</b> / <b>can't</b> (la négation).</p>`,
 });
