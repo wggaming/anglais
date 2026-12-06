@@ -123,5 +123,20 @@ Object.assign(window.PLUS, {
 <li><b>Do you like</b> pizza? → <b>Yes, I do.</b> / <b>No, I don't.</b></li></ul>
 <p>Attention : en anglais, on ne met pas « the » pour parler de ce qu'on aime en général : I like apples (et non « I like the apples »).</p>`,
   'classroom-en': `<p>Des phrases utiles en classe : <b>I don't understand.</b> (je ne comprends pas), <b>Can you repeat, please?</b> (peux-tu répéter ?), <b>How do you say this in English?</b> (comment dit-on cela en anglais ?), <b>Can I go to the toilet, please?</b></p>
-<p>Et les consignes du maître ou de la maîtresse : <b>Open / Close your book</b>, <b>Listen and repeat</b>, <b>Work in pairs</b> (par deux), <b>Tidy up</b> (rangez).</p>`
+<p>Et les consignes du maître ou de la maîtresse : <b>Open / Close your book</b>, <b>Listen and repeat</b>, <b>Work in pairs</b> (par deux), <b>Tidy up</b> (rangez).</p>`,
+
+  /* ---------- CM1 : nouveaux jeux (06/12) ---------- */
+  'where-is': `<p><b>in</b> = dans, <b>on</b> = sur, <b>under</b> = sous, <b>next to</b> = à côté de.</p>
+<p>Pour demander : <b>Where is the cat?</b> Pour répondre : <b>It's under the table.</b></p>`,
+  'weather-talk': `<p>Pour demander le temps : <b>What's the weather like?</b> Réponses : It's sunny, it's raining, it's snowing, it's windy, it's cloudy, it's hot, it's cold.</p>
+<p>Attention : « il pleut » se dit <b>it's raining</b> (et « pluvieux », rainy).</p>`,
+  'about-me': `<ul><li>What's your name? — My name is Lily.</li><li>How old are you? — I'm ten.</li><li>Where do you live? — I live in London.</li><li>Where are you from? — I'm from England.</li><li>When is your birthday? — It's in May.</li></ul>`,
+  'describe': `<p>Pour décrire : <b>he</b> (un garçon, un homme), <b>she</b> (une fille, une femme). <b>He has got</b> blue eyes, <b>she has got</b> long hair ; <b>he is</b> tall, <b>she is</b> kind.</p>
+<p>En anglais, l'adjectif se place avant le nom : red hair, a black cape.</p>`,
+  'there-is': `<p><b>There is</b> + un seul : There is one cat. <b>There are</b> + plusieurs : There are three cats.</p>
+<p>Pluriels spéciaux : one mouse, two mice ; one sheep, two sheep ; one fish, two fish.</p>`,
+  'can-i-have': `<p>Pour demander poliment : <b>Can I have an apple, please?</b> On répond : <b>Here you are.</b> Et on dit : <b>Thank you!</b></p>
+<p><b>a</b> devant une consonne, <b>an</b> devant une voyelle (an apple, an egg), <b>some</b> pour ce qui ne se compte pas (some bread, some water).</p>`,
+  'at-home': `<p>Where is Mum? — <b>She's in the kitchen.</b> Where is Dad? — <b>He's in the garden.</b></p>
+<p>Les pièces : kitchen (cuisine), bedroom (chambre), bathroom (salle de bains), living room (salon), garden (jardin), garage.</p>`
 });
