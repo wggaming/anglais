@@ -171,6 +171,55 @@
   /* Où est la famille ? personne + pièce */
   var QUI = [['👩', 'Mum', 'She'], ['👨', 'Dad', 'He'], ['👧', 'my sister', 'She'], ['👦', 'my brother', 'He'], ['👵', 'Grandma', 'She'], ['👴', 'Grandpa', 'He']];
   var PIECES = [['🍳', 'kitchen', 'la cuisine'], ['🛏️', 'bedroom', 'la chambre'], ['🛁', 'bathroom', 'la salle de bains'], ['🛋️', 'living room', 'le salon'], ['🌳', 'garden', 'le jardin'], ['🚗', 'garage', 'le garage']];
+  /* ===================== CM2 (06/12, « et après du CM2 ») : langues vivantes, cycle 3 ===================== */
+  var CONT = [
+    ['Look! The baby … now.', 'is sleeping', ['are sleeping', 'is sleep', 'sleeping'], 'The baby = it : is + verbe en -ing.'],
+    ['I … a sandwich now.', 'am eating', ['is eating', 'am eat', 'eating'], 'Avec I : am + verbe en -ing.'],
+    ['They … football in the park.', 'are playing', ['is playing', 'are play', 'playing'], 'Avec they : are + verbe en -ing.'],
+    ['We … TV at the moment.', 'are watching', ['is watching', 'am watching', 'watching'], 'Avec we : are + verbe en -ing.'],
+    ['Listen! Tom … the piano.', 'is playing', ['are playing', 'is play', 'playing'], 'Tom = he : is + verbe en -ing.'],
+    ['My sister … her homework now.', 'is doing', ['are doing', 'is do', 'doing'], 'My sister = she : is + verbe en -ing.'],
+    ['You … a red coat today.', 'are wearing', ['is wearing', 'am wearing', 'wearing'], 'Avec you : are + verbe en -ing.'],
+    ['The dogs … in the garden.', 'are running', ['is running', 'are runing', 'running'], 'The dogs = they : are. Run devient running (on double le n).'],
+    ['Mum … dinner in the kitchen.', 'is cooking', ['are cooking', 'is cook', 'cooking'], 'Mum = she : is + verbe en -ing.'],
+    ['Take your umbrella! It … outside.', 'is raining', ['are raining', 'am raining', 'raining'], 'It : is + verbe en -ing.'],
+    ['I … to music.', 'am listening', ['is listening', 'are listening', 'listening'], 'Avec I : am + verbe en -ing.'],
+    ['The children … a cake.', 'are making', ['is making', 'are makeing', 'making'], 'The children = they : are. Make perd son e : making.'],
+    ['She … a letter to her friend.', 'is writing', ['are writing', 'is writeing', 'writing'], 'She : is. Write perd son e : writing.'],
+    ['We … in the sea!', 'are swimming', ['is swimming', 'are swiming', 'swimming'], 'We : are. Swim devient swimming (on double le m).'],
+    ['My dad … the car.', 'is washing', ['are washing', 'is wash', 'washing'], 'My dad = he : is + verbe en -ing.'],
+    ['The birds … in the sky.', 'are flying', ['is flying', 'are fly', 'flying'], 'The birds = they : are + verbe en -ing.']];
+  var ROUTINE = [
+    ['⏰', 'I wake up at seven o\'clock.', 'Je me réveille à 7 heures.'], ['🛏️', 'I get up.', 'Je me lève.'],
+    ['🚿', 'I have a shower.', 'Je prends une douche.'], ['👕', 'I get dressed.', 'Je m\'habille.'],
+    ['🥣', 'I have breakfast.', 'Je prends mon petit-déjeuner.'], ['🪥', 'I brush my teeth.', 'Je me brosse les dents.'],
+    ['🚌', 'I go to school by bus.', 'Je vais à l\'école en bus.'], ['🍽️', 'I have lunch at school.', 'Je déjeune à l\'école.'],
+    ['📚', 'I do my homework.', 'Je fais mes devoirs.'], ['🛁', 'I have a bath.', 'Je prends un bain.'],
+    ['🌙', 'I go to bed at nine o\'clock.', 'Je me couche à 9 heures.'], ['🏠', 'I go home at half past four.', 'Je rentre à la maison à 16 h 30.'],
+    ['📺', 'I watch TV after dinner.', 'Je regarde la télé après le dîner.'], ['🐕', 'I walk the dog.', 'Je promène le chien.']];
+  var DIRECTIONS = [
+    ['⬅️', 'Turn left.', 'Tourne à gauche.'], ['➡️', 'Turn right.', 'Tourne à droite.'], ['⬆️', 'Go straight on.', 'Va tout droit.'],
+    ['🛑', 'Stop!', 'Arrête-toi !'], ['🚦', 'Cross the road at the traffic lights.', 'Traverse la rue au feu.'],
+    ['🏦🏫', 'The bank is next to the school.', 'La banque est à côté de l\'école.'], ['🏥 ↔️ 🏪', 'The hospital is opposite the shop.', 'L\'hôpital est en face du magasin.'],
+    ['🏠🏪🏠', 'The shop is between the houses.', 'Le magasin est entre les maisons.'], ['🗺️', 'Excuse me, where is the station?', 'Excusez-moi, où est la gare ?']];
+  var RUE_EN = [['first', 'première', '1️⃣'], ['second', 'deuxième', '2️⃣'], ['third', 'troisième', '3️⃣']];
+  var NB_EN20 = NB_EN.concat(['thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']);
+  var PRIX_EN = [['⚽', 'the ball', 0], ['🧸', 'the teddy bear', 0], ['📕', 'the book', 0], ['🧢', 'the cap', 0], ['🪁', 'the kite', 0], ['☂️', 'the umbrella', 0],
+    ['🍎', 'the apples', 1], ['🧦', 'the socks', 1], ['🖍️', 'the crayons', 1], ['🍪', 'the biscuits', 1], ['🎈', 'the balloons', 1], ['🍌', 'the bananas', 1]];
+  var PAYS_EN = [['🇬🇧', 'the UK', 'British', 'le Royaume-Uni'], ['🇫🇷', 'France', 'French', 'la France'], ['🇪🇸', 'Spain', 'Spanish', 'l\'Espagne'], ['🇮🇹', 'Italy', 'Italian', 'l\'Italie'],
+    ['🇩🇪', 'Germany', 'German', 'l\'Allemagne'], ['🇺🇸', 'the USA', 'American', 'les États-Unis'], ['🇨🇳', 'China', 'Chinese', 'la Chine'], ['🇯🇵', 'Japan', 'Japanese', 'le Japon'],
+    ['🇮🇪', 'Ireland', 'Irish', 'l\'Irlande'], ['🇵🇹', 'Portugal', 'Portuguese', 'le Portugal'], ['🇧🇷', 'Brazil', 'Brazilian', 'le Brésil'], ['🇲🇽', 'Mexico', 'Mexican', 'le Mexique'],
+    ['🇮🇳', 'India', 'Indian', 'l\'Inde'], ['🇨🇦', 'Canada', 'Canadian', 'le Canada'], ['🇦🇺', 'Australia', 'Australian', 'l\'Australie'], ['🇬🇷', 'Greece', 'Greek', 'la Grèce']];
+  var WAS = [
+    ['Yesterday, I … at home.', 'was', ['were'], 'Avec I, he, she, it : was.'], ['Last Sunday, we … at the zoo.', 'were', ['was'], 'Avec we, you, they : were.'],
+    ['She … ill yesterday.', 'was', ['were'], 'She : was.'], ['They … happy last week.', 'were', ['was'], 'They : were.'],
+    ['The weather … sunny yesterday.', 'was', ['were'], 'The weather = it : was.'], ['My parents … in London last year.', 'were', ['was'], 'My parents = they : were.'],
+    ['Tom … at school yesterday morning.', 'was', ['were'], 'Tom = he : was.'], ['You … very kind yesterday.', 'were', ['was'], 'You : were.'],
+    ['It … cold last night.', 'was', ['were'], 'It : was.'], ['My cat … in the garden this morning.', 'was', ['were'], 'My cat = it : was.'],
+    ['We … tired after the match.', 'were', ['was'], 'We : were.'], ['Where … you yesterday?', 'were', ['was'], 'You : were, même dans une question.'],
+    ['There … three cakes on the table.', 'were', ['was'], 'Plusieurs gâteaux : there were.'], ['There … a dog in the street.', 'was', ['were'], 'Un seul chien : there was.'],
+    ['Mia and Leo … at the party.', 'were', ['was'], 'Mia and Leo = they : were.'], ['The film … very funny.', 'was', ['were'], 'The film = it : was.']];
+
   var A = [
     /* ===================== CP ===================== */
     { id: 'christmas', niv: 'CP', emoji: '🎄', titre: 'Christmas', desc: 'Les mots de Noël', lang: 'en', gen: ecouter('noel') },
@@ -293,7 +342,30 @@
     { id: 'can-i-have', niv: 'CM1', emoji: '🙏', titre: 'Can I have…, please?', desc: 'Demander poliment', lang: 'en', gen: trou(POLI, 'Quel mot complète la phrase ?', 1) },
     { id: 'at-home', niv: 'CM1', emoji: '🏡', titre: 'Where is Mum?', desc: 'She\'s in the kitchen', lang: 'en',
       gen: function (R) { var w = R.un(QUI), r = R.un(PIECES), qq = 'Where is ' + w[1] + '?', bon = w[2] + '\'s in the ' + r[1] + '.', autre = w[2] === 'He' ? 'She' : 'He', r2 = R.un(PIECES.filter(function (x) { return x !== r; }));
-        return { cle: 'ah' + w[1] + r[1], vis: grand(w[0]) + ' ' + grand(r[0]) + '<div class="ph">' + esc(qq) + '</div>', q: 'Choisis la bonne réponse.', dit: qq, rep: bon, choix: R.mel([bon, autre + '\'s in the ' + r[1] + '.', w[2] + '\'s in the ' + r2[1] + '.', autre + '\'s in the ' + r2[1] + '.']).map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 1, expl: '<b>' + esc(bon) + '</b> ' + (w[2] === 'He' ? 'He pour un homme ou un garçon' : 'She pour une femme ou une fille') + ' ; ' + r[1] + ' = ' + r[2] + '.' }; } }
+        return { cle: 'ah' + w[1] + r[1], vis: grand(w[0]) + ' ' + grand(r[0]) + '<div class="ph">' + esc(qq) + '</div>', q: 'Choisis la bonne réponse.', dit: qq, rep: bon, choix: R.mel([bon, autre + '\'s in the ' + r[1] + '.', w[2] + '\'s in the ' + r2[1] + '.', autre + '\'s in the ' + r2[1] + '.']).map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 1, expl: '<b>' + esc(bon) + '</b> ' + (w[2] === 'He' ? 'He pour un homme ou un garçon' : 'She pour une femme ou une fille') + ' ; ' + r[1] + ' = ' + r[2] + '.' }; } },
+    /* ===================== CM2 (06/12, « et après du CM2 ») : ajoutés en fin de liste ===================== */
+    { id: 'present-continuous', niv: 'CM2', emoji: '🏃', titre: 'I am playing', desc: 'Ce qui se passe en ce moment', lang: 'en', gen: trou(CONT, 'Complète : que se passe-t-il en ce moment ?', 2) },
+    { id: 'daily-routine', niv: 'CM2', emoji: '⏰', titre: 'My day', desc: 'I get up, I have breakfast…', lang: 'en',
+      gen: function (R) { var x = R.un(ROUTINE), au = R.tirer(ROUTINE.filter(function (z) { return z !== x; }), 3);
+        if (R.ent(0, 1)) return { cle: 'dr' + x[1], vis: grand(x[0]) + '<div class="ph">' + esc(x[1]) + '</div>', q: 'Que veut dire cette phrase ?', dit: x[1], rep: x[2], choix: R.mel([x].concat(au)).map(function (z) { return { t: esc(z[2]), v: z[2] }; }), cols: 1, expl: '<b>' + esc(x[1]) + '</b> = ' + esc(x[2]) };
+        return { cle: 'dq' + x[1], vis: '<div class="ph">' + esc(x[2]) + '</div>', q: 'Comment dit-on en anglais ?', rep: x[1], choix: R.mel([x].concat(au)).map(function (z) { return { t: esc(z[1]), v: z[1], dit: z[1] }; }), ecouteChoix: true, cols: 1, expl: esc(x[2]) + ' = <b>' + esc(x[1]) + '</b>' }; } },
+    { id: 'directions', niv: 'CM2', emoji: '🧭', titre: 'Turn left!', desc: 'Demander et indiquer le chemin', lang: 'en',
+      gen: function (R) { var x;
+        if (R.ent(0, 2) === 0) { var r = R.un(RUE_EN), g = R.ent(0, 1), cote = g ? ['left', 'gauche', '⬅️'] : ['right', 'droite', '➡️'], en = 'Take the ' + r[0] + ' street on the ' + cote[0] + '.', au = [];
+          RUE_EN.forEach(function (r2) { ['left', 'right'].forEach(function (c2) { var s = 'Take the ' + r2[0] + ' street on the ' + c2 + '.'; if (s !== en) au.push(s); }); });
+          return { cle: 'di' + en, vis: grand(r[2] + cote[2]) + '<div class="ph">' + esc('Prends la ' + r[1] + ' rue à ' + cote[1] + '.') + '</div>', q: 'Comment dit-on en anglais ?', rep: en, choix: R.mel([en].concat(R.tirer(au, 3))).map(function (z) { return { t: esc(z), v: z, dit: z }; }), ecouteChoix: true, cols: 1, expl: '<b>' + esc(en) + '</b> ' + r[0] + ' = ' + r[1] + ', ' + cote[0] + ' = ' + cote[1] + '.' }; }
+        x = R.un(DIRECTIONS); var autres = R.tirer(DIRECTIONS.filter(function (z) { return z !== x; }), 3);
+        return { cle: 'dj' + x[1], vis: grand(x[0]) + '<div class="ph">' + esc(x[2]) + '</div>', q: 'Comment dit-on en anglais ?', rep: x[1], choix: R.mel([x].concat(autres)).map(function (z) { return { t: esc(z[1]), v: z[1], dit: z[1] }; }), ecouteChoix: true, cols: 1, expl: esc(x[2]) + ' = <b>' + esc(x[1]) + '</b>' }; } },
+    { id: 'how-much', niv: 'CM2', emoji: '💷', titre: 'How much is it?', desc: 'Les prix en livres sterling', lang: 'en',
+      gen: function (R) { var x = R.un(PRIX_EN), n = R.ent(1, 20), demi = R.ent(0, 2) === 0, dire = function (k) { return NB_EN20[k] + (k === 1 ? ' pound' : ' pounds') + (demi ? ' fifty' : ''); },
+          q = 'How much ' + (x[2] ? 'are ' : 'is ') + x[1] + '?', pr = x[2] ? 'They\'re ' : 'It\'s ', bon = pr + dire(n) + '.', au = [];
+        [n + 1, n - 1, n + 2, n + 10, n - 10].forEach(function (k) { if (k >= 1 && k <= 20 && au.length < 3) au.push(pr + dire(k) + '.'); });
+        return { cle: 'hm' + x[1] + n + demi, vis: grand(x[0]) + '<div style="font-size:34px;font-weight:700">£' + n + (demi ? '.50' : '') + '</div><div class="ph">' + esc(q) + '</div>', q: 'Choisis la bonne réponse.', dit: q, rep: bon, choix: R.mel([bon].concat(au)).map(function (z) { return { t: esc(z), v: z, dit: z }; }), ecouteChoix: true, cols: 1, expl: '<b>' + esc(bon) + '</b> £ = pound (livre sterling)' + (demi ? ' ; .50 se dit fifty (50 pence)' : '') + '. ' + (x[2] ? 'Plusieurs objets : How much are…? They\'re…' : 'Un seul objet : How much is…? It\'s…') }; } },
+    { id: 'nationalities', niv: 'CM2', emoji: '🌍', titre: 'Where are you from?', desc: 'Pays et nationalités', lang: 'en',
+      gen: function (R) { var x = R.un(PAYS_EN), au = R.tirer(PAYS_EN.filter(function (z) { return z !== x; }), 3);
+        if (R.ent(0, 1)) { var ph = 'I\'m from ' + x[1] + '. I\'m …'; return { cle: 'na' + x[1], vis: grand(x[0]) + '<div class="ph">' + esc(ph) + '</div>', q: 'Complète avec la nationalité.', dit: 'I\'m from ' + x[1] + '.', rep: x[2], choix: R.mel([x].concat(au)).map(function (z) { return { t: esc(z[2]), v: z[2], dit: z[2] }; }), ecouteChoix: true, cols: 2, expl: '<b>I\'m from ' + esc(x[1]) + '. I\'m ' + x[2] + '.</b> ' + esc(x[1]) + ' = ' + esc(x[3]) + '. En anglais, la nationalité prend une majuscule.' }; }
+        var b = 'I\'m from ' + x[1] + '.'; return { cle: 'nb' + x[1], vis: grand(x[0]) + '<div class="ph">Where are you from?</div>', q: 'Regarde le drapeau et choisis la réponse.', dit: 'Where are you from?', rep: b, choix: R.mel([x].concat(au)).map(function (z) { var s = 'I\'m from ' + z[1] + '.'; return { t: esc(s), v: s, dit: s }; }), ecouteChoix: true, cols: 1, expl: '<b>' + esc(b) + '</b> ' + esc(x[1]) + ' = ' + esc(x[3]) + '.' }; } },
+    { id: 'was-were', niv: 'CM2', emoji: '⏮️', titre: 'Was, were', desc: 'Le verbe be au passé', lang: 'en', gen: trou(WAS, 'Complète avec was ou were.', 2) }
   ];
 
   window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };

@@ -138,5 +138,19 @@ Object.assign(window.PLUS, {
   'can-i-have': `<p>Pour demander poliment : <b>Can I have an apple, please?</b> On répond : <b>Here you are.</b> Et on dit : <b>Thank you!</b></p>
 <p><b>a</b> devant une consonne, <b>an</b> devant une voyelle (an apple, an egg), <b>some</b> pour ce qui ne se compte pas (some bread, some water).</p>`,
   'at-home': `<p>Where is Mum? — <b>She's in the kitchen.</b> Where is Dad? — <b>He's in the garden.</b></p>
-<p>Les pièces : kitchen (cuisine), bedroom (chambre), bathroom (salle de bains), living room (salon), garden (jardin), garage.</p>`
+<p>Les pièces : kitchen (cuisine), bedroom (chambre), bathroom (salle de bains), living room (salon), garden (jardin), garage.</p>`,
+  'present-continuous': `<p>Pour dire ce qui se passe <b>en ce moment</b>, on utilise be + verbe en <b>-ing</b> : I <b>am</b> play<b>ing</b>, she <b>is</b> read<b>ing</b>, they <b>are</b> runn<b>ing</b>.</p>
+<p>Mots repères : now, at the moment, Look!, Listen!</p>`,
+  'daily-routine': `<p>Pour raconter sa journée : I wake up, I get up, I have breakfast, I brush my teeth, I go to school, I have lunch, I do my homework, I go to bed.</p>
+<p>Avec l'heure : I get up <b>at</b> seven o'clock.</p>`,
+  'directions': `<ul><li>Turn left (à gauche), turn right (à droite), go straight on (tout droit).</li>
+<li>Take the first / second / third street on the left.</li>
+<li>Next to (à côté de), opposite (en face de), between (entre).</li></ul>
+<p>Pour demander poliment : Excuse me, where is the station?</p>`,
+  'how-much': `<p>Au Royaume-Uni, on paie en <b>livres sterling</b> (£, pounds) et en pence : £1 = 100 pence. £2.50 se dit « two pounds fifty ».</p>
+<p>Un objet : How much <b>is</b> the ball? — <b>It's</b> three pounds. Plusieurs : How much <b>are</b> the apples? — <b>They're</b> two pounds.</p>`,
+  'nationalities': `<p>Where are you from? — I'm from Spain. I'm Spanish.</p>
+<p>En anglais, les pays et les nationalités prennent toujours une <b>majuscule</b> : France, French ; Italy, Italian ; Japan, Japanese.</p>`,
+  'was-were': `<p>Au passé, be devient <b>was</b> avec I, he, she, it et <b>were</b> avec you, we, they.</p>
+<p>There <b>was</b> a dog (un seul) ; there <b>were</b> three cakes (plusieurs). Mots repères : yesterday, last week, last year.</p>`
 });
