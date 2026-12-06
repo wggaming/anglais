@@ -152,5 +152,10 @@ Object.assign(window.PLUS, {
   'nationalities': `<p>Where are you from? — I'm from Spain. I'm Spanish.</p>
 <p>En anglais, les pays et les nationalités prennent toujours une <b>majuscule</b> : France, French ; Italy, Italian ; Japan, Japanese.</p>`,
   'was-were': `<p>Au passé, be devient <b>was</b> avec I, he, she, it et <b>were</b> avec you, we, they.</p>
-<p>There <b>was</b> a dog (un seul) ; there <b>were</b> three cakes (plusieurs). Mots repères : yesterday, last week, last year.</p>`
+<p>There <b>was</b> a dog (un seul) ; there <b>were</b> three cakes (plusieurs). Mots repères : yesterday, last week, last year.</p>`,
+  'how-many': `<p>How many? = Combien ? On compte en anglais : one, two, three, four, five, six, seven, eight, nine, ten.</p>
+<p>Au pluriel, on ajoute souvent un <b>s</b> : one apple, two apples.</p>`,
+  'what-colour': `<p>What colour is it? = De quelle couleur est-ce ? — It's yellow. Pour plusieurs choses : What colour are the grapes? — They're purple.</p>`,
+  'big-small': `<p><b>big</b> = grand, gros ; <b>small</b> = petit. En anglais, l'adjectif se place avant le nom : a big dog, a small cat.</p>`,
+  'answer-me': `<ul><li>What's your name? — My name is Lily.</li><li>How old are you? — I'm six.</li><li>How are you? — I'm fine, thank you.</li><li>What's your favourite colour? — My favourite colour is blue.</li></ul>`
 });

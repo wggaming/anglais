@@ -220,6 +220,13 @@
     ['There … three cakes on the table.', 'were', ['was'], 'Plusieurs gâteaux : there were.'], ['There … a dog in the street.', 'was', ['were'], 'Un seul chien : there was.'],
     ['Mia and Leo … at the party.', 'were', ['was'], 'Mia and Leo = they : were.'], ['The film … very funny.', 'was', ['were'], 'The film = it : was.']];
 
+  /* ===================== CP (06/12, « tu peux faire des jeux CP aussi ») : comprendre l'oral, langues vivantes cycle 2 ===================== */
+  var COMPTE_EN = [['🍎', 'apple', 'apples'], ['🐱', 'cat', 'cats'], ['⚽', 'ball', 'balls'], ['⭐', 'star', 'stars'], ['🦆', 'duck', 'ducks'], ['🎈', 'balloon', 'balloons'], ['🐟', 'fish', 'fish'], ['🚗', 'car', 'cars']];
+  var OBJ_COUL = [['🍌', 'the banana', 'yellow'], ['🍓', 'the strawberry', 'red'], ['🐸', 'the frog', 'green'], ['🍊', 'the orange', 'orange'], ['🍆', 'the aubergine', 'purple'], ['⛄', 'the snowman', 'white'],
+    ['🌻', 'the sunflower', 'yellow'], ['🍅', 'the tomato', 'red'], ['🥕', 'the carrot', 'orange'], ['🐷', 'the pig', 'pink'], ['🍫', 'the chocolate', 'brown'], ['🐻', 'the bear', 'brown'], ['🦩', 'the flamingo', 'pink'], ['🥦', 'the broccoli', 'green'], ['🍇', 'the grapes', 'purple']];
+  var TAILLE_EN = [['🐶', 'dog'], ['🐱', 'cat'], ['⚽', 'ball'], ['🏠', 'house'], ['🐘', 'elephant'], ['🍎', 'apple'], ['🚗', 'car'], ['🌳', 'tree'], ['🐟', 'fish'], ['⭐', 'star']];
+  var PRENOMS_EN = ['Tom', 'Lily', 'Sam', 'Emma', 'Leo', 'Mia', 'Jack', 'Zoe'];
+
   var A = [
     /* ===================== CP ===================== */
     { id: 'christmas', niv: 'CP', emoji: '🎄', titre: 'Christmas', desc: 'Les mots de Noël', lang: 'en', gen: ecouter('noel') },
@@ -365,7 +372,26 @@
       gen: function (R) { var x = R.un(PAYS_EN), au = R.tirer(PAYS_EN.filter(function (z) { return z !== x; }), 3);
         if (R.ent(0, 1)) { var ph = 'I\'m from ' + x[1] + '. I\'m …'; return { cle: 'na' + x[1], vis: grand(x[0]) + '<div class="ph">' + esc(ph) + '</div>', q: 'Complète avec la nationalité.', dit: 'I\'m from ' + x[1] + '.', rep: x[2], choix: R.mel([x].concat(au)).map(function (z) { return { t: esc(z[2]), v: z[2], dit: z[2] }; }), ecouteChoix: true, cols: 2, expl: '<b>I\'m from ' + esc(x[1]) + '. I\'m ' + x[2] + '.</b> ' + esc(x[1]) + ' = ' + esc(x[3]) + '. En anglais, la nationalité prend une majuscule.' }; }
         var b = 'I\'m from ' + x[1] + '.'; return { cle: 'nb' + x[1], vis: grand(x[0]) + '<div class="ph">Where are you from?</div>', q: 'Regarde le drapeau et choisis la réponse.', dit: 'Where are you from?', rep: b, choix: R.mel([x].concat(au)).map(function (z) { var s = 'I\'m from ' + z[1] + '.'; return { t: esc(s), v: s, dit: s }; }), ecouteChoix: true, cols: 1, expl: '<b>' + esc(b) + '</b> ' + esc(x[1]) + ' = ' + esc(x[3]) + '.' }; } },
-    { id: 'was-were', niv: 'CM2', emoji: '⏮️', titre: 'Was, were', desc: 'Le verbe be au passé', lang: 'en', gen: trou(WAS, 'Complète avec was ou were.', 2) }
+    { id: 'was-were', niv: 'CM2', emoji: '⏮️', titre: 'Was, were', desc: 'Le verbe be au passé', lang: 'en', gen: trou(WAS, 'Complète avec was ou were.', 2) },
+    /* ===================== CP (06/12) : ajoutés en fin de liste ===================== */
+    { id: 'how-many', niv: 'CP', emoji: '🔢', titre: 'How many?', desc: 'J\'écoute et je compte', lang: 'en',
+      gen: function (R) { var o = R.un(COMPTE_EN), n = R.ent(1, 10), ph = NB_EN[n].charAt(0).toUpperCase() + NB_EN[n].slice(1) + ' ' + (n === 1 ? o[1] : o[2]) + '.', au = [];
+        [n + 1, n - 1, n + 2, n - 2, n + 3].forEach(function (k) { if (k >= 1 && k <= 10 && au.length < 2) au.push(k); });
+        var paquet = function (k) { return '<span style="font-size:22px;line-height:1.3;display:inline-block;max-width:150px">' + new Array(k + 1).join(o[0]) + '</span>'; };
+        return { cle: 'hm' + o[1] + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: n, choix: R.mel([n].concat(au)).map(function (k) { return { t: paquet(k), v: k, dit: NB_EN[k] }; }), cols: 1, expl: 'Tu as entendu : « ' + esc(ph) + ' » ' + NB_EN[n] + ' = ' + n + '.' }; } },
+    { id: 'what-colour', niv: 'CP', emoji: '🖍️', titre: 'What colour is it?', desc: 'La couleur des choses', lang: 'en',
+      gen: function (R) { var x = R.un(OBJ_COUL), c = T.couleurs.filter(function (k) { return k[1] === x[2]; })[0], au = R.tirer(T.couleurs.filter(function (k) { return k[1] !== x[2]; }), 2), q = 'What colour ' + (/s$/.test(x[1]) ? 'are ' : 'is ') + x[1] + '?';
+        return { cle: 'wc' + x[1], vis: grand(x[0]), q: 'Écoute la question et touche la bonne couleur.', dit: [['Écoute.', 'fr'], [q, 'en']], rep: x[2], choix: R.mel([c].concat(au)).map(function (k) { return { t: grand(k[0]), v: k[1], dit: k[1] }; }), cols: 3, expl: esc(q) + ' — ' + (/s$/.test(x[1]) ? 'They\'re ' : 'It\'s ') + x[2] + '. ' + x[2] + ' = ' + c[2] + '.' }; } },
+    { id: 'big-small', niv: 'CP', emoji: '🐘', titre: 'Big or small?', desc: 'Grand ou petit', lang: 'en',
+      gen: function (R) { var x = R.un(TAILLE_EN), big = R.ent(0, 1) === 1, ph = 'Touch the ' + (big ? 'big ' : 'small ') + x[1] + '.';
+        var t = function (b) { return '<span style="font-size:' + (b ? 76 : 30) + 'px;line-height:1">' + x[0] + '</span>'; };
+        return { cle: 'bs' + x[1] + big, q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: big ? 'big' : 'small', choix: R.mel(['big', 'small']).map(function (k) { return { t: t(k === 'big'), v: k, dit: 'the ' + k + ' ' + x[1] }; }), cols: 2, expl: 'Tu as entendu : « ' + esc(ph) + ' » big = grand, small = petit.' }; } },
+    { id: 'answer-me', niv: 'CP', emoji: '🗣️', titre: 'What\'s your name?', desc: 'Répondre à une question', lang: 'en',
+      gen: function (R) { var nom = R.un(PRENOMS_EN), age = R.ent(5, 7), c = R.un(['red', 'blue', 'green', 'yellow', 'pink']),
+          Q = [['What\'s your name?', 'My name is ' + nom + '.', 'Comment t\'appelles-tu ? — Je m\'appelle ' + nom + '.'], ['How old are you?', 'I\'m ' + NB_EN[age] + '.', 'Quel âge as-tu ? — J\'ai ' + age + ' ans.'],
+            ['How are you?', 'I\'m fine, thank you.', 'Comment vas-tu ? — Je vais bien, merci.'], ['What\'s your favourite colour?', 'My favourite colour is ' + c + '.', 'Quelle est ta couleur préférée ? — Ma couleur préférée est le ' + T.couleurs.filter(function (k) { return k[1] === c; })[0][2] + '.']],
+          i = R.ent(0, 3), bon = Q[i][1], au = Q.filter(function (z, k) { return k !== i; }).map(function (z) { return z[1]; });
+        return { cle: 'am' + i + bon, vis: '<span aria-hidden="true">🔊</span><div class="ph">' + esc(Q[i][0]) + '</div>', q: 'Écoute la question. Quelle est la bonne réponse ?', dit: [['Écoute.', 'fr'], [Q[i][0], 'en']], rep: bon, choix: R.mel([bon].concat(R.tirer(au, 2))).map(function (z) { return { t: esc(z), v: z, dit: z }; }), ecouteChoix: true, cols: 1, expl: esc(Q[i][2]) }; } }
   ];
 
   window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
