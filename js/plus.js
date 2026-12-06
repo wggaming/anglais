@@ -52,7 +52,17 @@ window.PLUS = {
 <li>What's your name? My name is… : comment t'appelles-tu ? Je m'appelle…</li>
 <li>How old are you? I'm nine. : quel âge as-tu ? J'ai 9 ans.</li>
 <li>Goodbye! / See you! : au revoir, à bientôt.</li></ul>
-<p>La politesse compte beaucoup : please (s'il te plaît), thank you (merci), sorry (pardon).</p>`
+<p>La politesse compte beaucoup : please (s'il te plaît), thank you (merci), sorry (pardon).</p>`,
+  /* ---------- nouveaux jeux du programme (06/12) ---------- */
+  'i-can': `<p><b>I can</b> = je sais, je peux. <b>I can't</b> = je ne sais pas, je ne peux pas. Le verbe qui suit ne change jamais : I can swim, she can swim.</p>
+<p>Pour répondre à « Can you…? » : <b>Yes, I can.</b> ou <b>No, I can't.</b></p>`,
+  'my-his-her': `<p><b>my</b> = à moi, <b>your</b> = à toi. Pour quelqu'un d'autre, on regarde le propriétaire : un garçon → <b>his</b>, une fille → <b>her</b>.</p>
+<p>Attention : en français, « sa » s'accorde avec l'objet ; en anglais, on regarde à qui il est. « Sa balle » se dit <b>his ball</b> si c'est celle de Tom, <b>her ball</b> si c'est celle de Lucy.</p>`,
+  'yesterday-tomorrow': `<p>Les petits mots du temps donnent la réponse : <b>yesterday, last week</b> → passé (played) ; <b>tomorrow, next week</b> → futur (will play) ; <b>now, at the moment, look!</b> → en ce moment (am, is, are + playing).</p>`,
+  'bigger-than': `<p>Pour comparer deux choses : adjectif + <b>-er</b> + <b>than</b>. small → smaller than, fast → faster than.</p>
+<p>Attention à l'orthographe : big → bi<b>gg</b>er (on double le g).</p>`,
+  'must': `<p><b>You must</b> = tu dois (c'est obligatoire). <b>You mustn't</b> = tu ne dois pas (c'est interdit).</p>
+<p>Le verbe qui suit reste à l'infinitif, sans « to » : you must wear, you mustn't run.</p>`
 };
 Object.assign(window.PLUS, {
   /* ---------- CE1 ---------- */
