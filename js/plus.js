@@ -26,7 +26,7 @@ window.PLUS = {
 <p>Certains vêtements sont toujours au pluriel en anglais, car ils ont deux jambes : <b>trousers</b> (pantalon), <b>shorts</b>, <b>jeans</b>.</p>`,
   'family': `<p>mum (maman), dad (papa), sister (sœur), brother (frère), grandma, grandpa.</p>
 <p>Pour présenter : « This is my sister. » Pour dire « la sœur de Tom », on écrit <b>Tom's sister</b> : le 's veut dire « de ».</p>`,
-  'weather': `<p>Pour parler du temps, on commence par <b>It's</b> : It's sunny (il fait soleil), It's rainy (il pleut), It's windy (il y a du vent), It's cold (il fait froid).</p>
+  'weather': `<p>Pour parler du temps, on commence par <b>It's</b> : It's sunny (il y a du soleil), It's rainy (il pleut), It's windy (il y a du vent), It's cold (il fait froid).</p>
 <p>La question : « <b>What's the weather like?</b> » (quel temps fait-il ?). Au Royaume-Uni, on en parle tout le temps !</p>`,
   'feelings': `<p>Pour dire comment on se sent : « I'm <b>happy</b>. » (je suis content), I'm sad, I'm angry, I'm tired, I'm scared.</p>
 <p>La question : « <b>How are you?</b> » Réponse : « I'm fine, thank you! »</p>`,
@@ -74,7 +74,7 @@ Object.assign(window.PLUS, {
 <p>« Teddy bear » vient du président américain Theodore « Teddy » Roosevelt, à qui on a dédié les premiers nounours.</p>`,
   'actions': `<p>Pour dire ce qu'on sait faire : « I <b>can</b> swim. » Ce qu'on ne sait pas faire : « I <b>can't</b> fly. »</p>
 <p>Pour donner un ordre, on utilise juste le verbe : « <b>Jump!</b> », « <b>Sit down!</b> », comme dans le jeu « Simon says ».</p>`,
-  'house': `<p>« Where is mum? » — « She's in the <b>kitchen</b>. » On dit <b>in</b> the kitchen, <b>in</b> the garden.</p>
+  'house': `<p>« Where is Mum? » — « She's in the <b>kitchen</b>. » On dit <b>in</b> the kitchen, <b>in</b> the garden.</p>
 <p>Room veut dire « pièce » : bed<b>room</b> (la pièce du lit), bath<b>room</b> (la pièce du bain), living <b>room</b>.</p>`,
   'transport': `<p>On dit « <b>by</b> » pour le moyen de transport : I go to school <b>by bus</b>, by car, by bike. Mais à pied : <b>on foot</b>.</p>
 <p>À Londres, les bus rouges à deux étages s'appellent des <b>double-deckers</b>, et le métro s'appelle <b>the Tube</b>.</p>`,
@@ -89,7 +89,7 @@ Object.assign(window.PLUS, {
   'time': `<ul><li>Heure pile : <b>o'clock</b> (It's three o'clock).</li>
 <li>Et quart : <b>quarter past</b> · Et demie : <b>half past</b> (half past three = 3 h 30).</li>
 <li>Moins le quart : <b>quarter to</b> l'heure suivante (quarter to four = 3 h 45).</li></ul>
-<p>Les Anglais utilisent surtout les heures de 1 à 12, avec <b>am</b> le matin et <b>pm</b> l'après-midi.</p>`,
+<p>Les Anglais utilisent surtout les heures de 1 à 12, avec <b>am</b> le matin et <b>pm</b> l'après-midi et le soir.</p>`,
   'ordinals': `<p>Les nombres ordinaux donnent un rang : first, second, third, puis on ajoute <b>-th</b> : fourth, fifth, sixth…</p>
 <p>Pour les dates : « My birthday is on the <b>12th</b> of May » se lit « the twelfth of May ». Attention à l'orthographe : fifth, ninth, twelfth.</p>`,
   'uk': `<p>Le <b>Royaume-Uni</b> (United Kingdom) réunit 4 nations : l'Angleterre (London), l'Écosse (Edinburgh), le pays de Galles (Cardiff) et l'Irlande du Nord (Belfast).</p>
@@ -122,7 +122,7 @@ Object.assign(window.PLUS, {
 <li><b>I don't like</b> carrots. = Je n'aime pas les carottes. (don't = do not)</li>
 <li><b>Do you like</b> pizza? → <b>Yes, I do.</b> / <b>No, I don't.</b></li></ul>
 <p>Attention : en anglais, on ne met pas « the » pour parler de ce qu'on aime en général : I like apples (et non « I like the apples »).</p>`,
-  'classroom-en': `<p>Des phrases utiles en classe : <b>I don't understand.</b> (je ne comprends pas), <b>Can you repeat, please?</b> (peux-tu répéter ?), <b>How do you say this in English?</b> (comment dit-on cela en anglais ?), <b>Can I go to the toilet, please?</b></p>
+  'classroom-en': `<p>Des phrases utiles en classe : <b>I don't understand.</b> (je ne comprends pas), <b>Can you repeat, please?</b> (pouvez-vous répéter ?), <b>How do you say this in English?</b> (comment dit-on cela en anglais ?), <b>Can I go to the toilet, please?</b></p>
 <p>Et les consignes du maître ou de la maîtresse : <b>Open / Close your book</b>, <b>Listen and repeat</b>, <b>Work in pairs</b> (par deux), <b>Tidy up</b> (rangez).</p>`,
 
   /* ---------- CM1 : nouveaux jeux (06/12) ---------- */

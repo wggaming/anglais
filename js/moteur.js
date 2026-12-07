@@ -258,7 +258,8 @@
       $('#aide').innerHTML = '<p class="corr">La bonne réponse : <b>' + bonneTxt + '</b></p>' + (q.expl ? '<p class="expl">' + q.expl + '</p>' : '') + '<button class="btn main" type="button" id="suite">Continuer →</button>';
       $('#aide').hidden = false;
       var dit = bonne && bonne.dit ? bonne.dit : texte(bonneTxt);
-      if (a.audio || a.lang === 'en') W.dire(a.lang === 'en' ? [['La bonne réponse :', 'fr'], [dit, 'en']] : 'La bonne réponse : ' + dit);
+      /* dit d'un choix en tableau [[texte, langue]…] : la langue est donnée (réponse en français dans un jeu d'anglais) */
+      if (a.audio || a.lang === 'en') W.dire(Array.isArray(dit) ? [['La bonne réponse :', 'fr']].concat(dit) : a.lang === 'en' ? [['La bonne réponse :', 'fr'], [dit, 'en']] : 'La bonne réponse : ' + dit);
       $('#suite').addEventListener('click', suivante);
       $('#suite').focus({ preventScroll: true });
     }
