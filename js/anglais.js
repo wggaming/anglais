@@ -436,5 +436,70 @@
   DIRECTIONS.push(['🏛️', 'Go past the museum.', 'Passe devant le musée.'], ['🌉', 'Cross the bridge.', 'Traverse le pont.'], ['⛪🌳', 'The park is behind the church.', 'Le parc est derrière l\'église.'], ['📍', 'It\'s on the corner.', 'C\'est au coin de la rue.'], ['🏁', 'It\'s at the end of the street.', 'C\'est au bout de la rue.'], ['📚', 'How can I get to the library?', 'Comment puis-je aller à la bibliothèque ?']);
   OBJ_COUL.push(['🐳', 'the whale', 'blue'], ['🥛', 'the milk', 'white'], ['🍋', 'the lemon', 'yellow'], ['🍒', 'the cherries', 'red'], ['🕷️', 'the spider', 'black'], ['☁️', 'the cloud', 'white']);
 
+  /* ---------- Plus de questions, 2e vague (07/12/2026) : phrases-cadres du programme de langues vivantes (BO n° 12 du 19/03/2026) ---------- */
+  T.phrasesCe2.push(['🐰', 'I\'ve got a rabbit.', 'J\'ai un lapin.'],
+    ['🍕', 'I love pizza.', 'J\'adore la pizza.'],
+    ['🚲', 'I can ride a bike.', 'Je sais faire du vélo.'],
+    ['👦', 'This is my brother.', 'C\'est mon frère.'],
+    ['🥤', 'I\'m thirsty.', 'J\'ai soif.'],
+    ['☀️', 'It\'s sunny today.', 'Il fait beau aujourd\'hui.'],
+    ['📚', 'Open your book, please.', 'Ouvre ton livre, s\'il te plaît.'],
+    ['🎒', 'My bag is on the chair.', 'Mon sac est sur la chaise.'],
+    ['🐟', 'I don\'t like fish.', 'Je n\'aime pas le poisson.']);
+  T.noelPhrases.push(['🌟', 'Put the star on the tree.', 'Mets l\'étoile sur le sapin.'],
+    ['🛷', 'Father Christmas has got a sleigh.', 'Le Père Noël a un traîneau.'],
+    ['🕯️', 'Light the candles.', 'Allume les bougies.'],
+    ['🎀', 'Open your present!', 'Ouvre ton cadeau !'],
+    ['🧣', 'I\'ve got a new scarf.', 'J\'ai une nouvelle écharpe.'],
+    ['🎄', 'The tree is beautiful.', 'Le sapin est magnifique.'],
+    ['🍮', 'I love Christmas pudding.', 'J\'adore le pudding de Noël.'],
+    ['🦌', 'The reindeer can fly.', 'Les rennes savent voler.'],
+    ['⭐', 'Christmas Eve is on 24th December.', 'La veille de Noël, c\'est le 24 décembre.']);
+  CONT.push(['Look! The cat … a mouse.', 'is chasing', ['are chasing', 'is chase', 'chasing'], 'The cat = it : is + verbe en -ing.'],
+    ['I … a picture now.', 'am drawing', ['is drawing', 'am draw', 'drawing'], 'Avec I : am + verbe en -ing.'],
+    ['The boys … their bikes.', 'are riding', ['is riding', 'are rideing', 'riding'], 'The boys = they : are. Ride perd son e : riding.'],
+    ['Grandma … a book in the garden.', 'is reading', ['are reading', 'is read', 'reading'], 'Grandma = she : is + verbe en -ing.'],
+    ['We … a snowman!', 'are building', ['is building', 'are build', 'building'], 'We : are + verbe en -ing.'],
+    ['Be quiet! The baby … in bed.', 'is crying', ['are crying', 'is cry', 'crying'], 'The baby = it : is + verbe en -ing.'],
+    ['You … very fast!', 'are running', ['is running', 'are runing', 'running'], 'You : are. Run devient running (on double le n).'],
+    ['My friends … in the playground.', 'are playing', ['is playing', 'are play', 'playing'], 'My friends = they : are + verbe en -ing.'],
+    ['Sam … his teeth.', 'is brushing', ['are brushing', 'is brush', 'brushing'], 'Sam = he : is + verbe en -ing.']);
+  WAS.push(['Last summer, I … in Spain.', 'was', ['were'], 'Avec I : was.'],
+    ['Yesterday, the children … at the park.', 'were', ['was'], 'The children = they : were.'],
+    ['He … late for school yesterday.', 'was', ['were'], 'He : was.'],
+    ['We … at the cinema last night.', 'were', ['was'], 'We : were.'],
+    ['The sky … blue yesterday.', 'was', ['were'], 'The sky = it : was.'],
+    ['My shoes … dirty after the walk.', 'were', ['was'], 'My shoes = they : were.'],
+    ['… you at home yesterday?', 'Were', ['Was'], 'You : were, même dans une question.'],
+    ['There … two birds on the roof.', 'were', ['was'], 'Plusieurs oiseaux : there were.'],
+    ['Lily … very happy at her party.', 'was', ['were'], 'Lily = she : was.']);
+  SAISONS.push(['Put on your coat! It\'s …', 'cold', ['hot', 'sunny and hot'], 'On met un manteau quand il fait froid : it\'s cold.'],
+    ['I can\'t see the road. It\'s …', 'foggy', ['sunny', 'hot'], 'On ne voit pas la route à cause du brouillard : it\'s foggy.'],
+    ['Let\'s go to the beach! It\'s …', 'hot', ['snowing', 'cold'], 'On va à la plage quand il fait chaud : it\'s hot.'],
+    ['Listen to the thunder! It\'s …', 'stormy', ['sunny', 'snowing'], 'Le tonnerre gronde : il y a de l\'orage, it\'s stormy.'],
+    ['There are no clouds in the sky. It\'s …', 'sunny', ['cloudy', 'raining'], 'Pas de nuages : il fait beau, it\'s sunny.'],
+    ['Look at all the grey clouds! It\'s …', 'cloudy', ['hot', 'sunny'], 'Le ciel est plein de nuages gris : it\'s cloudy.'],
+    ['The trees are moving a lot. It\'s …', 'windy', ['foggy', 'hot'], 'Les arbres bougent : il y a du vent, it\'s windy.'],
+    ['In winter, it often …', 'snows', ['hot', 'sunny'], 'En hiver, il neige souvent : it often snows.']);
+  UK.push(['🎃', 'What do British children celebrate on 31st October?', 'Halloween', ['Christmas', 'Bonfire Night', 'Easter'], 'Le 31 octobre, c\'est Halloween : « Trick or treat! »'],
+    ['🐉', 'Which animal is on the flag of Wales?', 'a red dragon', ['a lion', 'an eagle', 'a horse'], 'Le drapeau du pays de Galles porte un dragon rouge.'],
+    ['🏰', 'What is the Tower of London?', 'an old castle', ['a big wheel', 'a bus station', 'a football stadium'], 'La Tour de Londres est un très vieux château où l\'on garde les joyaux de la Couronne.'],
+    ['💂', 'Who guards Buckingham Palace?', 'the King\'s Guard', ['the firefighters', 'the teachers', 'the doctors'], 'Les gardes, avec leur grand bonnet en poils d\'ours, protègent le palais.'],
+    ['☎️', 'What colour are the old phone boxes in London?', 'red', ['blue', 'green', 'white'], 'Les vieilles cabines téléphoniques de Londres sont rouges, comme les bus.'],
+    ['🐟', 'What is a famous British dish?', 'fish and chips', ['pizza', 'paella', 'couscous'], 'Le « fish and chips » : du poisson pané avec des frites.'],
+    ['🏴󠁧󠁢󠁳󠁣󠁴󠁿', 'What do some men wear in Scotland?', 'a kilt', ['a crown', 'a kimono', 'a sombrero'], 'Le kilt est une jupe traditionnelle écossaise, à carreaux (le tartan).'],
+    ['🗺️', 'How many countries are there in the United Kingdom?', 'four', ['two', 'ten', 'one'], 'Quatre : l\'Angleterre, l\'Écosse, le pays de Galles et l\'Irlande du Nord.']);
+  REGLES.push(['🎧', 'You … listen to the teacher.', 'must', 'Obligatoire : <b>must</b>.'],
+    ['🍎', 'You … eat fruit and vegetables.', 'must', 'Obligatoire : <b>must</b>.'],
+    ['🌊', 'You … swim without an adult.', 'mustn\'t', 'Interdit : <b>mustn\'t</b>.'],
+    ['✏️', 'You … write on the tables.', 'mustn\'t', 'Interdit : <b>mustn\'t</b>.'],
+    ['🙌', 'You … say please and thank you.', 'must', 'Obligatoire : <b>must</b>.'],
+    ['⚡', 'You … touch the plugs.', 'mustn\'t', 'Interdit : <b>mustn\'t</b>.']);
+  T.simon.push(['🙌', 'Put your hands up!', 'Lève les mains !'],
+    ['👂', 'Touch your ears!', 'Touche tes oreilles !'],
+    ['🦵', 'Touch your knees!', 'Touche tes genoux !'],
+    ['🐸', 'Jump like a frog!', 'Saute comme une grenouille !'],
+    ['🙇', 'Bow!', 'Salue en te penchant !'],
+    ['🪟', 'Point to the window!', 'Montre la fenêtre du doigt !']);
   window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
 })();
