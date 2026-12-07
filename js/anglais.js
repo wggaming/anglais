@@ -429,5 +429,12 @@
     { id: 'read-sentences', niv: 'CE2', emoji: '📖', titre: 'Lire une phrase', desc: 'Que veut dire la phrase ?', lang: 'en', gen: traduire(['phrasesCe2'], 'fr') },
   ];
 
+  /* ---------- Plus de questions (07/12/2026, Matthieu : « plus de questions sur les jeux ») ---------- */
+  T.simon.push(['👃', 'Touch your nose!', 'Touche ton nez !'], ['🦶', 'Stamp your feet!', 'Tape des pieds !'], ['👀', 'Open your eyes!', 'Ouvre les yeux !'], ['🏃', 'Run!', 'Cours !'], ['😴', 'Sleep!', 'Dors !'], ['🎤', 'Sing!', 'Chante !'], ['🚪', 'Point to the door!', 'Montre la porte du doigt !']);
+  T.salut.push(['🌃', 'Good evening!', 'bonsoir'], ['❓', 'How are you?', 'comment vas-tu'], ['😊', 'I\'m fine, thank you!', 'je vais bien, merci'], ['🤝', 'Nice to meet you!', 'enchanté'], ['🎄', 'Merry Christmas!', 'joyeux Noël'], ['📅', 'See you tomorrow!', 'à demain']);
+  POLI.push(['Can I have … ice cream, please?', 'an', ['a', 'some'], 'Devant une voyelle (ice cream) : an.'], ['Can I have … glass of milk, please?', 'a', ['an', 'some'], 'Devant une consonne (glass) : a.'], ['— Thank you! — You\'re …!', 'welcome', ['please', 'sorry'], 'You\'re welcome = de rien.'], ['… you help me, please?', 'Can', ['Do', 'Am'], 'Can you help me? = Peux-tu m\'aider ?'], ['Can I have some sugar, …?', 'please', ['sorry', 'goodbye'], 'Please = s\'il te plaît.'], ['How much … the apples? — They\'re one pound.', 'are', ['is', 'am'], 'Au pluriel (the apples) : How much are…?']);
+  DIRECTIONS.push(['🏛️', 'Go past the museum.', 'Passe devant le musée.'], ['🌉', 'Cross the bridge.', 'Traverse le pont.'], ['⛪🌳', 'The park is behind the church.', 'Le parc est derrière l\'église.'], ['📍', 'It\'s on the corner.', 'C\'est au coin de la rue.'], ['🏁', 'It\'s at the end of the street.', 'C\'est au bout de la rue.'], ['📚', 'How can I get to the library?', 'Comment puis-je aller à la bibliothèque ?']);
+  OBJ_COUL.push(['🐳', 'the whale', 'blue'], ['🥛', 'the milk', 'white'], ['🍋', 'the lemon', 'yellow'], ['🍒', 'the cherries', 'red'], ['🕷️', 'the spider', 'black'], ['☁️', 'the cloud', 'white']);
+
   window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
 })();
