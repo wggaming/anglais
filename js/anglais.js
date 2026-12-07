@@ -100,8 +100,8 @@
   function suite(theme, quoi) {
     var tr = [traduire([theme], 'en'), traduire([theme], 'fr')];
     return function (R) { if (R.ent(0, 2)) return tr[R.ent(0, 1)](R);
-      var l = T[theme], i = R.ent(0, l.length - 1), b = l[(i + 1) % l.length][1], q = 'What ' + quoi + ' comes after ' + l[i][1] + '?';
-      return { cle: 'su' + l[i][1], vis: '<span class="ph">' + esc(q) + '</span>', q: 'Réponds en anglais.', dit: q, rep: b, choix: R.qcm(b, R.mel(l.map(function (x) { return x[1]; })).filter(function (x) { return x !== l[i][1]; }), 4).map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 2, expl: 'Après ' + esc(l[i][1]) + ' (' + esc(l[i][2]) + ') vient <b>' + esc(b) + '</b> (' + esc(l[(i + 1) % l.length][2]) + ').' };
+      var l = T[theme], i = R.ent(0, l.length - 1), av = R.ent(0, 1), j = av ? (i + l.length - 1) % l.length : (i + 1) % l.length, b = l[j][1], q = 'What ' + quoi + ' comes ' + (av ? 'before ' : 'after ') + l[i][1] + '?';
+      return { cle: 'su' + (av ? 'b' : '') + l[i][1], vis: '<span class="ph">' + esc(q) + '</span>', q: 'Réponds en anglais.', dit: q, rep: b, choix: R.qcm(b, R.mel(l.map(function (x) { return x[1]; })).filter(function (x) { return x !== l[i][1]; }), 4).map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 2, expl: (av ? 'Avant ' : 'Après ') + esc(l[i][1]) + ' (' + esc(l[i][2]) + ') vient <b>' + esc(b) + '</b> (' + esc(l[j][2]) + ').' };
     };
   }
   function traduire(themes, sens) {
@@ -399,10 +399,11 @@
         var t = function (b) { return '<span style="font-size:' + (b ? 76 : 30) + 'px;line-height:1">' + x[0] + '</span>'; };
         return { cle: 'bs' + x[1] + big, q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: big ? 'big' : 'small', choix: R.mel(['big', 'small']).map(function (k) { return { t: t(k === 'big'), v: k, dit: 'the ' + k + ' ' + x[1] }; }), cols: 2, expl: 'Tu as entendu : « ' + esc(ph) + ' » big = grand, small = petit.' }; } },
     { id: 'answer-me', niv: 'CP', emoji: '🗣️', titre: 'What\'s your name?', desc: 'Répondre à une question', lang: 'en',
-      gen: function (R) { var nom = R.un(PRENOMS_EN), age = R.ent(5, 7), c = R.un(['red', 'blue', 'green', 'yellow', 'pink']),
+      gen: function (R) { var nom = R.un(PRENOMS_EN), age = R.ent(5, 8), c = R.un(['red', 'blue', 'green', 'yellow', 'pink', 'purple', 'brown']), vi = R.un([['Paris', 'Paris'], ['London', 'Londres'], ['Lyon', 'Lyon'], ['Lille', 'Lille']]), pe = R.un([['dog', 'un chien'], ['cat', 'un chat'], ['rabbit', 'un lapin'], ['hamster', 'un hamster']]),
           Q = [['What\'s your name?', 'My name is ' + nom + '.', 'Comment t\'appelles-tu ? — Je m\'appelle ' + nom + '.'], ['How old are you?', 'I\'m ' + NB_EN[age] + '.', 'Quel âge as-tu ? — J\'ai ' + age + ' ans.'],
-            ['How are you?', 'I\'m fine, thank you.', 'Comment vas-tu ? — Je vais bien, merci.'], ['What\'s your favourite colour?', 'My favourite colour is ' + c + '.', 'Quelle est ta couleur préférée ? — Ma couleur préférée est le ' + T.couleurs.filter(function (k) { return k[1] === c; })[0][2] + '.']],
-          i = R.ent(0, 3), bon = Q[i][1], au = Q.filter(function (z, k) { return k !== i; }).map(function (z) { return z[1]; });
+            ['How are you?', 'I\'m fine, thank you.', 'Comment vas-tu ? — Je vais bien, merci.'], ['What\'s your favourite colour?', 'My favourite colour is ' + c + '.', 'Quelle est ta couleur préférée ? — Ma couleur préférée est le ' + T.couleurs.filter(function (k) { return k[1] === c; })[0][2] + '.'],
+            ['Where do you live?', 'I live in ' + vi[0] + '.', 'Où habites-tu ? — J\'habite à ' + vi[1] + '.'], ['Have you got a pet?', 'Yes, I\'ve got a ' + pe[0] + '.', 'As-tu un animal de compagnie ? — Oui, j\'ai ' + pe[1] + '.'], ['Can you swim?', 'Yes, I can.', 'Sais-tu nager ? — Oui, je sais nager.']],
+          i = R.ent(0, Q.length - 1), bon = Q[i][1], au = Q.filter(function (z, k) { return k !== i; }).map(function (z) { return z[1]; });
         return { cle: 'am' + i + bon, vis: '<span aria-hidden="true">🔊</span><div class="ph">' + esc(Q[i][0]) + '</div>', q: 'Écoute la question. Quelle est la bonne réponse ?', dit: [['Écoute.', 'fr'], [Q[i][0], 'en']], rep: bon, choix: R.mel([bon].concat(R.tirer(au, 2))).map(function (z) { return { t: esc(z), v: z, dit: z }; }), ecouteChoix: true, cols: 1, expl: esc(Q[i][2]) }; } },
     /* ===================== CE1 et CE2 (06/12 soir) : ajoutés en fin de liste ===================== */
     { id: 'breakfast', niv: 'CE1', emoji: '🥞', titre: 'Breakfast', desc: 'Le petit déjeuner', lang: 'en', gen: ecouter('petitdej') },
@@ -501,5 +502,46 @@
     ['🐸', 'Jump like a frog!', 'Saute comme une grenouille !'],
     ['🙇', 'Bow!', 'Salue en te penchant !'],
     ['🪟', 'Point to the window!', 'Montre la fenêtre du doigt !']);
+  /* ---------- Plus de questions, 3e vague (07/12/2026) : phrases-cadres du programme de langues vivantes (BO n° 12 du 19/03/2026) ---------- */
+  T.salut.push(['🍽️', 'Enjoy your meal!', 'bon appétit'], ['🍀', 'Good luck!', 'bonne chance'], ['🤧', 'Bless you!', 'à tes souhaits'], ['🎆', 'Happy New Year!', 'bonne année'],
+    ['🐣', 'Happy Easter!', 'joyeuses Pâques'], ['💤', 'Sweet dreams!', 'fais de beaux rêves'], ['☀️', 'Have a nice day!', 'bonne journée'], ['🤒', 'Get well soon!', 'bon rétablissement']);
+  T.phrases.push(['✏️', 'Where is my pencil?', 'Où est mon crayon ?'], ['👧', 'I\'ve got a sister.', 'J\'ai une sœur.'],
+    ['👨‍👩‍👧', 'Have you got any brothers or sisters?', 'As-tu des frères et sœurs ?'], ['🏃', 'I can run fast.', 'Je sais courir vite.'],
+    ['🔁', 'Can you repeat, please?', 'Peux-tu répéter, s\'il te plaît ?'], ['🤷', 'I don\'t know.', 'Je ne sais pas.'],
+    ['🇫🇷', 'I live in France.', 'J\'habite en France.'], ['⚽', 'I like playing football.', 'J\'aime jouer au football.'], ['🍽️', 'I\'m hungry.', 'J\'ai faim.']);
+  QUEST.push(['… is your pencil case? — It\'s in my bag.', 'Where', ['What', 'Who'], 'Where = où.'],
+    ['… do you go to school? — By bus.', 'How', ['Who', 'Where'], 'How = comment.'],
+    ['… is your dog\'s name? — Rex.', 'What', ['Who', 'When'], 'What = quoi, quel.'],
+    ['… is Christmas? — On 25th December.', 'When', ['Who', 'Where'], 'When = quand.'],
+    ['… is that girl? — She\'s my cousin.', 'Who', ['What', 'When'], 'Who = qui.'],
+    ['… is the library? — Next to the school.', 'Where', ['When', 'Who'], 'Where = où.'],
+    ['… much is this book? — It\'s five pounds.', 'How', ['What', 'Who'], 'How much = combien (pour un prix).'],
+    ['… sport do you like? — Football.', 'What', ['Where', 'Who'], 'What sport = quel sport.'],
+    ['… do you get up? — At seven o\'clock.', 'When', ['Who', 'Where'], 'When = quand.']);
+  COMPARER.push(['🐎', 'A horse', 70, '🐢', 'a tortoise', 0.3, 'faster', 'slower', 'Le cheval court bien plus vite que la tortue.'],
+    ['🏢', 'A skyscraper', 300, '🏠', 'a house', 10, 'taller', 'shorter', 'Le gratte-ciel est plus haut que la maison.'],
+    ['🦁', 'A lion', 190, '🐈', 'a cat', 4, 'bigger', 'smaller', 'Le lion est plus gros que le chat.'],
+    ['🌳', 'A tree', 15, '🌷', 'a flower', 0.3, 'taller', 'shorter', 'L\'arbre est plus grand que la fleur.'],
+    ['🐻', 'A bear', 300, '🐿️', 'a squirrel', 0.3, 'stronger', 'weaker', 'L\'ours est plus fort que l\'écureuil.'],
+    ['🏎️', 'A racing car', 300, '🚜', 'a tractor', 40, 'faster', 'slower', 'La voiture de course va plus vite que le tracteur.'],
+    ['🧊', 'Ice', 0, '🍲', 'soup', 70, 'colder', 'hotter', 'La glace est plus froide que la soupe chaude.']);
+  POLI.push(['Can I have … umbrella, please?', 'an', ['a', 'some'], 'Devant une voyelle (umbrella) : an.'],
+    ['Can I have … cup of tea, please?', 'a', ['an', 'some'], 'Devant une consonne (cup) : a.'],
+    ['Can I have … rice, please?', 'some', ['a', 'an'], 'Rice ne se compte pas : some rice.'],
+    ['Can I have … pasta, please?', 'some', ['a', 'an'], 'Pasta ne se compte pas : some pasta.'],
+    ['— Can I have a pear, please? — Here you …', 'are', ['is', 'am'], 'Here you are = tiens, voilà.'],
+    ['… I open the window, please?', 'Can', ['Am', 'Is'], 'Can I…? = Est-ce que je peux… ?'],
+    ['Can I have a … of water, please?', 'glass', ['knife', 'chair'], 'A glass of water = un verre d\'eau.'],
+    ['Can I have … oranges, please?', 'two', ['one', 'an'], 'Oranges est au pluriel : two oranges.'],
+    ['How … are the bananas? — They\'re two pounds.', 'much', ['many', 'any'], 'How much = combien (pour un prix).'],
+    ['Can I have the salt, …?', 'please', ['sorry', 'hello'], 'Please = s\'il te plaît.']);
+  TAILLE_EN.push(['🐻', 'bear'], ['🐰', 'rabbit'], ['🦆', 'duck'], ['🐞', 'ladybird'], ['🎈', 'balloon'], ['🐴', 'horse']);
+  ORD.push(['14th', 'fourteenth'], ['16th', 'sixteenth'], ['17th', 'seventeenth'], ['18th', 'eighteenth'], ['19th', 'nineteenth'], ['24th', 'twenty-fourth'], ['28th', 'twenty-eighth'], ['29th', 'twenty-ninth']);
+  DESCR.push(['old', 'vieux', '👴'], ['young', 'jeune', '👶'], ['happy', 'heureux', '😀'], ['sad', 'triste', '😢'], ['clever', 'intelligent', '🧠']);
+  PORTRAITS.push(['🤠', 'He has got a hat.', 'Il a un chapeau.'], ['🧝‍♀️', 'She has got pointed ears.', 'Elle a des oreilles pointues.'], ['🦸‍♀️', 'She has got a cape.', 'Elle a une cape.'], ['🤡', 'He has got a red nose.', 'Il a un nez rouge.']);
+  DIRECTIONS.push(['🏪⬅️', 'The shop is on the left.', 'Le magasin est à gauche.'], ['🏫➡️', 'The school is on the right.', 'L\'école est à droite.'],
+    ['🚏🥖', 'The bus stop is in front of the bakery.', 'L\'arrêt de bus est devant la boulangerie.'], ['🏊', 'Where is the swimming pool?', 'Où est la piscine ?'],
+    ['🗺️', 'Is it far?', 'Est-ce que c\'est loin ?'], ['🏞️', 'It\'s near the park.', 'C\'est près du parc.'], ['🛣️', 'Walk along the street.', 'Marche le long de la rue.']);
+  OBJ_COUL.push(['🥒', 'the cucumber', 'green'], ['🫐', 'the blueberries', 'blue'], ['🌹', 'the rose', 'red'], ['🐊', 'the crocodile', 'green'], ['☕', 'the coffee', 'brown'], ['🦷', 'the tooth', 'white'], ['🌲', 'the fir tree', 'green']);
   window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
 })();
