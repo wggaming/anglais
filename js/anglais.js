@@ -637,5 +637,120 @@
     for (var i = 1; i <= n; i++) h += (i > 1 && i % 5 === 1 ? '<span class="rg"></span>' : '') + '<span class="col">' + AN_it(e, (i - 1) * p, null) + AN_it('<b>' + NB_EN20[i] + '</b>', (i - 1) * p, null) + '</span>';
     return AN(h + AN_fin(NB_EN20[n] + ' = ' + n, n * p + .2)); }
 
-  window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'], ateliers: A };
+  /* ---------- 6e (08/12/2026, Matthieu : « commencer à faire des jeux pour la 6e ») ----------
+     Langues vivantes cycle 3, niveau A1 vers A2 attendu en fin de 6e : présent simple (3e personne, do/does),
+     prétérit des verbes réguliers et irréguliers, présent simple ou be + -ing, génitif 's et possessifs, pluriels irréguliers, superlatif.
+     Règle de relecture : un leurre ne doit jamais former une phrase anglaise correcte. */
+  var PS6 = [
+    ['Every Saturday, Tom … football.', 'plays', ['play', 'playing'], 'Avec he, she, it (Tom), on ajoute -s au présent simple.'],
+    ['My sister … in London.', 'lives', ['live', 'living'], 'My sister = she : lives, avec un s.'],
+    ['I … my teeth every morning.', 'brush', ['brushes', 'brushing'], 'Avec I, pas de s : I brush.'],
+    ['She … TV in the evening.', 'watches', ['watch', 'watchs'], 'Après -ch, -sh, -s, -x, -o, on ajoute -es : watches.'],
+    ['He … to school by bus.', 'goes', ['go', 'gos'], 'Go devient goes avec he, she, it.'],
+    ['My dog … a lot.', 'sleeps', ['sleep', 'sleeping'], 'My dog = it : sleeps.'],
+    ['We … pizza on Fridays.', 'eat', ['eats', 'eating'], 'Avec we, pas de s : we eat.'],
+    ['Lucy … not like spiders.', 'does', ['do', 'are'], 'À la forme négative avec she : she does not (doesn\'t) like.'],
+    ['They … not live here.', 'do', ['does', 'are'], 'À la forme négative avec they : they do not (don\'t) live.'],
+    ['He … his homework after dinner.', 'does', ['do', 'dos'], 'Do devient does avec he, she, it.'],
+    ['The baby … a lot at night.', 'cries', ['cry', 'crys'], 'Consonne + y : le y devient -ies (cry → cries).'],
+    ['My parents … at eight o\'clock.', 'get up', ['gets up', 'getting up'], 'My parents = they : pas de s.'],
+    ['Max … two brothers.', 'has', ['have', 'haves'], 'Have devient has avec he, she, it.'],
+    ['Emma … the piano very well.', 'plays', ['play', 'plaies'], 'Voyelle + y : on ajoute seulement -s (play → plays).']
+  ];
+  var PAST6 = [
+    ['Yesterday, I … to the cinema.', 'went', ['go', 'goed'], 'Go est irrégulier : go → went.'],
+    ['Last summer, we … a big castle.', 'visited', ['visit', 'visitted'], 'Verbe régulier : on ajoute -ed (visit → visited).'],
+    ['Two days ago, she … a cake.', 'made', ['make', 'maked'], 'Make est irrégulier : make → made.'],
+    ['Last night, he … a strange noise.', 'heard', ['hear', 'heared'], 'Hear est irrégulier : hear → heard.'],
+    ['In 2020, they … to Spain.', 'moved', ['move', 'moveed'], 'Verbe en -e : on ajoute seulement -d (move → moved).'],
+    ['Yesterday, the dog … the ball.', 'caught', ['catch', 'catched'], 'Catch est irrégulier : catch → caught.'],
+    ['Last week, I … a good book.', 'read', ['readed', 'reads'], 'Read est irrégulier : il s\'écrit pareil, mais se prononce « red » au prétérit.'],
+    ['This morning, she … the bus.', 'missed', ['miss', 'misst'], 'Verbe régulier : miss → missed.'],
+    ['Last Sunday, we … chicken for lunch.', 'ate', ['eat', 'eated'], 'Eat est irrégulier : eat → ate.'],
+    ['Yesterday, it … all day.', 'rained', ['rain', 'rainned'], 'Verbe régulier : rain → rained.'],
+    ['Last year, my brother … a bike.', 'bought', ['buy', 'buyed'], 'Buy est irrégulier : buy → bought.'],
+    ['Yesterday, the children … in the park.', 'played', ['play', 'plaied'], 'Voyelle + y : on ajoute -ed (play → played).'],
+    ['Last night, I … a funny dream.', 'had', ['have', 'haved'], 'Have est irrégulier : have → had.'],
+    ['Yesterday, Tom … his leg.', 'broke', ['break', 'breaked'], 'Break est irrégulier : break → broke.'],
+    ['Last month, they … a letter to Santa.', 'wrote', ['write', 'writed'], 'Write est irrégulier : write → wrote.'],
+    ['On Monday, the teacher … very early.', 'came', ['come', 'comed'], 'Come est irrégulier : come → came.']
+  ];
+  var CONT6 = [
+    ['Look! The baby … now.', 'is sleeping', ['sleeps', 'sleep'], '« Look! » : l\'action se passe en ce moment, on utilise be + -ing.'],
+    ['I … the answer.', 'know', ['am knowing', 'knowing'], 'Know (savoir) ne se met jamais en -ing : I know.'],
+    ['Listen! Someone … the piano.', 'is playing', ['plays', 'play'], '« Listen! » : en ce moment, be + -ing.'],
+    ['This bag … to me.', 'belongs', ['is belonging', 'belonging'], 'Belong (appartenir) ne se met pas en -ing : it belongs.'],
+    ['Be quiet! I … my homework.', 'am doing', ['do', 'doing'], 'En ce moment : I am doing.'],
+    ['Cats … milk.', 'like', ['are liking', 'liking'], 'Like exprime un goût : il se met au présent simple, pas en -ing.'],
+    ['Shh! We … a film.', 'are watching', ['watch', 'watching'], '« Shh! » : en ce moment, be + -ing.'],
+    ['We … a dog and two cats.', 'have', ['are having', 'having'], 'Have (posséder) ne se met pas en -ing : we have a dog.'],
+    ['Look at the sky! It … now.', 'is snowing', ['snows', 'snow'], 'On décrit ce qu\'on voit en ce moment : be + -ing.'],
+    ['I … what you mean.', 'understand', ['am understanding', 'understanding'], 'Understand ne se met pas en -ing : I understand.'],
+    ['What are you doing? — I … a book.', 'am reading', ['read', 'reads'], 'On répond à « What are you doing? » avec be + -ing.'],
+    ['I never … meat.', 'eat', ['am eating', 'eating'], '« Never » : une habitude, présent simple.']
+  ];
+  var POSS6 = [
+    ['This is … bike. (Tom)', 'Tom\'s', ['Tom', 'Toms'], 'Pour dire « le vélo de Tom » : Tom\'s bike, avec apostrophe + s.'],
+    ['Where is … bag? (my sister)', 'my sister\'s', ['my sister', 'my sisters'], 'Le sac de ma sœur : my sister\'s bag.'],
+    ['Paul and Emma love … dog.', 'their', ['there', 'they'], 'À eux : their (à ne pas confondre avec there, « là »).'],
+    ['We live here. This is … house.', 'our', ['us', 'we'], 'À nous : our.'],
+    ['The cat is licking … paw.', 'its', ['it\'s', 'it'], 'À lui, pour un animal ou une chose : its, sans apostrophe (it\'s = it is).'],
+    ['Lucy is brushing … hair.', 'her', ['hers', 'she'], 'Pour une fille : her.'],
+    ['Ben can\'t find … shoes.', 'his', ['him', 'he'], 'Pour un garçon : his.'],
+    ['Is this … pencil? — Yes, it\'s mine.', 'your', ['you', 'you\'re'], 'À toi : your (you\'re = you are).'],
+    ['These are … toys. (the children)', 'the children\'s', ['the childrens', 'the children'], 'Children est déjà un pluriel : on ajoute \'s → the children\'s toys.'],
+    ['That is … car. (my parents)', 'my parents\'', ['my parents\'s', 'my parents'], 'Pluriel en -s : on ajoute seulement l\'apostrophe → my parents\' car.'],
+    ['I love … grandmother. She is very kind.', 'my', ['me', 'mine'], 'Devant un nom : my (mine s\'emploie seul : it\'s mine).']
+  ];
+  var PLUR6 = [
+    ['one child, two …', 'children', ['childs', 'childrens'], 'Pluriel irrégulier : child → children.'],
+    ['one mouse, three …', 'mice', ['mouses', 'mices'], 'Pluriel irrégulier : mouse → mice.'],
+    ['one tooth, two …', 'teeth', ['tooths', 'teeths'], 'Pluriel irrégulier : tooth → teeth.'],
+    ['one foot, two …', 'feet', ['foots', 'feets'], 'Pluriel irrégulier : foot → feet.'],
+    ['one man, four …', 'men', ['mans', 'mens'], 'Pluriel irrégulier : man → men.'],
+    ['one woman, two …', 'women', ['womans', 'womens'], 'Pluriel irrégulier : woman → women.'],
+    ['one box, three …', 'boxes', ['boxs', 'box'], 'Après -x, -s, -sh, -ch, on ajoute -es : boxes.'],
+    ['one baby, two …', 'babies', ['babys', 'babyes'], 'Consonne + y : le y devient -ies.'],
+    ['one sheep, ten …', 'sheep', ['sheeps', 'sheepes'], 'Sheep ne change pas au pluriel.'],
+    ['one fish, five …', 'fish', ['fishs', 'fishies'], 'On dit le plus souvent « fish » au pluriel aussi.'],
+    ['one knife, two …', 'knives', ['knifes', 'knifs'], 'Beaucoup de noms en -f ou -fe font -ves : knife → knives.'],
+    ['one leaf, many …', 'leaves', ['leafs', 'leafes'], 'Leaf → leaves.'],
+    ['one bus, two …', 'buses', ['buss', 'bus'], 'Après -s, on ajoute -es : buses.']
+  ];
+  var SUP6 = [
+    ['The cheetah is … animal in the world.', 'the fastest', ['the most fast', 'the faster'], 'Adjectif court : the + adjectif + -est.'],
+    ['The blue whale is … animal on Earth.', 'the biggest', ['the bigest', 'the most big'], 'Big → the biggest : on double le g (consonne-voyelle-consonne).'],
+    ['Mount Everest is … mountain in the world.', 'the highest', ['the most high', 'the higher'], 'Adjectif court : the highest.'],
+    ['This is … film I have ever seen!', 'the best', ['the goodest', 'the most good'], 'Good est irrégulier : good → better → the best.'],
+    ['Today is … day of the year.', 'the worst', ['the baddest', 'the most bad'], 'Bad est irrégulier : bad → worse → the worst.'],
+    ['This is … dress in the shop.', 'the most beautiful', ['the beautifulest', 'the more beautiful'], 'Adjectif long : the most + adjectif.'],
+    ['My grandfather is … person in my family.', 'the oldest', ['the most old', 'the older'], 'Adjectif court : the oldest.'],
+    ['This exercise is … of all.', 'the easiest', ['the easyest', 'the most easy'], 'Consonne + y : le y devient i → the easiest.'],
+    ['It\'s … game in the shop.', 'the most expensive', ['the expensivest', 'the more expensive'], 'Adjectif long : the most expensive.'],
+    ['Antarctica is … place on Earth.', 'the coldest', ['the most cold', 'the colder'], 'Adjectif court : the coldest.'],
+    ['Lucy is … girl in the class.', 'the tallest', ['the most tall', 'the taller'], 'Adjectif court : the tallest.'],
+    ['Maths is … subject for me.', 'the most interesting', ['the interestingest', 'the more interesting'], 'Adjectif long : the most interesting.']
+  ];
+  var DO6 = [
+    ['… you like pizza? — Yes, I do.', 'Do', ['Does', 'Are'], 'Avec you : Do you…?'],
+    ['… she play the guitar? — No, she doesn\'t.', 'Does', ['Do', 'Is'], 'Avec he, she, it : Does…? Et le verbe reste sans s : does she play.'],
+    ['… they live in Paris? — Yes, they do.', 'Do', ['Does', 'Are'], 'Avec they : Do they…?'],
+    ['… your dog bite? — No, it doesn\'t.', 'Does', ['Do', 'Is'], 'Your dog = it : Does…?'],
+    ['… you happy? — Yes, I am.', 'Are', ['Do', 'Does'], 'Avec un adjectif (happy), on utilise be : Are you happy?'],
+    ['… he your brother? — Yes, he is.', 'Is', ['Does', 'Do'], 'Avec be : Is he…?'],
+    ['… you go to the cinema yesterday? — Yes, I did.', 'Did', ['Do', 'Does'], 'Au passé (yesterday) : Did…? pour toutes les personnes.'],
+    ['… Tom speak French? — Yes, he does.', 'Does', ['Do', 'Is'], 'Tom = he : Does Tom speak…?'],
+    ['… we have maths today? — Yes, we do.', 'Do', ['Does', 'Are'], 'Avec we : Do we…?'],
+    ['… it rain a lot in Scotland? — Yes, it does.', 'Does', ['Do', 'Is'], 'Avec it : Does it…?']
+  ];
+  A.push(
+    { id: 'present-simple-6e', niv: '6E', emoji: '🔁', titre: 'He plays, she doesn\'t', desc: 'Le présent simple', lang: 'en', gen: trou(PS6, 'Complète avec la bonne forme du verbe.') },
+    { id: 'past-simple-6e', niv: '6E', emoji: '⏮️', titre: 'Yesterday, I went…', desc: 'Le prétérit, réguliers et irréguliers', lang: 'en', gen: trou(PAST6, 'Complète au prétérit.') },
+    { id: 'now-or-always-6e', niv: '6E', emoji: '⏱️', titre: 'Every day or right now?', desc: 'Présent simple ou be + -ing', lang: 'en', gen: trou(CONT6, 'Quelle forme convient ?') },
+    { id: 'possessive-6e', niv: '6E', emoji: '🎒', titre: 'Tom\'s bike, their dog', desc: 'Le génitif \'s et les possessifs', lang: 'en', gen: trou(POSS6, 'Complète la phrase.') },
+    { id: 'plurals-6e', niv: '6E', emoji: '🐭', titre: 'Children, mice, teeth', desc: 'Les pluriels irréguliers', lang: 'en', gen: trou(PLUR6, 'Quel est le pluriel ?') },
+    { id: 'superlatives-6e', niv: '6E', emoji: '🏆', titre: 'The tallest, the best', desc: 'Le superlatif', lang: 'en', gen: trou(SUP6, 'Complète avec le superlatif.', 1) },
+    { id: 'do-does-6e', niv: '6E', emoji: '❓', titre: 'Do you…? Does she…?', desc: 'Poser une question', lang: 'en', gen: trou(DO6, 'Quel mot commence la question ?') }
+  );
+  window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A };
 })();

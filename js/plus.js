@@ -184,4 +184,19 @@ Object.assign(window.PLUS, {
 <p><b>I can't</b> = je ne sais pas, <b>I haven't got</b> = je n'ai pas.</p>`,
   'clock-ce2': `<p><b>It's three o'clock.</b> = Il est 3 heures pile.</p>
 <p><b>It's half past three.</b> = Il est 3 heures et demie (half = moitié, past = après).</p>`,
+  /* ---------- 6e (08/12/2026) ---------- */
+  'present-simple-6e': `<p>Au <b>présent simple</b>, on ajoute <b>-s</b> avec he, she, it : she plays, he goes, it watches.</p>
+<p>Négation et question avec <b>do / does</b> : I don't like, she doesn't like ; Do you like…? Does he like…? Après does, le verbe n'a plus de s.</p>`,
+  'past-simple-6e': `<p>Verbes <b>réguliers</b> : on ajoute <b>-ed</b> (play → played, visit → visited, move → moved).</p>
+<p>Verbes <b>irréguliers</b> : il faut les apprendre : go → went, eat → ate, have → had, make → made, buy → bought, write → wrote.</p>`,
+  'now-or-always-6e': `<p><b>Présent simple</b> : les habitudes et les vérités générales (every day, usually, never).</p>
+<p><b>Be + -ing</b> : ce qui se passe en ce moment (now, look!, listen!). Les verbes comme like, love, know, understand, belong restent au présent simple.</p>`,
+  'possessive-6e': `<p>Pour dire « le vélo de Tom » : <b>Tom's bike</b> (le possesseur d'abord, puis 's). Pluriel en -s : my parents' car.</p>
+<p>Les possessifs : my, your, his (à lui), her (à elle), its (à un animal, une chose), our, their.</p>`,
+  'plurals-6e': `<p>En général, on ajoute <b>-s</b>. Après -s, -x, -sh, -ch : <b>-es</b> (boxes). Consonne + y : <b>-ies</b> (babies). -f ou -fe : souvent <b>-ves</b> (knives).</p>
+<p>Irréguliers à connaître : child → children, man → men, woman → women, tooth → teeth, foot → feet, mouse → mice, sheep → sheep.</p>`,
+  'superlatives-6e': `<p>Adjectif court : <b>the + adjectif + -est</b> (the tallest, the biggest, the easiest).</p>
+<p>Adjectif long : <b>the most + adjectif</b> (the most beautiful). Irréguliers : good → the best, bad → the worst.</p>`,
+  'do-does-6e': `<p>Pour poser une question au présent : <b>Do</b> avec I, you, we, they ; <b>Does</b> avec he, she, it. Au passé : <b>Did</b> pour tous.</p>
+<p>Avec le verbe <b>be</b> (happy, tired, my brother), pas de do : on inverse : Are you happy? Is he your brother?</p>`,
 });
