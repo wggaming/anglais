@@ -390,7 +390,7 @@
       gen: function (R) { var o = R.un(COMPTE_EN), n = R.ent(1, 10), ph = NB_EN[n].charAt(0).toUpperCase() + NB_EN[n].slice(1) + ' ' + (n === 1 ? o[1] : o[2]) + '.', au = [];
         [n + 1, n - 1, n + 2, n - 2, n + 3].forEach(function (k) { if (k >= 1 && k <= 10 && au.length < 2) au.push(k); });
         var paquet = function (k) { return '<span style="font-size:22px;line-height:1.3;display:inline-block;max-width:150px">' + new Array(k + 1).join(o[0]) + '</span>'; };
-        return { cle: 'hm' + o[1] + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: n, choix: R.mel([n].concat(au)).map(function (k) { return { t: paquet(k), v: k, dit: NB_EN[k] }; }), cols: 1, expl: 'Tu as entendu : « ' + esc(ph) + ' » ' + NB_EN[n] + ' = ' + n + '.' }; } },
+        return { cle: 'hm' + o[1] + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: n, choix: R.mel([n].concat(au)).map(function (k) { return { t: paquet(k), v: k, dit: NB_EN[k] }; }), cols: 1, expl: 'Tu as entendu : « ' + esc(ph) + ' » ' + NB_EN[n] + ' = ' + n + '.' + anCount(o[0], n) }; } },
     { id: 'what-colour', niv: 'CP', emoji: '🖍️', titre: 'What colour is it?', desc: 'La couleur des choses', lang: 'en',
       gen: function (R) { var x = R.un(OBJ_COUL), c = T.couleurs.filter(function (k) { return k[1] === x[2]; })[0], au = R.tirer(T.couleurs.filter(function (k) { return k[1] !== x[2]; }), 2), q = 'What colour ' + (/s$/.test(x[1]) ? 'are ' : 'is ') + x[1] + '?';
         return { cle: 'wc' + x[1], vis: grand(x[0]), q: 'Écoute la question et touche la bonne couleur.', dit: [['Écoute.', 'fr'], [q, 'en']], rep: x[2], choix: R.mel([c].concat(au)).map(function (k) { return { t: grand(k[0]), v: k[1], dit: k[1] }; }), cols: 3, expl: esc(q) + ' — ' + (/s$/.test(x[1]) ? 'They\'re ' : 'It\'s ') + x[2] + '. ' + x[2] + ' = ' + c[2] + '.' }; } },
@@ -414,7 +414,7 @@
         return { cle: 'si' + m[1], vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute la consigne et touche la bonne image.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: m[1], choix: R.mel([m].concat(l)).map(function (x) { return { t: grand(x[0]), v: x[1], dit: x[1] }; }), cols: 2, expl: 'Tu as entendu : « ' + esc(ph) + ' » ' + m[0] + ' ' + esc(m[1]) + ' = ' + esc(m[2]) }; } },
     { id: 'count-20', niv: 'CE1', emoji: '🧮', titre: 'Count to 20', desc: 'Compter de 11 à 20', lang: 'en',
       gen: function (R) { var o = R.un(COMPTE_EN), n = R.ent(11, 20), q = 'How many ' + o[2] + '?', l = [n - 1, n + 1, n - 2, n + 2, n - 10].filter(function (k) { return k >= 11 && k <= 20; });
-        return { cle: 'c20' + o[1] + n, vis: grille5(o[0], n), q: 'Compte et réponds en anglais.', dit: [['Compte.', 'fr'], [q, 'en']], rep: en(n), choix: R.qcm(en(n), l.map(function (k) { return en(k); }), 4).map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 2, expl: esc(q) + ' — ' + majuscule(en(n)) + ' ' + o[2] + '. ' + en(n) + ' = ' + n + '.' }; } },
+        return { cle: 'c20' + o[1] + n, vis: grille5(o[0], n), q: 'Compte et réponds en anglais.', dit: [['Compte.', 'fr'], [q, 'en']], rep: en(n), choix: R.qcm(en(n), l.map(function (k) { return en(k); }), 4).map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 2, expl: esc(q) + ' — ' + majuscule(en(n)) + ' ' + o[2] + '. ' + en(n) + ' = ' + n + '.' + anCount(o[0], n) }; } },
     { id: 'ive-got', niv: 'CE1', emoji: '🎒', titre: 'I\'ve got…', desc: 'J\'écoute : combien, et quel animal ?', lang: 'en',
       gen: function (R) { var a = R.tirer(CE_ANIM_EN, 2), n = R.ent(1, 5), m = n === 5 ? 4 : n + 1, ph = 'I\'ve got ' + NB_EN[n] + ' ' + (n === 1 ? a[0][1] : a[0][2]) + '.';
         var C = [[n, a[0]], [m, a[0]], [n, a[1]], [m, a[1]]], pq = function (c) { return '<span style="font-size:20px;line-height:1.2;display:inline-block;white-space:nowrap">' + new Array(c[0] + 1).join(c[1][0]) + '</span>'; };
@@ -600,6 +600,42 @@
     ['🚏🥖', 'The bus stop is in front of the bakery.', 'L\'arrêt de bus est devant la boulangerie.'], ['🏊', 'Where is the swimming pool?', 'Où est la piscine ?'],
     ['🗺️', 'Is it far?', 'Est-ce que c\'est loin ?'], ['🏞️', 'It\'s near the park.', 'C\'est près du parc.'], ['🛣️', 'Walk along the street.', 'Marche le long de la rue.']);
   OBJ_COUL.push(['🥒', 'the cucumber', 'green'], ['🫐', 'the blueberries', 'blue'], ['🌹', 'the rose', 'red'], ['🐊', 'the crocodile', 'green'], ['☕', 'the coffee', 'brown'], ['🦷', 'the tooth', 'white'], ['🌲', 'the fir tree', 'green']);
+
+  /* ---------- corrections animées (08/12/2026, Matthieu : « des animations qui permettent de mieux comprendre ») ---------- */
+  (function () {
+    if (typeof document === 'undefined' || document.getElementById('an-css')) return;
+    var st = document.createElement('style'); st.id = 'an-css';
+    st.textContent = '.an{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px 8px;margin:10px auto 6px;font-size:clamp(22px,6vw,30px);line-height:1.2}'
+      + '.an .rg{width:100%;height:0}.an .ln{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:100%}'
+      + '.an .it{display:inline-block;position:relative;opacity:0;animation:an-pop .35s ease-out forwards}'
+      + '.an .it i{position:absolute;right:-8px;top:-10px;font-style:normal;font-size:11px;font-weight:700;background:#3b82f6;color:#fff;border-radius:9px;padding:0 5px;line-height:17px;font-family:system-ui,sans-serif}'
+      + '.an .it.out{opacity:1;text-decoration:line-through;text-decoration-color:#ef476f;animation:an-out .5s ease-in forwards}'
+      + '.an .tu{display:inline-block;padding:4px 9px;border-radius:9px;background:#e0f2fe;border:2px solid #38bdf8;font:700 18px system-ui,sans-serif;color:#0c4a6e}'
+      + '.an .tu.hi{background:#ffd166;border-color:#f59e0b;color:#7c2d12}.an .tu.bl{background:#dbeafe;border-color:#2563eb}'
+      + '.an mark{background:#ffd166;color:#7c2d12;border-radius:4px;padding:0 2px}.an .tu.hi mark{background:#ef476f;color:#fff}'
+      + '.an .fl{font:700 18px system-ui,sans-serif;color:#64748b}'
+      + '.an .eg{width:100%;text-align:center;font-size:17px;font-weight:700;font-family:system-ui,sans-serif;opacity:0;animation:an-pop .4s ease-out forwards}'
+      + '.an .rc{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;border:3px solid #64748b;border-top:0;border-radius:0 0 10px 10px;margin:0 6px}'
+      + '.an .rc .eau{position:absolute;left:0;right:0;bottom:0;height:0;background:#7dd3fc;animation:an-eau 1.2s ease-out forwards}'
+      + '.an .col{display:inline-flex;flex-direction:column;align-items:center;gap:3px}.an .col b{font:700 13px system-ui,sans-serif;color:#334155}'
+      + '@keyframes an-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}'
+      + '@keyframes an-out{to{opacity:.3;text-decoration:line-through}}@keyframes an-eau{to{height:55%}}'
+      + '@media (prefers-reduced-motion:reduce){.an .it,.an .eg{animation:none;opacity:1}.an .rc .eau{animation:none;height:55%}}';
+    document.head.appendChild(st);
+  })();
+  var AN_it = function (h, t, badge, cls) { return '<span class="it' + (cls ? ' ' + cls : '') + '" style="animation-delay:' + t.toFixed(2) + 's">' + h + (badge != null ? '<i>' + badge + '</i>' : '') + '</span>'; };
+  var AN_fin = function (txt, t) { return '<span class="eg" style="animation-delay:' + t.toFixed(2) + 's">' + txt + '</span>'; };
+  var AN = function (c) { return '<span class="an" aria-hidden="true">' + c + '</span>'; };
+  var AN_tu = function (h, cls) { return '<span class="tu' + (cls ? ' ' + cls : '') + '">' + h + '</span>'; };
+  /* une liste qui défile dans l'ordre : le repère en bleu, la réponse en jaune */
+  function anFile(L, iBase, iRep, fin) { var p = Math.min(.4, 4 / L.length), h = '';
+    L.forEach(function (x, j) { h += AN_it(AN_tu(x, j === iRep ? 'hi' : j === iBase ? 'bl' : ''), j * p, null) + (j < L.length - 1 ? '<span class="fl">›</span>' : ''); });
+    return AN(h + AN_fin(fin, L.length * p + .2)); }
+
+  /* compter en anglais : chaque objet reçoit son nombre */
+  function anCount(e, n) { var p = Math.min(.45, 4 / n), h = '';
+    for (var i = 1; i <= n; i++) h += (i > 1 && i % 5 === 1 ? '<span class="rg"></span>' : '') + '<span class="col">' + AN_it(e, (i - 1) * p, null) + AN_it('<b>' + NB_EN20[i] + '</b>', (i - 1) * p, null) + '</span>';
+    return AN(h + AN_fin(NB_EN20[n] + ' = ' + n, n * p + .2)); }
 
   /* ---------- 6e (08/12/2026, Matthieu : « commencer à faire des jeux pour la 6e ») ----------
      Langues vivantes cycle 3, niveau A1 vers A2 attendu en fin de 6e : présent simple (3e personne, do/does),
