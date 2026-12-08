@@ -428,6 +428,63 @@
         if (R.ent(0, 1)) return { cle: 'n50' + n, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche le bon nombre.', dit: [['Écoute.', 'fr'], [en(n), 'en']], rep: n, choix: R.qcm(n, l, 4).map(function (k) { return { t: '<b style="font-size:28px">' + k + '</b>', v: k, dit: en(k) }; }), cols: 2, expl: '<b>' + en(n) + '</b> = ' + n + '.' };
         return { cle: 'w50' + n, vis: '<b style="font-size:44px">' + n + '</b>', q: 'Comment s\'écrit ce nombre en anglais ?', rep: en(n), choix: R.qcm(en(n), l.map(en), 4).map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 1, expl: n + ' = <b>' + en(n) + '</b> (les dizaines : twenty, thirty, forty, fifty).' }; } },
     { id: 'read-sentences', niv: 'CE2', emoji: '📖', titre: 'Lire une phrase', desc: 'Que veut dire la phrase ?', lang: 'en', gen: traduire(['phrasesCe2'], 'fr') },
+    /* ---------- 08/12/2026 : CE2, se présenter, comprendre une devinette, l'heure entendue (programme LVER cycle 2) ---------- */
+    { id: 'small-talk-ce2', niv: 'CE2', emoji: '💬', titre: 'Small talk', desc: 'Répondre à une question', lang: 'en',
+      gen: function (R) { var m = R.un(EN_DIALOG), autres = R.tirer(EN_DIALOG.filter(function (x) { return x[0] !== m[0]; }), 3).map(function (x) { return R.un(x[2]); }), bonne = R.un(m[2]);
+        return { cle: 'st' + m[1] + bonne, vis: grand(m[4]) + '<div class="ph">' + esc(m[1]) + '</div>', q: 'Quelle est la bonne réponse ?', dit: m[1], rep: bonne, choix: R.mel([bonne].concat(autres)).map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 1, expl: '« ' + esc(m[1]) + ' » = ' + esc(m[3]) + ' On répond : <b>' + esc(bonne) + '</b>' }; } },
+    { id: 'who-am-i-ce2', niv: 'CE2', emoji: '🕵️', titre: 'Who am I?', desc: 'Lire une devinette', lang: 'en',
+      gen: function (R) { var m = R.un(EN_DEVIN), L = R.tirer(EN_DEVIN.filter(function (x) { return x[0] !== m[0]; }), 3);
+        return { cle: 'wa' + m[1], vis: '<div class="ph">' + esc(m[1]) + ' Who am I?</div>', q: 'Lis la devinette et touche le bon animal.', dit: m[1] + ' Who am I?', rep: m[2], choix: R.mel([m].concat(L)).map(function (x) { return { t: grand(x[0]), v: x[2], dit: (/^[aeiou]/.test(x[2]) ? 'an ' : 'a ') + x[2] }; }), cols: 2, expl: 'C\'est <b>' + esc(m[2]) + '</b> ' + m[0] + ' : ' + esc(m[3]) }; } },
+    { id: 'clock-ce2', niv: 'CE2', emoji: '🕰️', titre: 'O\'clock', desc: 'J\'écoute l\'heure', lang: 'en',
+      gen: function (R) { var h = R.ent(1, 12), demi = R.ent(0, 2) === 0, c = function (hh, d) { return String.fromCodePoint((d ? 0x1F55C : 0x1F550) + hh - 1); }, ph = demi ? 'It\'s half past ' + NB_EN[h] + '.' : 'It\'s ' + NB_EN[h] + ' o\'clock.';
+        var H = [[h, demi], [h % 12 + 1, demi], [h, !demi], [(h + 5) % 12 + 1, demi]];
+        return { cle: 'ck' + h + demi, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne horloge.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: h + '' + demi, choix: R.mel(H).map(function (x) { return { t: grand(c(x[0], x[1])) + '<div class="petit">' + x[0] + ':' + (x[1] ? '30' : '00') + '</div>', v: x[0] + '' + x[1], dit: x[1] ? 'half past ' + NB_EN[x[0]] : NB_EN[x[0]] + ' o\'clock' }; }), cols: 2, expl: 'Tu as entendu : « ' + esc(ph) + ' » = ' + h + (demi ? ' h 30 (half past = et demie).' : ' h pile (o\'clock = heure pile).') }; } },
+  ];
+  /* [type, question, bonnes réponses, sens en français, emoji] : un leurre vient toujours d'un autre type, il ne répond jamais à la question */
+  var EN_DIALOG = [
+    ['name', 'What\'s your name?', ['My name is Tom.', 'My name is Lucy.', 'I\'m Sam.'], 'Comment t\'appelles-tu ?', '🙂'],
+    ['age', 'How old are you?', ['I\'m eight.', 'I\'m eight years old.', 'I\'m nine.'], 'Quel âge as-tu ?', '🎂'],
+    ['how', 'How are you?', ['I\'m fine, thank you.', 'Very well, thanks.', 'I\'m OK, thanks.'], 'Comment vas-tu ?', '😊'],
+    ['live', 'Where do you live?', ['I live in Paris.', 'I live in London.', 'I live in a small town.'], 'Où habites-tu ?', '🏠'],
+    ['colour', 'What\'s your favourite colour?', ['My favourite colour is blue.', 'It\'s red.', 'Green!'], 'Quelle est ta couleur préférée ?', '🎨'],
+    ['got', 'Have you got a pet?', ['Yes, I\'ve got a dog.', 'No, I haven\'t.', 'Yes, I\'ve got a cat.'], 'As-tu un animal ?', '🐶'],
+    ['got', 'Have you got a brother?', ['Yes, I have.', 'No, I haven\'t got a brother.', 'Yes, I\'ve got two brothers.'], 'As-tu un frère ?', '👦'],
+    ['like', 'Do you like chocolate?', ['Yes, I do.', 'No, I don\'t.', 'Yes, I love it!'], 'Aimes-tu le chocolat ?', '🍫'],
+    ['can', 'Can you swim?', ['Yes, I can.', 'No, I can\'t.', 'Yes, I can swim very well.'], 'Sais-tu nager ?', '🏊'],
+    ['weather', 'What\'s the weather like today?', ['It\'s sunny.', 'It\'s raining.', 'It\'s cold and windy.'], 'Quel temps fait-il aujourd\'hui ?', '🌦️'],
+    ['day', 'What day is it today?', ['It\'s Monday.', 'It\'s Friday.', 'Today is Wednesday.'], 'Quel jour sommes-nous ?', '📅'],
+    ['birthday', 'When is your birthday?', ['It\'s in May.', 'My birthday is in July.', 'It\'s in December.'], 'Quand est ton anniversaire ?', '🎁'],
+    ['bye', 'Goodbye!', ['Bye! See you tomorrow!', 'Goodbye!', 'See you later!'], 'Au revoir !', '👋'],
+    ['thanks', 'Here you are.', ['Thank you!', 'Thanks a lot!', 'Thank you very much!'], 'Tiens, voilà.', '🎈'],
+    ['sport', 'What\'s your favourite sport?', ['I like football.', 'My favourite sport is tennis.', 'Swimming!'], 'Quel est ton sport préféré ?', '⚽'],
+    ['got', 'How many sisters have you got?', ['I\'ve got one sister.', 'I\'ve got two sisters.', 'I haven\'t got a sister.'], 'Combien de sœurs as-tu ?', '👧']
+  ];
+  /* [emoji, devinette, réponse, traduction] */
+  var EN_DEVIN = [
+    ['🐘', 'I\'m big and grey. I\'ve got a long trunk.', 'elephant', 'je suis grand et gris, j\'ai une longue trompe.'],
+    ['🦒', 'I\'m very tall. I\'ve got a long neck.', 'giraffe', 'je suis très grande, j\'ai un long cou.'],
+    ['🐸', 'I\'m small and green. I can jump. I live near a pond.', 'frog', 'je suis petite et verte, je sais sauter, je vis près d\'une mare.'],
+    ['🐠', 'I\'m small and orange. I live in a fishbowl.', 'fish', 'je suis petit et orange, je vis dans un bocal.'],
+    ['🦁', 'I\'m yellow. I\'ve got big teeth. I\'m the king of the animals.', 'lion', 'je suis jaune, j\'ai de grandes dents, je suis le roi des animaux.'],
+    ['🐰', 'I\'ve got long ears. I like carrots.', 'rabbit', 'j\'ai de longues oreilles, j\'aime les carottes.'],
+    ['🐒', 'I\'m brown. I can climb trees. I like bananas.', 'monkey', 'je suis brun, je sais grimper aux arbres, j\'aime les bananes.'],
+    ['🐧', 'I\'m black and white. I can swim but I can\'t fly.', 'penguin', 'je suis noir et blanc, je sais nager mais je ne sais pas voler.'],
+    ['🦓', 'I look like a horse. I\'m black and white.', 'zebra', 'je ressemble à un cheval, je suis noir et blanc.'],
+    ['🐢', 'I\'m very slow. I\'ve got four legs and a hard shell.', 'tortoise', 'je suis très lente, j\'ai quatre pattes et une carapace dure.'],
+    ['🦉', 'I can fly. I\'ve got big eyes. I fly at night.', 'owl', 'je sais voler, j\'ai de grands yeux, je vole la nuit.'],
+    ['🐄', 'I live on a farm. I give milk. I say "moo".', 'cow', 'je vis à la ferme, je donne du lait, je dis « meuh ».'],
+    ['🐍', 'I\'m long and thin. I haven\'t got legs.', 'snake', 'je suis long et fin, je n\'ai pas de pattes.'],
+    ['🕷️', 'I\'m small. I\'ve got eight legs. I make webs.', 'spider', 'je suis petite, j\'ai huit pattes, je fais des toiles.'],
+    ['🐝', 'I\'m yellow and black. I can fly. I make honey.', 'bee', 'je suis jaune et noire, je sais voler, je fais du miel.'],
+    ['🦘', 'I can jump very high. I\'ve got a pocket for my baby.', 'kangaroo', 'je sais sauter très haut, j\'ai une poche pour mon bébé.'],
+    ['🐻', 'I\'m big and brown. I like honey. I sleep in winter.', 'bear', 'je suis grand et brun, j\'aime le miel, je dors en hiver.'],
+    ['🐭', 'I\'m very small and grey. I like cheese.', 'mouse', 'je suis toute petite et grise, j\'aime le fromage.'],
+    ['🦊', 'I\'m orange. I\'ve got a long tail. I live in the forest.', 'fox', 'je suis orange, j\'ai une longue queue, je vis dans la forêt.'],
+    ['🐬', 'I live in the sea. I\'m grey and very clever. I can jump.', 'dolphin', 'je vis dans la mer, je suis gris et très intelligent, je sais sauter.'],
+    ['🐑', 'I live on a farm. I\'m white. You make jumpers with my wool.', 'sheep', 'je vis à la ferme, je suis blanc, on fait des pulls avec ma laine.'],
+    ['🦆', 'I can swim and fly. I say "quack".', 'duck', 'je sais nager et voler, je dis « coin-coin ».'],
+    ['🐌', 'I\'m small and slow. I haven\'t got legs. I carry my house on my back.', 'snail', 'je suis petit et lent, je n\'ai pas de pattes, je porte ma maison sur mon dos.'],
+    ['🐊', 'I\'m green. I\'ve got a lot of big teeth. I live in rivers.', 'crocodile', 'je suis vert, j\'ai beaucoup de grandes dents, je vis dans les rivières.']
   ];
 
   /* ---------- Plus de questions (07/12/2026, Matthieu : « plus de questions sur les jeux ») ---------- */
