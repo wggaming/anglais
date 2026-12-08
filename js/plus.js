@@ -178,4 +178,10 @@ Object.assign(window.PLUS, {
   'numbers-50': `<p>Les dizaines : <b>twenty</b> (20), <b>thirty</b> (30), <b>forty</b> (40, sans u !), <b>fifty</b> (50).</p>
 <p>Pour 34, on dit la dizaine puis l'unité avec un tiret : <b>thirty-four</b>. Ne confonds pas thir<b>teen</b> (13) et thir<b>ty</b> (30).</p>`,
   'read-sentences': `<p>Pour comprendre une phrase, cherche les mots que tu connais : <b>I like</b> (j'aime), <b>I've got</b> (j'ai), <b>I can</b> (je sais, je peux), <b>don't</b> / <b>can't</b> (la négation).</p>`,
+  'small-talk-ce2': `<p>Pour bien répondre, on écoute le <b>mot de question</b> : <b>What</b> (quoi), <b>Where</b> (où), <b>How old</b> (quel âge), <b>When</b> (quand).</p>
+<p>Aux questions en <b>Do you…?</b>, <b>Can you…?</b>, <b>Have you got…?</b>, on répond avec le même petit mot : Yes, I do. / No, I can't. / Yes, I have.</p>`,
+  'who-am-i-ce2': `<p>Une devinette donne des <b>indices</b> : la taille (big, small, tall), la couleur, ce que l'animal sait faire (I can fly, I can swim) et ce qu'il a (I've got a long neck).</p>
+<p><b>I can't</b> = je ne sais pas, <b>I haven't got</b> = je n'ai pas.</p>`,
+  'clock-ce2': `<p><b>It's three o'clock.</b> = Il est 3 heures pile.</p>
+<p><b>It's half past three.</b> = Il est 3 heures et demie (half = moitié, past = après).</p>`,
 });
