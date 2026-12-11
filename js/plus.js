@@ -200,3 +200,14 @@ Object.assign(window.PLUS, {
   'do-does-6e': `<p>Pour poser une question au présent : <b>Do</b> avec I, you, we, they ; <b>Does</b> avec he, she, it. Au passé : <b>Did</b> pour tous.</p>
 <p>Avec le verbe <b>be</b> (happy, tired, my brother), pas de do : on inverse : Are you happy? Is he your brother?</p>`,
 });
+
+/* 11/12/2026 : nouveaux jeux CP et CM1 */
+Object.assign(window.PLUS, {
+  'alphabet-cp': `<p>En anglais, les lettres ne se disent pas comme en français : A se dit « eï », E se dit « i », I se dit « aï ». Au Royaume-Uni, Z se dit « zèd ». On chante souvent l'<b>alphabet song</b> pour les apprendre.</p>`,
+  'lunch-box-cp': `<p>Au Royaume-Uni, beaucoup d'enfants apportent leur <b>lunch box</b> à l'école. « <b>In my lunch box, I have an apple.</b> » = dans ma boîte-déjeuner, j'ai une pomme. « <b>I like</b> » = j'aime ; « <b>I don't like</b> » = je n'aime pas.</p>`,
+  'birthday-cp': `<p>« <b>How old are you?</b> » (Quel âge as-tu ?) — « <b>I'm six.</b> » ou « <b>I'm six years old.</b> » Pour un anniversaire, on chante <b>Happy birthday to you!</b></p>`,
+  'kitchen-cm1': `<p>Une recette donne des ordres : le verbe est au début. <b>First</b> (d'abord), <b>then</b> (ensuite), <b>finally</b> (enfin). Les verbes utiles : <b>mix</b> (mélanger), <b>pour</b> (verser), <b>cut</b> (couper), <b>add</b> (ajouter), <b>stir</b> (remuer), <b>bake</b> (cuire au four).</p>`,
+  'character-cm1': `<p>« <b>What is she like?</b> » demande comment est une personne (son caractère). On répond : « She is <b>kind</b> » (gentille), « He is <b>funny</b> » (drôle), « She is <b>shy</b> » (timide). En anglais, l'adjectif ne change pas au féminin.</p>`,
+  'present-cm1': `<p>Au présent simple, avec <b>he</b>, <b>she</b> ou une seule personne (Tom, my mum), on ajoute un <b>s</b> au verbe : I play → she <b>plays</b>. Cas particuliers : go → <b>goes</b>, watch → <b>watches</b>, have → <b>has</b>.</p>`,
+  'this-that-cm1': `<p><b>This</b> : un objet tout près de moi. <b>These</b> : plusieurs objets tout près. <b>That</b> : un objet loin de moi. <b>Those</b> : plusieurs objets loin. « This is my dog. » / « Those are my dogs. »</p>`
+});
