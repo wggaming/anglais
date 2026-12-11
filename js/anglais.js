@@ -172,7 +172,7 @@
   var PORTRAITS = [['👩‍🦰', 'She has got red hair.', 'Elle a les cheveux roux.'], ['👨‍🦰', 'He has got red hair.', 'Il a les cheveux roux.'], ['👱‍♀️', 'She has got blond hair.', 'Elle a les cheveux blonds.'], ['👱‍♂️', 'He has got blond hair.', 'Il a les cheveux blonds.'], ['👩‍🦱', 'She has got curly hair.', 'Elle a les cheveux bouclés.'], ['👨‍🦱', 'He has got curly hair.', 'Il a les cheveux bouclés.'], ['👩‍🦳', 'She has got white hair.', 'Elle a les cheveux blancs.'], ['👨‍🦳', 'He has got white hair.', 'Il a les cheveux blancs.'], ['🧔', 'He has got a beard.', 'Il a une barbe.'], ['👨‍🦲', 'He is bald.', 'Il est chauve.'], ['🤓', 'He has got glasses.', 'Il a des lunettes.'], ['👸', 'She has got a crown.', 'Elle a une couronne.'], ['🧛', 'He has got a black cape.', 'Il a une cape noire.']];
   var DESCR = [['tall', 'grand', '🦒'], ['small', 'petit', '🐭'], ['strong', 'fort', '💪'], ['fast', 'rapide', '🐆'], ['slow', 'lent', '🐢'], ['funny', 'drôle', '🤡'], ['kind', 'gentil', '🤗'], ['shy', 'timide', '🙈']];
   /* There is / there are : [emoji, singulier, pluriel] */
-  var COMPTER = [['🍎', 'apple', 'apples'], ['🐱', 'cat', 'cats'], ['🐶', 'dog', 'dogs'], ['🐦', 'bird', 'birds'], ['📕', 'book', 'books'], ['✏️', 'pencil', 'pencils'], ['🌸', 'flower', 'flowers'], ['🚗', 'car', 'cars'], ['⚽', 'ball', 'balls'], ['🐭', 'mouse', 'mice'], ['🐑', 'sheep', 'sheep'], ['🐟', 'fish', 'fish'], ['⭐', 'star', 'stars'], ['🍌', 'banana', 'bananas']];
+  var COMPTER = [['🍎', 'apple', 'apples'], ['🐱', 'cat', 'cats'], ['🐶', 'dog', 'dogs'], ['🐦', 'bird', 'birds'], ['📕', 'book', 'books'], ['✏️', 'pencil', 'pencils'], ['🌸', 'flower', 'flowers'], ['🚗', 'car', 'cars'], ['⚽', 'ball', 'balls'], ['🐭', 'mouse', 'mice'], ['🐑', 'sheep', 'sheep'], ['🐟', 'fish', 'fish'], ['🪁', 'kite', 'kites'], ['🍌', 'banana', 'bananas']];
   var NB_EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   /* Can I have…, please? : [phrase à trou, bonne, leurres, explication] */
   var POLI = [['… I have an apple, please?', 'Can', ['Do', 'Am'], 'Pour demander poliment : Can I have…, please?'], ['Can I have … orange, please?', 'an', ['a', 'some'], 'Devant une voyelle (orange) : an.'], ['Can I have … banana, please?', 'a', ['an', 'some'], 'Devant une consonne (banana) : a.'], ['Can I have … bread, please?', 'some', ['a', 'an'], 'Bread ne se compte pas : some bread.'], ['Can I have … water, please?', 'some', ['a', 'an'], 'Water ne se compte pas : some water.'], ['Can I have a pencil, …?', 'please', ['thank you', 'hello'], 'Please = s\'il te plaît.'], ['— Can I have a biscuit, please? — Here … are.', 'you', ['I', 'it'], 'Here you are = voilà (en donnant quelque chose).'], ['— Here you are. — Thank …!', 'you', ['me', 'yes'], 'Thank you = merci.'], ['Can I have … egg, please?', 'an', ['a', 'some'], 'Devant une voyelle (egg) : an.'], ['… I go to the toilet, please?', 'Can', ['Do', 'Is'], 'Can I…? = Est-ce que je peux… ?'], ['Can I have … juice, please?', 'some', ['a', 'an'], 'Juice ne se compte pas ici : some juice.'], ['How … is it? — It\'s two pounds.', 'much', ['many', 'old'], 'How much is it? = Combien ça coûte ?'], ['— Can I have some milk, please? — Yes, of …!', 'course', ['please', 'thanks'], 'Yes, of course = oui, bien sûr.'], ['Can I … a sandwich, please?', 'have', ['has', 'am'], 'Can I have…? : have, toujours.']];
@@ -233,7 +233,7 @@
     ['Mia and Leo … at the party.', 'were', ['was'], 'Mia and Leo = they : were.'], ['The film … very funny.', 'was', ['were'], 'The film = it : was.']];
 
   /* ===================== CP (06/12, « tu peux faire des jeux CP aussi ») : comprendre l'oral, langues vivantes cycle 2 ===================== */
-  var COMPTE_EN = [['🍎', 'apple', 'apples'], ['🐱', 'cat', 'cats'], ['⚽', 'ball', 'balls'], ['⭐', 'star', 'stars'], ['🦆', 'duck', 'ducks'], ['🎈', 'balloon', 'balloons'], ['🐟', 'fish', 'fish'], ['🚗', 'car', 'cars']];
+  var COMPTE_EN = [['🍎', 'apple', 'apples'], ['🐱', 'cat', 'cats'], ['⚽', 'ball', 'balls'], ['🪁', 'kite', 'kites'], ['🦆', 'duck', 'ducks'], ['🎈', 'balloon', 'balloons'], ['🐟', 'fish', 'fish'], ['🚗', 'car', 'cars']];
   var OBJ_COUL = [['🍌', 'the banana', 'yellow'], ['🍓', 'the strawberry', 'red'], ['🐸', 'the frog', 'green'], ['🍊', 'the orange', 'orange'], ['🍆', 'the aubergine', 'purple'], ['⛄', 'the snowman', 'white'],
     ['🌻', 'the sunflower', 'yellow'], ['🍅', 'the tomato', 'red'], ['🥕', 'the carrot', 'orange'], ['🐷', 'the pig', 'pink'], ['🍫', 'the chocolate', 'brown'], ['🐻', 'the bear', 'brown'], ['🦩', 'the flamingo', 'pink'], ['🥦', 'the broccoli', 'green'], ['🍇', 'the grapes', 'purple']];
   var TAILLE_EN = [['🐶', 'dog'], ['🐱', 'cat'], ['⚽', 'ball'], ['🏠', 'house'], ['🐘', 'elephant'], ['🍎', 'apple'], ['🚗', 'car'], ['🌳', 'tree'], ['🐟', 'fish'], ['⭐', 'star']];
@@ -752,5 +752,101 @@
     { id: 'superlatives-6e', niv: '6E', emoji: '🏆', titre: 'The tallest, the best', desc: 'Le superlatif', lang: 'en', gen: trou(SUP6, 'Complète avec le superlatif.', 1) },
     { id: 'do-does-6e', niv: '6E', emoji: '❓', titre: 'Do you…? Does she…?', desc: 'Poser une question', lang: 'en', gen: trou(DO6, 'Quel mot commence la question ?') }
   );
+  /* ---------- 11/12/2026 (Matthieu : « étoffer les jeux CP et CM1 ») ----------
+     Programme de langues vivantes (BO n° 12 du 19 mars 2026, en vigueur au CP et au CM1 à la rentrée 2026).
+     CP (annexe 1) : lettres de l'alphabet ; nourriture et boîte-déjeuner, « I like apples. », « I don't like bananas. » ; « I'm 6 years old. »,
+          carte et chanson d'anniversaire, « Welcome! », « Come in! », « Repeat, please. », « See you soon! », « Well done! ».
+     CM1 (annexe 2) : ustensiles de cuisine et étapes d'une recette ; traits de caractère simples ; présent simple à la 3e personne du singulier ;
+          adjectifs démonstratifs. */
+  var frD = function (x) { return [[x, 'fr']]; };
+  /* lettres qu'on confond à l'oral en anglais */
+  var ABC_G = [['A', 'E', 'I', 'R'], ['G', 'J', 'Y', 'I'], ['B', 'P', 'D', 'V'], ['C', 'S', 'Z', 'K'], ['M', 'N', 'H', 'W'], ['O', 'U', 'Q', 'W'], ['F', 'S', 'X', 'L'], ['T', 'D', 'E', 'G'], ['Y', 'W', 'I', 'U'], ['K', 'Q', 'C', 'J']];
+  var ABC_DIT = { A: 'eï', B: 'bi', C: 'si', D: 'di', E: 'i', F: 'èf', G: 'dji', H: 'eïtch', I: 'aï', J: 'djeï', K: 'keï', L: 'èl', M: 'èm', N: 'èn', O: 'o-ou', P: 'pi', Q: 'kiou', R: 'ar', S: 'èss', T: 'ti', U: 'iou', V: 'vi', W: 'dabeul-iou', X: 'èks', Y: 'ouaï', Z: 'zèd' };
+  /* boîte-déjeuner : [emoji, un, plusieurs ou indénombrable, français] */
+  var LUNCH = [['🍎', 'an apple', 'apples', 'une pomme'], ['🍌', 'a banana', 'bananas', 'une banane'], ['🥪', 'a sandwich', 'sandwiches', 'un sandwich'], ['🥕', 'a carrot', 'carrots', 'une carotte'], ['🍪', 'a biscuit', 'biscuits', 'un biscuit'],
+    ['🍐', 'a pear', 'pears', 'une poire'], ['🍊', 'an orange', 'oranges', 'une orange'], ['🥚', 'an egg', 'eggs', 'un œuf'], ['🧀', 'some cheese', 'cheese', 'du fromage'], ['🍇', 'some grapes', 'grapes', 'du raisin'],
+    ['🍞', 'some bread', 'bread', 'du pain'], ['🥛', 'some milk', 'milk', 'du lait'], ['🍰', 'a piece of cake', 'cake', 'une part de gâteau'], ['🍓', 'some strawberries', 'strawberries', 'des fraises'], ['🍅', 'a tomato', 'tomatoes', 'une tomate']];
+  var AGE_EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  /* petites phrases du CP : [anglais, français] */
+  var PHRASES_CP = [['Happy birthday!', 'Joyeux anniversaire !'], ['How old are you?', 'Quel âge as-tu ?'], ['Welcome!', 'Bienvenue !'], ['Come in!', 'Entre !'], ['Repeat, please.', 'Répète, s\'il te plaît.'],
+    ['See you soon!', 'À bientôt !'], ['Well done!', 'Bravo !'], ['Thank you!', 'Merci !'], ['Goodbye!', 'Au revoir !'], ['I\'m fine!', 'Je vais bien !'], ['Let\'s play together!', 'Jouons ensemble !'], ['Be ready to play!', 'Prépare-toi à jouer !']];
+  var KITCHEN = [['🥄', 'a spoon', 'une cuillère'], ['🍴', 'a fork', 'une fourchette'], ['🔪', 'a knife', 'un couteau'], ['🥣', 'a bowl', 'un bol'], ['🍳', 'a frying pan', 'une poêle'], ['🫖', 'a teapot', 'une théière'],
+    ['🍽️', 'a plate', 'une assiette'], ['☕', 'a cup', 'une tasse'], ['🧂', 'the salt', 'le sel'], ['🥛', 'a glass of milk', 'un verre de lait'], ['🧈', 'the butter', 'le beurre'], ['🫙', 'a jar', 'un bocal']];
+  /* étapes d'une recette : [anglais, français] */
+  var RECETTE = [['Break the eggs.', 'Casse les œufs.'], ['Mix the flour and the sugar.', 'Mélange la farine et le sucre.'], ['Pour the milk into the bowl.', 'Verse le lait dans le bol.'], ['Cut the apples.', 'Coupe les pommes.'],
+    ['Add the butter.', 'Ajoute le beurre.'], ['Stir with a spoon.', 'Remue avec une cuillère.'], ['Bake the cake for thirty minutes.', 'Fais cuire le gâteau au four pendant trente minutes.'], ['Wash your hands.', 'Lave-toi les mains.'],
+    ['First, put on your apron.', 'D\'abord, mets ton tablier.'], ['Then, put the cake in the oven.', 'Ensuite, mets le gâteau dans le four.'], ['Finally, eat your pancakes!', 'Enfin, mange tes crêpes !'], ['Wash the strawberries.', 'Lave les fraises.']];
+  /* traits de caractère : [phrase en contexte, adjectif, français] */
+  var CARACTERE = [['Tom always makes me laugh. He is…', 'funny', 'drôle'], ['My sister doesn\'t like to talk to new people. She is…', 'shy', 'timide'], ['Grandma always helps everybody. She is…', 'kind', 'gentille'],
+    ['The firefighter isn\'t scared of fire. He is…', 'brave', 'courageux'], ['My cat sleeps all day. It is…', 'lazy', 'paresseux'], ['Lily knows all the answers. She is…', 'clever', 'intelligente'],
+    ['Sam talks and talks all day. He is…', 'chatty', 'bavard'], ['Our neighbour is never happy in the morning. He is…', 'grumpy', 'grognon'], ['Jack always says "please" and "thank you". He is…', 'polite', 'poli'],
+    ['My baby brother screams and bangs on the table. He is…', 'noisy', 'bruyant'], ['Emma shares her sweets with everybody. She is…', 'generous', 'généreuse'], ['The teacher never gets angry. She is…', 'calm', 'calme'],
+    ['Max says hello to everybody at school. He is…', 'friendly', 'sympathique'], ['The puppy chews Dad\'s shoes. It is…', 'naughty', 'coquin']];
+  var CAR_L = ['funny', 'shy', 'kind', 'brave', 'lazy', 'clever', 'chatty', 'grumpy', 'polite', 'noisy', 'generous', 'calm', 'friendly', 'naughty'];
+  /* présent simple : [verbe, forme he/she, complément, français] */
+  var PRESENT = [['play', 'plays', 'football', 'jouer au football'], ['like', 'likes', 'apples', 'aimer les pommes'], ['eat', 'eats', 'cereal for breakfast', 'manger des céréales au petit déjeuner'], ['read', 'reads', 'comics', 'lire des bandes dessinées'],
+    ['drink', 'drinks', 'orange juice', 'boire du jus d\'orange'], ['live', 'lives', 'in London', 'habiter à Londres'], ['speak', 'speaks', 'English', 'parler anglais'], ['ride', 'rides', 'a bike', 'faire du vélo'], ['swim', 'swims', 'very fast', 'nager très vite'],
+    ['go', 'goes', 'to school by bus', 'aller à l\'école en bus'], ['have', 'has', 'a red bike', 'avoir un vélo rouge'], ['watch', 'watches', 'cartoons', 'regarder des dessins animés'], ['love', 'loves', 'chocolate', 'adorer le chocolat'], ['sing', 'sings', 'in the bathroom', 'chanter dans la salle de bains']];
+  var SUJETS_PS = [['I', 0], ['You', 0], ['He', 1], ['She', 1], ['My mum', 1], ['My dad', 1], ['Tom', 1], ['Lily', 1], ['My brother', 1], ['My friend', 1]];
+  /* démonstratifs : [emoji, singulier, pluriel] */
+  var DEMO = [['🐶', 'dog', 'dogs'], ['🐱', 'cat', 'cats'], ['📕', 'book', 'books'], ['🎈', 'balloon', 'balloons'], ['🍎', 'apple', 'apples'], ['🚗', 'car', 'cars'], ['🪁', 'kite', 'kites'], ['🧸', 'teddy bear', 'teddy bears'], ['🐦', 'bird', 'birds'], ['👟', 'shoe', 'shoes']];
+
+  A.push(
+    { id: 'alphabet-cp', niv: 'CP', emoji: '🔤', titre: 'The alphabet', desc: 'Les lettres en anglais', lang: 'en',
+      gen: function (R) { var g = R.un(ABC_G), L = R.un(g);
+        return { cle: 'abc' + L + g.join(''), vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne lettre.', dit: [['Écoute.', 'fr'], ['The letter ' + L + '.', 'en']], rep: L,
+          choix: R.mel(g.slice()).map(function (x) { return { t: '<b style="font-size:40px">' + x + '</b>', v: x, dit: 'The letter ' + x }; }), cols: 2,
+          expl: 'En anglais, la lettre ' + L + ' se dit à peu près « ' + ABC_DIT[L] + ' ».' }; } },
+    { id: 'lunch-box-cp', niv: 'CP', emoji: '🍱', titre: 'In my lunch box', desc: 'Ce que j\'ai, ce que j\'aime', lang: 'en',
+      gen: function (R) { var l = R.tirer(LUNCH, 4), m = l[0];
+        if (R.ent(0, 1)) { var ph = 'In my lunch box, I have ' + m[1] + '.';
+          return { cle: 'lb' + m[1], vis: '<span aria-hidden="true">🍱</span>', q: 'Écoute la phrase et touche la bonne image.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: m[1], choix: R.mel(l).map(function (x) { return { t: grand(x[0]), v: x[1], dit: x[1] }; }), cols: 2,
+            expl: 'Tu as entendu : « ' + esc(ph) + ' » ' + m[0] + ' = ' + esc(m[3]) + '.' }; }
+        var aime = R.ent(0, 1), ph2 = aime ? 'I like ' + m[2] + '.' : 'I don\'t like ' + m[2] + '.', autre = l[1];
+        var ch4 = [[m, 1], [m, 0], [autre, 1], [autre, 0]];
+        return { cle: 'lk' + m[2] + aime + autre[2], vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], [ph2, 'en']], rep: m[2] + aime,
+          choix: R.mel(ch4).map(function (c) { return { t: grand(c[0][0]) + ' ' + grand(c[1] ? '👍' : '👎'), v: c[0][2] + c[1], dit: (c[1] ? 'I like ' : 'I don\'t like ') + c[0][2] + '.' }; }), cols: 2,
+          expl: '« ' + esc(ph2) + ' » ' + (aime ? 'veut dire : j\'aime ça 👍.' : 'veut dire : je n\'aime pas ça 👎.') }; } },
+    { id: 'birthday-cp', niv: 'CP', emoji: '🎂', titre: 'Happy birthday!', desc: 'Mon âge et les petites phrases', lang: 'en',
+      gen: function (R) {
+        if (R.ent(0, 1)) { var a = R.ent(4, 10), ph = R.un(['I\'m ' + AGE_EN[a] + ' years old.', 'Today is my birthday, I\'m ' + AGE_EN[a] + '!']);
+          return { cle: 'bd' + ph, vis: '<span aria-hidden="true">🎂🔊</span>', q: 'Écoute : quel âge a l\'enfant ?', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: a, choix: R.mel([a].concat(R.tirer([4, 5, 6, 7, 8, 9, 10], 3, a))).map(function (x) { return { t: grand(String(x)), v: x, dit: AGE_EN[x] }; }), cols: 2,
+            expl: 'Tu as entendu « ' + esc(ph) + ' » : ' + AGE_EN[a] + ' = ' + a + '.' }; }
+        var p = R.un(PHRASES_CP), autres = R.tirer(PHRASES_CP, 3, p).map(function (x) { return x[1]; });
+        return { cle: 'bp' + p[0], vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute : que veut dire cette phrase ?', dit: [['Écoute.', 'fr'], [p[0], 'en']], rep: p[1], choix: R.mel([p[1]].concat(autres)).map(function (x) { return { t: esc(x), v: x, dit: frD(x) }; }), cols: 1,
+          expl: '« ' + esc(p[0]) + ' » veut dire « ' + esc(p[1]) + ' »' }; } },
+    { id: 'kitchen-cm1', niv: 'CM1', emoji: '🍳', titre: 'In the kitchen', desc: 'Ustensiles et étapes d\'une recette', lang: 'en',
+      gen: function (R) {
+        if (R.ent(0, 1)) { var l = R.tirer(KITCHEN, 4), m = l[0], mode = R.ent(0, 1);
+          if (mode) return { cle: 'kw' + m[1], vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], [m[1], 'en']], rep: m[1], choix: R.mel(l).map(function (x) { return { t: grand(x[0]), v: x[1], dit: x[1] }; }), cols: 2, expl: m[0] + ' se dit « ' + esc(m[1]) + ' » (' + esc(m[2]) + ').' };
+          return { cle: 'kr' + m[1], vis: grand(m[0]), q: 'Comment dit-on ' + esc(m[2]) + ' en anglais ?', dit: [['Comment dit-on ' + m[2] + ' en anglais ?', 'fr']], rep: m[1], choix: R.mel(l).map(function (x) { return { t: esc(x[1]), v: x[1], dit: x[1] }; }), ecouteChoix: true, cols: 2, expl: esc(m[2]) + ' = « ' + esc(m[1]) + ' ».' }; }
+        var r = R.un(RECETTE), autres = R.tirer(RECETTE, 3, r).map(function (x) { return x[1]; });
+        return { cle: 'kc' + r[0], vis: '<div class="ph">' + esc(r[0]) + '</div>', q: 'Que veut dire cette étape de la recette ?', dit: r[0], rep: r[1], choix: R.mel([r[1]].concat(autres)).map(function (x) { return { t: esc(x), v: x, dit: frD(x) }; }), cols: 1,
+          expl: '« ' + esc(r[0]) + ' » = « ' + esc(r[1]) + ' » Une recette donne des ordres : le verbe est au début de la phrase.' }; } },
+    { id: 'character-cm1', niv: 'CM1', emoji: '🙂', titre: 'What is she like?', desc: 'Drôle, timide, courageux…', lang: 'en',
+      gen: function (R) { var c = R.un(CARACTERE);
+        if (R.ent(0, 2) > 0) return { cle: 'cc' + c[0], vis: '<div class="ph">' + esc(c[0]) + '</div>', q: 'Quel mot complète la phrase ?', dit: c[0], rep: c[1], choix: R.mel([c[1]].concat(R.tirer(CAR_L, 3, c[1]))).map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 2,
+          expl: '« ' + esc(c[1]) + ' » veut dire « ' + esc(c[2]) + ' ».' };
+        var autres = R.tirer(CARACTERE.filter(function (y) { return y[1] !== c[1]; }), 3).map(function (y) { return y[2]; });
+        return { cle: 'cw' + c[1], vis: '<div class="ph">' + esc(c[1]) + '</div>', q: 'Que veut dire « ' + esc(c[1]) + ' » ?', dit: c[1], rep: c[2], choix: R.mel([c[2]].concat(autres)).map(function (x) { return { t: esc(x), v: x, dit: frD(x) }; }), cols: 2,
+          expl: '« ' + esc(c[1]) + ' » = « ' + esc(c[2]) + ' ».' }; } },
+    { id: 'present-cm1', niv: 'CM1', emoji: '🔁', titre: 'He plays, she likes', desc: 'Le présent avec I, you, he, she', lang: 'en',
+      gen: function (R) { var v = R.un(PRESENT), s = R.un(SUJETS_PS), rep = s[1] ? v[1] : v[0], ph = s[0] + ' … ' + v[2] + '.', bonne = s[0] + ' ' + rep + ' ' + v[2] + '.';
+        return { cle: 'ps' + s[0] + v[0], vis: '<div class="ph">' + esc(ph) + '</div>', q: 'Quelle forme du verbe convient ?', rep: rep, choix: R.mel([v[0], v[1]]).map(function (x) { return { t: esc(x), v: x, dit: s[0] + ' ' + x + ' ' + v[2] + '.' }; }), cols: 2,
+          expl: s[1] ? 'Avec he, she ou une seule personne (Tom, my mum…), le verbe prend un s' + (v[1] === 'has' ? ' : have devient « has ».' : v[1] === 'goes' ? ' : go devient « goes ».' : v[1] === 'watches' ? ' : watch devient « watches ».' : ' : « ' + esc(bonne) + ' »') : 'Avec ' + s[0] + ', le verbe ne change pas : « ' + esc(bonne) + ' »' }; } },
+    { id: 'this-that-cm1', niv: 'CM1', emoji: '👉', titre: 'This, that, these, those', desc: 'Près de moi ou loin de moi ?', lang: 'en',
+      gen: function (R) { var d = R.un(DEMO), pl = R.ent(0, 1), loin = R.ent(0, 1), rep = pl ? (loin ? 'Those' : 'These') : (loin ? 'That' : 'This'), n = pl ? 3 : 1;
+        var objs = Array(n + 1).join(d[0]), vis = '<div style="font-size:clamp(30px,8vw,40px);white-space:nowrap">🧒' + (loin ? '<span style="display:inline-block;width:clamp(90px,30vw,170px);border-bottom:3px dashed #94a3b8;margin:0 6px;vertical-align:middle"></span>' : ' ') + objs + '</div>';
+        var phr = (pl ? ' are my ' + d[2] : ' is my ' + d[1]) + '.';
+        return { cle: 'tt' + d[1] + pl + loin, vis: vis, q: 'Complète : « … ' + esc(phr.slice(1)) + ' »', rep: rep, choix: ['This', 'That', 'These', 'Those'].map(function (x) { return { t: esc(x), v: x, dit: x + phr }; }), cols: 2,
+          expl: (pl ? 'Plusieurs objets ' : 'Un seul objet ') + (loin ? 'loin de l\'enfant' : 'tout près de l\'enfant') + ' : « ' + rep + ' ». Près : this (un), these (plusieurs). Loin : that (un), those (plusieurs).' }; } }
+  );
+  /* 11/12/2026 : plus de phrases pour « Classroom English » et « Merry Christmas! » (CM1) */
+  T.classe.push(['✏️', 'Write the date.', 'Écris la date.'], ['🤫', 'Be quiet, please.', 'Silence, s\'il vous plaît.'], ['👀', 'Look at the board.', 'Regarde le tableau.'], ['📄', 'Give out the sheets, please.', 'Distribue les feuilles, s\'il te plaît.'],
+    ['👥', 'Work in groups.', 'Travaillez en groupes.'], ['❓', 'What does it mean?', 'Qu\'est-ce que ça veut dire ?'], ['🧽', 'Can I borrow your rubber, please?', 'Je peux emprunter ta gomme, s\'il te plaît ?'], ['⏰', 'Sorry, I\'m late.', 'Désolé, je suis en retard.'],
+    ['🔊', 'Can you speak louder, please?', 'Tu peux parler plus fort, s\'il te plaît ?'], ['🪑', 'Sit down, please.', 'Assieds-toi, s\'il te plaît.'], ['✅', 'I\'ve finished.', 'J\'ai fini.']);
+  T.noelPhrases.push(['🎶', 'We wish you a merry Christmas!', 'Nous vous souhaitons un joyeux Noël !'], ['🍪', 'I make Christmas biscuits.', 'Je fais des biscuits de Noël.'], ['📅', 'Christmas Day is on 25th December.', 'Le jour de Noël, c\'est le 25 décembre.'],
+    ['⛄', 'The snowman has got a carrot nose.', 'Le bonhomme de neige a un nez en carotte.'], ['🎀', 'Wrap the presents.', 'Emballe les cadeaux.'], ['🕯️', 'The candles are on the table.', 'Les bougies sont sur la table.'],
+    ['📮', 'I post my Christmas cards.', 'J\'envoie mes cartes de Noël.'], ['🧤', 'It\'s cold, put on your gloves!', 'Il fait froid, mets tes gants !']);
   window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A };
 })();
