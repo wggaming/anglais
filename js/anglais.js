@@ -848,5 +848,74 @@
   T.noelPhrases.push(['🎶', 'We wish you a merry Christmas!', 'Nous vous souhaitons un joyeux Noël !'], ['🍪', 'I make Christmas biscuits.', 'Je fais des biscuits de Noël.'], ['📅', 'Christmas Day is on 25th December.', 'Le jour de Noël, c\'est le 25 décembre.'],
     ['⛄', 'The snowman has got a carrot nose.', 'Le bonhomme de neige a un nez en carotte.'], ['🎀', 'Wrap the presents.', 'Emballe les cadeaux.'], ['🕯️', 'The candles are on the table.', 'Les bougies sont sur la table.'],
     ['📮', 'I post my Christmas cards.', 'J\'envoie mes cartes de Noël.'], ['🧤', 'It\'s cold, put on your gloves!', 'Il fait froid, mets tes gants !']);
+  /* ===================== 11/12/2026 : CE1, 2e et 3e trimestres (programme de langues vivantes, BO n° 12 du 19/03/2026, cycle 2 : CE1 à l'oral) ===================== */
+  var MOODS_CE1 = [['😀', 'happy', 'content', 'contente'], ['😢', 'sad', 'triste', 'triste'], ['😠', 'angry', 'en colère', 'en colère'], ['😴', 'tired', 'fatigué', 'fatiguée'], ['😱', 'scared', 'effrayé', 'effrayée'], ['😋', 'hungry', 'affamé', 'affamée'], ['🤒', 'ill', 'malade', 'malade']];
+  var SUJ_CE1 = [['I\'m', 'Je suis'], ['He\'s', 'Il est'], ['She\'s', 'Elle est']];
+  var WEATHER_CE1 = [['☀️', 'It\'s sunny.', 'Il fait beau.', 'a'], ['🌧️', 'It\'s raining.', 'Il pleut.', 'b'], ['❄️', 'It\'s snowing.', 'Il neige.', 'c'], ['💨', 'It\'s windy.', 'Il y a du vent.', 'd'], ['☁️', 'It\'s cloudy.', 'C\'est nuageux.', 'e'], ['🥶', 'It\'s cold.', 'Il fait froid.', 'c'], ['🥵', 'It\'s hot.', 'Il fait chaud.', 'a'], ['⛈️', 'It\'s stormy.', 'Il y a de l\'orage.', 'b'], ['🌫️', 'It\'s foggy.', 'Il y a du brouillard.', 'e']];
+  var ORD_CE1 = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth', 'twenty-first', 'twenty-second', 'twenty-third', 'twenty-fourth', 'twenty-fifth', 'twenty-sixth', 'twenty-seventh', 'twenty-eighth', 'twenty-ninth', 'thirtieth', 'thirty-first'];
+  var FAM_CE1 = [['👩', 'mum', 'maman', 'f'], ['👨', 'dad', 'papa', 'm'], ['👧', 'sister', 'sœur', 'f'], ['👦', 'brother', 'frère', 'm'], ['👵', 'grandma', 'mamie', 'f'], ['👴', 'grandpa', 'papi', 'm'], ['👶', 'baby brother', 'petit frère', 'm']];
+  var NOMS_CE1 = { m: ['David', 'Tom', 'Jack', 'Leo', 'Harry', 'Ben'], f: ['Emma', 'Lily', 'Mia', 'Zoe', 'Grace', 'Amy'] };
+  var ROUTINE_CE1 = [['⏰', 'I wake up.', 'Je me réveille.'], ['🥣', 'I have breakfast.', 'Je prends mon petit déjeuner.'], ['🪥', 'I brush my teeth.', 'Je me brosse les dents.'], ['👕', 'I get dressed.', 'Je m\'habille.'], ['🏫', 'I go to school.', 'Je vais à l\'école.'], ['🍽️', 'I have lunch.', 'Je déjeune.'], ['🛁', 'I have a bath.', 'Je prends un bain.'], ['🛌', 'I go to bed.', 'Je vais me coucher.'], ['📺', 'I watch TV.', 'Je regarde la télé.'], ['📖', 'I read a book.', 'Je lis un livre.']];
+  var MOMENTS_CE1 = [['🌅', 'Good morning!', 'le matin'], ['☀️', 'Good afternoon!', 'l\'après-midi'], ['🌆', 'Good evening!', 'le soir'], ['🌙', 'Good night!', 'au coucher']];
+  var HEURES_CE1 = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  var GOUTS_CE1 = [['🥕', 'carrots', 'les carottes'], ['🍦', 'ice cream', 'la glace'], ['🍫', 'chocolate', 'le chocolat'], ['🍕', 'pizza', 'la pizza'], ['🧀', 'cheese', 'le fromage'], ['🍌', 'bananas', 'les bananes'], ['🍎', 'apples', 'les pommes'], ['🥦', 'broccoli', 'le brocoli'], ['🐟', 'fish', 'le poisson'], ['🍓', 'strawberries', 'les fraises']];
+  var AIME_CE1 = [['I like', '👍', 'J\'aime'], ['I love', '❤️', 'J\'adore'], ['I don\'t like', '👎', 'Je n\'aime pas']];
+  var COTE_CE1 = [['🐱', 'cat'], ['🐶', 'dog'], ['🐰', 'rabbit'], ['🐦', 'bird'], ['🐭', 'mouse'], ['🐸', 'frog']];
+  var REPERE_CE1 = [['🏠', 'house'], ['🌳', 'tree'], ['🚗', 'car'], ['📦', 'box']];
+  var DIR_CE1 = [['⬅️', 'Turn left.', 'Tourne à gauche.'], ['➡️', 'Turn right.', 'Tourne à droite.'], ['⬆️', 'Go straight on.', 'Va tout droit.'], ['🛑', 'Stop!', 'Arrête-toi !']];
+  var ECOLE_CE1 = [['canteen', 'la cantine'], ['playground', 'la cour'], ['classroom', 'la classe'], ['library', 'la bibliothèque']];
+  var gr2 = function (s) { return '<span style="font-size:32px;line-height:1;white-space:nowrap">' + s + '</span>'; };
+  A.push(
+    { id: 'feelings-ce1', niv: 'CE1', emoji: '🙂', titre: 'How are you?', desc: 'I\'m happy, she\'s tired…', lang: 'en',
+      gen: function (R) { var m = R.un(MOODS_CE1);
+        if (R.ent(0, 1)) { var s = R.un(SUJ_CE1), ph = s[0] + ' ' + m[1] + '.', l = R.tirer(MOODS_CE1, 3, m);
+          return { cle: 'fe' + ph, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche le bon visage.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: m[1], choix: R.mel([m].concat(l)).map(function (x) { return { t: grand(x[0]), v: x[1], dit: x[1] }; }), cols: 2,
+            expl: 'Tu as entendu « ' + esc(ph) + ' » : ' + esc(s[1]) + ' ' + esc(s[0] === 'She\'s' ? m[3] : m[2]) + ' ' + m[0] + '.' }; }
+        var a = R.un(MOODS_CE1), qq = 'Are you ' + a[1] + '?', oui = a === m;
+        return { cle: 'fq' + m[1] + a[1], vis: grand(m[0]), q: 'Tu es l\'enfant de l\'image. Écoute la question et choisis la bonne réponse.', dit: [['Écoute la question.', 'fr'], [qq, 'en']], rep: oui ? 'Yes, I am.' : 'No, I\'m not.', choix: [{ t: 'Yes, I am.', v: 'Yes, I am.', dit: 'Yes, I am.' }, { t: 'No, I\'m not.', v: 'No, I\'m not.', dit: 'No, I\'m not.' }], ecouteChoix: true, cols: 2,
+          expl: '« ' + esc(qq) + ' » veut dire : es-tu ' + esc(a[2]) + ' ? ' + (oui ? 'Oui : « Yes, I am. »' : 'Non, l\'enfant est ' + esc(m[2]) + ' : « No, I\'m not. »') }; } },
+    { id: 'weather-ce1', niv: 'CE1', emoji: '🌦️', titre: 'What\'s the weather like?', desc: 'It\'s sunny, it\'s raining…', lang: 'en',
+      gen: function (R) { var m = R.un(WEATHER_CE1), l = R.mel(WEATHER_CE1.filter(function (x) { return x[3] !== m[3]; })).slice(0, 3);
+        var ou = R.un(['today', 'in London', 'in Paris']);
+        if (R.ent(0, 1)) return { cle: 'we' + ou + m[1], vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], ['What\'s the weather like ' + ou + '? ' + m[1], 'en']], rep: m[1], choix: R.mel([m].concat(l)).map(function (x) { return { t: grand(x[0]), v: x[1], dit: x[1] }; }), cols: 2, expl: m[0] + ' « ' + esc(m[1]) + ' » = ' + esc(m[2]) };
+        return { cle: 'wr' + m[1], vis: grand(m[0]), q: 'Quel temps fait-il ? Écoute les phrases et choisis.', dit: [['Quel temps fait-il ?', 'fr']], rep: m[1], choix: R.mel([m].concat(l.slice(0, 2))).map(function (x) { return { t: esc(x[1]), v: x[1], dit: x[1] }; }), ecouteChoix: true, cols: 1, expl: m[0] + ' « ' + esc(m[1]) + ' » = ' + esc(m[2]) }; } },
+    { id: 'date-ce1', niv: 'CE1', emoji: '📅', titre: 'What\'s the date today?', desc: 'Today is Monday, the third of December', lang: 'en',
+      gen: function (R) { var j = R.ent(0, 6), d = R.ent(1, 31), mo = R.un(T.mois), J = T.jours, ph = 'Today is ' + J[j][1] + ', the ' + ORD_CE1[d - 1] + ' of ' + mo[1] + '.';
+        var fd = function (jj, dd) { return J[jj][2] + ' ' + (dd === 1 ? '1er' : dd) + ' ' + mo[2]; }, d2 = d > 20 ? d - 10 : d + 10, j2 = (j + R.ent(1, 6)) % 7;
+        var bon = fd(j, d), l = [fd(j, d2), fd(j2, d), fd(j2, d2)];
+        return { cle: 'da' + j + '-' + d + mo[1], vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute la date et choisis la bonne.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: bon, choix: R.mel([bon].concat(l)).map(function (x) { return { t: esc(x), v: x, dit: [[x, 'fr']] }; }), cols: 1,
+          expl: 'Tu as entendu « ' + esc(ph) + ' » : ' + esc(J[j][1]) + ' = ' + esc(J[j][2]) + ', the ' + ORD_CE1[d - 1] + ' = le ' + (d === 1 ? 'premier' : d) + ', ' + esc(mo[1]) + ' = ' + esc(mo[2]) + '.' }; } },
+    { id: 'family-ce1', niv: 'CE1', emoji: '👪', titre: 'This is my brother', desc: 'His name\'s David, her name\'s Emma', lang: 'en',
+      gen: function (R) { var m = R.un(FAM_CE1), n = R.un(NOMS_CE1[m[3]]), ph = 'This is my ' + m[1] + '. ' + (m[3] === 'f' ? 'Her' : 'His') + ' name\'s ' + n + '.';
+        if (R.ent(0, 1)) { var l = R.tirer(FAM_CE1, 3, m);
+          return { cle: 'fa' + ph, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne personne.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: m[1], choix: R.mel([m].concat(l)).map(function (x) { return { t: grand(x[0]), v: x[1], dit: 'my ' + x[1] }; }), cols: 2,
+            expl: '« my ' + esc(m[1]) + ' » = ' + (m[3] === 'f' ? 'ma ' : 'mon ') + esc(m[2]) + '. ' + (m[3] === 'f' ? '« Her name » : on parle d\'une fille ou d\'une femme.' : '« His name » : on parle d\'un garçon ou d\'un homme.') }; }
+        var autres = R.tirer(NOMS_CE1.m.concat(NOMS_CE1.f).filter(function (x) { return x !== n; }), 2);
+        return { cle: 'fn' + ph, vis: grand(m[0]) + '<span aria-hidden="true"> 🔊</span>', q: 'Écoute. Comment s\'appelle cette personne ?', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: n, choix: R.mel([n].concat(autres)).map(function (x) { return { t: esc(x), v: x, dit: x }; }), ecouteChoix: true, cols: 1,
+          expl: '« ' + esc(ph) + ' » : ' + (m[3] === 'f' ? 'elle' : 'il') + ' s\'appelle ' + esc(n) + '.' }; } },
+    { id: 'routine-ce1', niv: 'CE1', emoji: '⏰', titre: 'My day', desc: 'I wake up, I have breakfast…', lang: 'en',
+      gen: function (R) { var t = R.ent(0, 2);
+        if (t === 0) { var m = R.un(ROUTINE_CE1), l = R.tirer(ROUTINE_CE1, 3, m);
+          return { cle: 'ro' + m[1], vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], [m[1], 'en']], rep: m[1], choix: R.mel([m].concat(l)).map(function (x) { return { t: grand(x[0]), v: x[1], dit: x[1] }; }), cols: 2, expl: m[0] + ' « ' + esc(m[1]) + ' » = ' + esc(m[2]) }; }
+        if (t === 1) { var h = R.ent(6, 9), a = R.un(ROUTINE_CE1.slice(0, 5)), ph = 'In the morning, ' + a[1].charAt(0).toLowerCase().replace('i', 'I') + a[1].slice(1, -1) + ' at ' + HEURES_CE1[h - 1] + ' o\'clock.', hs = [h, h + 1, h - 1, h + 2];
+          return { cle: 'rh' + a[1] + h, vis: grand(a[0]) + '<span aria-hidden="true"> 🔊</span>', q: 'Écoute. À quelle heure ?', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: h, choix: R.mel(hs).map(function (x) { return { t: '<b style="font-size:26px">' + x + ' h</b>', v: x, dit: HEURES_CE1[x - 1] + ' o\'clock' }; }), cols: 2,
+            expl: '« ' + HEURES_CE1[h - 1] + ' o\'clock » = ' + h + ' heures pile. ' + esc(a[2].replace('.', '')) + ' à ' + h + ' heures.' }; }
+        var mm = R.un(MOMENTS_CE1);
+        return { cle: 'rm' + mm[1], vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute. Quel moment de la journée est-ce ?', dit: [['Écoute.', 'fr'], [mm[1], 'en']], rep: mm[1], choix: MOMENTS_CE1.map(function (x) { return { t: grand(x[0]) + '<div class="petit">' + esc(x[2]) + '</div>', v: x[1], dit: [[x[2], 'fr']] }; }), cols: 2,
+          expl: '« ' + esc(mm[1]) + ' » se dit ' + esc(mm[2]) + '. Good morning (le matin), good afternoon (l\'après-midi), good evening (le soir), good night (pour aller se coucher).' }; } },
+    { id: 'likes-ce1', niv: 'CE1', emoji: '😋', titre: 'I like, I love, I don\'t like', desc: 'J\'aime, j\'adore, je n\'aime pas', lang: 'en',
+      gen: function (R) { var f = R.un(GOUTS_CE1), g = R.un(GOUTS_CE1.filter(function (x) { return x !== f; })), a = R.un(AIME_CE1), b = R.un(AIME_CE1.filter(function (x) { return x !== a; })), ph = a[0] + ' ' + f[1] + '.';
+        var C = [[a, f], [b, f], [a, g], [b, g]];
+        return { cle: 'li' + ph, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: a[0] + f[1], choix: R.mel(C).map(function (c) { return { t: gr2(c[0][1] + ' ' + c[1][0]), v: c[0][0] + c[1][1], dit: c[0][0] + ' ' + c[1][1] }; }), cols: 2,
+          expl: '« ' + esc(ph) + ' » = ' + esc(a[2]) + ' ' + esc(f[2]) + ' ' + a[1] + ' ' + f[0] + '. I like = j\'aime, I love = j\'adore, I don\'t like = je n\'aime pas.' }; } },
+    { id: 'left-right-ce1', niv: 'CE1', emoji: '↔️', titre: 'Left or right?', desc: 'Turn left, turn right, go straight on', lang: 'en',
+      gen: function (R) { var t = R.ent(0, 2);
+        if (t === 0) { var m = R.un(DIR_CE1), pl = R.un(ECOLE_CE1), ph = m[1] === 'Stop!' ? 'Stop! You are at the ' + pl[0] + '.' : m[1].slice(0, -1) + ' and you arrive at the ' + pl[0] + '.';
+          return { cle: 'lr' + ph, vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne flèche.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: m[1], choix: DIR_CE1.map(function (x) { return { t: grand(x[0]), v: x[1], dit: x[1] }; }), cols: 2,
+            expl: '« ' + esc(m[1]) + ' » = ' + esc(m[2]) + ' ' + m[0] + ' (the ' + esc(pl[0]) + ' = ' + esc(pl[1]) + ').' }; }
+        var an = R.un(COTE_CE1), re = R.un(REPERE_CE1), g = R.ent(0, 1), ph2 = 'The ' + an[1] + ' is on the ' + (g ? 'left' : 'right') + '.';
+        return { cle: 'lc' + ph2 + re[1], vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], [ph2, 'en']], rep: g ? 'L' : 'R', choix: [{ t: gr2(an[0] + ' ' + re[0]), v: 'L', dit: 'on the left' }, { t: gr2(re[0] + ' ' + an[0]), v: 'R', dit: 'on the right' }], cols: 2,
+          expl: '« on the ' + (g ? 'left' : 'right') + ' » = ' + (g ? 'à gauche' : 'à droite') + '. Left = gauche, right = droite.' }; } }
+  );
   window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A };
 })();

@@ -211,3 +211,13 @@ Object.assign(window.PLUS, {
   'present-cm1': `<p>Au présent simple, avec <b>he</b>, <b>she</b> ou une seule personne (Tom, my mum), on ajoute un <b>s</b> au verbe : I play → she <b>plays</b>. Cas particuliers : go → <b>goes</b>, watch → <b>watches</b>, have → <b>has</b>.</p>`,
   'this-that-cm1': `<p><b>This</b> : un objet tout près de moi. <b>These</b> : plusieurs objets tout près. <b>That</b> : un objet loin de moi. <b>Those</b> : plusieurs objets loin. « This is my dog. » / « Those are my dogs. »</p>`
 });
+/* 11/12/2026 : CE1, 2e et 3e trimestres */
+Object.assign(window.PLUS, {
+  'feelings-ce1': `<p>How are you? — I'm happy (content), I'm sad (triste), I'm tired (fatigué). He's angry (il est en colère), she's scared (elle a peur).</p><p>Are you hungry? — Yes, I am. / No, I'm not.</p>`,
+  'weather-ce1': `<p>What's the weather like? — It's sunny (il fait beau), it's raining (il pleut), it's snowing (il neige), it's windy (il y a du vent), it's cold (il fait froid), it's hot (il fait chaud).</p>`,
+  'date-ce1': `<p>En anglais, on dit la date avec les nombres ordinaux : Today is Monday, the third of December (lundi 3 décembre). First (1er), second (2), third (3), fourth (4)…</p>`,
+  'family-ce1': `<p>This is my brother. <b>His</b> name's David (pour un garçon). This is my sister. <b>Her</b> name's Emma (pour une fille).</p>`,
+  'routine-ce1': `<p>In the morning, I wake up at seven o'clock. I have breakfast, I brush my teeth, I go to school. In the evening, I go to bed.</p><p>Good morning (le matin), good afternoon (l'après-midi), good evening (le soir), good night (avant de dormir).</p>`,
+  'likes-ce1': `<p>I like (j'aime), I love (j'adore), I don't like (je n'aime pas) : I love ice cream, I don't like carrots.</p>`,
+  'left-right-ce1': `<p>Left = gauche, right = droite. Turn left (tourne à gauche), turn right (tourne à droite), go straight on (va tout droit), stop! (arrête-toi).</p>`
+});
