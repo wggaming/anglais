@@ -126,6 +126,7 @@ Object.assign(window.PLUS, {
 <p>Et les consignes du maître ou de la maîtresse : <b>Open / Close your book</b>, <b>Listen and repeat</b>, <b>Work in pairs</b> (par deux), <b>Tidy up</b> (rangez).</p>`,
 
   /* ---------- CM1 : nouveaux jeux (06/12) ---------- */
+  'where-is-cp': `<p><b>in</b> = dans, <b>on</b> = sur, <b>under</b> = sous, <b>next to</b> = à côté de.</p>`,
   'where-is': `<p><b>in</b> = dans, <b>on</b> = sur, <b>under</b> = sous, <b>next to</b> = à côté de.</p>
 <p>Pour demander : <b>Where is the cat?</b> Pour répondre : <b>It's under the table.</b></p>`,
   'weather-talk': `<p>Pour demander le temps : <b>What's the weather like?</b> Réponses : It's sunny, it's raining, it's snowing, it's windy, it's cloudy, it's hot, it's cold.</p>
