@@ -917,5 +917,12 @@
         return { cle: 'lc' + ph2 + re[1], vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], [ph2, 'en']], rep: g ? 'L' : 'R', choix: [{ t: gr2(an[0] + ' ' + re[0]), v: 'L', dit: 'on the left' }, { t: gr2(re[0] + ' ' + an[0]), v: 'R', dit: 'on the right' }], cols: 2,
           expl: '« on the ' + (g ? 'left' : 'right') + ' » = ' + (g ? 'à gauche' : 'à droite') + '. Left = gauche, right = droite.' }; } }
   );
+  /* 22/12 : programme du CP (BO n° 12 du 19/03/2026) : dire où est quelque chose (in, on, under). À l'oral, sans lecture. */
+  A.push(
+    { id: 'where-is-cp', niv: 'CP', emoji: '📦', titre: 'Where is it?', desc: 'Dans, sur ou sous ?', lang: 'en',
+      gen: function (R) { var o = R.un(CHOSES.slice(0, 5)), sup = R.un([['box', 'la boîte', ['in', 'on', 'next to']], ['table', 'la table', ['on', 'under', 'next to']]]), p = R.un(sup[2]), ph = 'The ' + o[1] + ' is ' + p + ' the ' + sup[0] + '.';
+        var fr = PREPS.filter(function (x) { return x[0] === p; })[0][1];
+        return { cle: 'wc' + o[1] + p + sup[0], vis: '<span aria-hidden="true">🔊</span>', q: 'Écoute et touche la bonne image.', dit: [['Écoute.', 'fr'], [ph, 'en']], rep: p, choix: R.mel(sup[2]).map(function (k) { return { t: scene(o[0], k, sup[0]).replace('width="300"', 'width="170"').replace('</svg>', '<desc>' + k + '</desc></svg>'), v: k, dit: k }; }), cols: 1, expl: 'Tu as entendu : « ' + esc(ph) + ' » ' + p + ' = ' + fr + '.' }; } }
+  );
   window.MATIERE = { id: 'anglais', niveaux: ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6E'], ateliers: A };
 })();
