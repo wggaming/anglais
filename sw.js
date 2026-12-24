@@ -1,7 +1,7 @@
 /* Hors connexion : garde les jeux en cache pour jouer sans réseau (train, voiture, appli sur l'écran d'accueil).
    Pages et scripts : réseau d'abord (toujours la dernière version), cache si pas de réseau.
    Ne touche ni aux statistiques (stats.js, GoatCounter), ni au paiement ni aux codes (autres domaines, requêtes POST). */
-var CACHE = 'anglais-v11';
+var CACHE = 'anglais-v12';
 var BASE = ["/", "/polices/polices.css", "/polices/fredoka.woff2", "/sauvegarde.js", "/bilan.html", "/js/bilan.js", "/anglais-ce1.html", "/anglais-ce2.html", "/anglais-cm1.html", "/anglais-cm2.html", "/anglais-cp.html", "/fille-au-pair-anglais.html", "/index.html", "/legal.html", "/classroom-english-cm1.html", "/consignes-en-anglais-cp.html", "/i-like-i-dont-like-cm1.html", "/saluer-en-anglais-cp.html", "/noel-en-anglais.html", "/ecran-accueil.js", "/jeux.css", "/js/anglais.js", "/js/commun.js", "/js/fidelite.js", "/js/moteur.js", "/js/plus.js", "/favicon.svg", "/apple-touch-icon.png", "/icon-192.png"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
