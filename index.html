@@ -16,6 +16,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://anglais.wagramconseil.fr/#site", "name": "Wagram Jeux Anglais", "alternateName": ["Wagram Jeux", "Anglais en jeu"], "url": "https://anglais.wagramconseil.fr/", "inLanguage": "fr", "publisher": {"@type":"Organization","@id":"https://jeux.wagramconseil.fr/#wagram-jeux","name":"Wagram Jeux","url":"https://jeux.wagramconseil.fr/nos-jeux.html","parentOrganization":{"@type":"Organization","name":"WG Conseil","url":"https://wagramconseil.fr/"}}}, {"@type": "WebApplication", "name": "Anglais en jeu, du CP à la 6e", "url": "https://anglais.wagramconseil.fr/", "applicationCategory": "EducationalApplication", "operatingSystem": "Navigateur web", "inLanguage": "fr", "educationalLevel": ["CP", "CE1", "CE2", "CM1", "CM2"], "offers": [{"@type": "Offer", "name": "3 parties gratuites", "price": "0", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Pass classe (4 matières de la classe), code à vie", "price": "9.99", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Pass famille (toutes les classes et tous les jeux), code à vie", "price": "19.99", "priceCurrency": "EUR"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Mon enfant commence l'anglais au CP : par quoi commencer ?", "acceptedAnswer": {"@type": "Answer", "text": "Par l'écoute : les couleurs, les nombres et les animaux. Il entend le mot et touche l'image, sans avoir à lire."}}, {"@type": "Question", "name": "Quel vocabulaire d'anglais au CM1 ?", "acceptedAnswer": {"@type": "Answer", "text": "Les nombres, les jours, les mois, l'école, la nourriture, les vêtements, la famille, le corps, les animaux et les phrases de la vie de la classe."}}, {"@type": "Question", "name": "Quel vocabulaire d'anglais au CE1 ?", "acceptedAnswer": {"@type": "Answer", "text": "Les nombres de 11 à 20, les formes, les jouets, les actions, la maison et les transports."}}, {"@type": "Question", "name": "Quel vocabulaire d'anglais au CM2 ?", "acceptedAnswer": {"@type": "Answer", "text": "Le verbe to be (au présent et au passé), have got, les mots des questions, l'heure, les nombres ordinaux, ce qui se passe en ce moment, la journée, le chemin, les prix, les nationalités et la découverte du Royaume-Uni."}}, {"@type": "Question", "name": "Pourquoi je n'entends pas la voix anglaise ?", "acceptedAnswer": {"@type": "Answer", "text": "Le jeu utilise la voix de l'appareil. Si aucune voix anglaise n'est installée, ajoutez-la dans les réglages de synthèse vocale du téléphone ou de la tablette."}}, {"@type": "Question", "name": "Les jeux sont-ils gratuits ?", "acceptedAnswer": {"@type": "Answer", "text": "3 parties gratuites pour essayer, dans le jeu de votre choix, sans inscription ni publicité. Ensuite, la version complète se débloque une seule fois, sans abonnement."}}]}]}
 </script>
+<link rel="preload" href="/polices/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/polices/polices.css">
 <link rel="stylesheet" href="jeux.css">
 <meta property="og:image" content="https://anglais.wagramconseil.fr/og.jpg">
@@ -44,6 +45,8 @@
     <button class="ico" type="button" id="son" aria-label="Son et voix" title="Son et voix">🔊</button>
   </div>
 </header>
+<!-- place réservée à l'encart du Pass (noel-pass.js) : la page ne saute plus quand il arrive -->
+<div id="np-place"></div><script>if(/wg_codes=[^;]*\b(PA|CP|C1|C2|M1|M2|S6|D[A-L])-/i.test(document.cookie))document.getElementById('np-place').hidden=true</script>
 <div class="seg niv" id="niveaux" role="group" aria-label="Classe"></div>
 <div id="zone"></div>
 <p class="si-gratuit" style="text-align:center;margin:16px 0 0"><button class="btn" type="button" data-offre>🔓 Voir la version complète</button></p>
@@ -81,7 +84,7 @@
 <script src="js/plus.js"></script>
 <script src="js/moteur.js"></script>
 <script src="stats.js"></script>
-<script src="https://jeux.wagramconseil.fr/noel-pass.js" defer></script>
+<script src="https://jeux.wagramconseil.fr/noel-pass.js" defer onerror="document.getElementById('np-place').hidden=true"></script>
 <script src="suggestion.js" defer></script>
 </body>
 </html>
